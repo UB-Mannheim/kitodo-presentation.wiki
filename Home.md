@@ -2,7 +2,9 @@
 
 ## Installation mit DFG Viewer als Beispielanwendung
 
-Voraussetzung ist ein Server / PC mit Linux, Apache 2.4, MariaDB und PHP 7, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird.
+Voraussetzung ist ein Server / PC mit Linux, Apache 2.4, MariaDB (zu klären: funktioniert alternativ auch SQLite für Testinstallationen?) und PHP 7, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden die Linux-Distributionen Debian, Ubuntu oder vergleichbare.
+
+Zusätzlich sind die folgenden Debian-Pakete zu installieren: php7.4-gd, php7.4-intl, php7.4-zip.
 
 Zunächst wird TYPO3 Version 9.5 installiert. Die Installation muss mit Composer erfolgen. Achtung! Neuere Versionen von TYPO3 werden momentan nicht unterstützt.
 
