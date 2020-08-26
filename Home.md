@@ -17,4 +17,4 @@ Anschließend installiert man die TYPO3-Extension DFG Viewer. Zu klären: Instal
 * https://get.typo3.org/version/9.5.20
 * https://docs.typo3.org/m/typo3/guide-installation/master/en-us/QuickInstall/Composer/Index.html
 * https://extensions.typo3.org/extension/dfgviewer/
-
+* https://docs.typo3.org/p/slub/dfgviewer/5.1/en-us/
