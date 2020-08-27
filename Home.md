@@ -2,13 +2,17 @@
 
 ## Installation mit DFG Viewer als Beispielanwendung
 
-Voraussetzung ist ein Server / PC mit Linux, Apache 2.4, MariaDB (zu klären: funktioniert alternativ auch SQLite für Testinstallationen? Anscheinend nicht!) und PHP 7, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden die Linux-Distributionen Debian, Ubuntu oder vergleichbare.
+### Grundinstallation
+
+Voraussetzung ist ein Server / PC mit Linux, Apache 2.4, MariaDB (zu klären: funktioniert alternativ auch SQLite für Testinstallationen? Anscheinend nicht!) und PHP 7, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian, Ubuntu oder vergleichbare.
 
 Zusätzlich sind die folgenden Debian-Pakete zu installieren: php7.4-gd, php7.4-intl, php7.4-zip.
 
+    apt install php7.4-gd php7.4-intl php7.4-zip
+
 ### Installation TYPO3
 
-Zunächst wird TYPO3 Version 9.5 installiert. Die Installation muss mit Composer erfolgen. Achtung! Neuere Versionen von TYPO3 werden momentan nicht unterstützt.
+Zunächst wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer erfolgen. Achtung! Neuere Versionen von TYPO3 werden momentan nicht unterstützt.
 
 #### Datenbank und Datenbankbenutzer einrichten
 
@@ -18,8 +22,7 @@ Zunächst wird TYPO3 Version 9.5 installiert. Die Installation muss mit Composer
     MariaDB [(none)]> GRANT ALL ON dfgviewer.* TO typo3@localhost IDENTIFIED BY 'password';
     MariaDB [(none)]> exit
 
-### Installation DFG Viewer
-
+    # Install TYPO3 release 9.
     cd /var/www
     composer create-project typo3/cms-base-distribution:^9 dfgviewer
     touch dfgviewer/public/FIRST_INSTALL
@@ -28,6 +31,8 @@ Zunächst wird TYPO3 Version 9.5 installiert. Die Installation muss mit Composer
     ln -s ../dfgviewer/public/* .
 
 Now connect to http://localhost/ with your webbrowser. You should see the [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html). Read and fix any problems shown in the environment overview.
+
+### Installation DFG Viewer
 
 Anschließend installiert man die TYPO3-Extension DFG Viewer.
 
