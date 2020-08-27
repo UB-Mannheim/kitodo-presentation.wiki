@@ -27,7 +27,7 @@ Zunächst wird TYPO3 Version 9.5 installiert. Die Installation muss mit Composer
     cd /var/www/html
     ln -s ../dfgviewer/public/* .
 
-Now connect to http://localhost/ with your webbrowser. You should see the TYPO3 installation wizzard. Read and fix any problems shown in the environment overview.
+Now connect to http://localhost/ with your webbrowser. You should see the [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html). Read and fix any problems shown in the environment overview.
 
 Anschließend installiert man die TYPO3-Extension DFG Viewer.
 
@@ -37,10 +37,13 @@ Anschließend installiert man die TYPO3-Extension DFG Viewer.
     vendor/bin/typo3 extensionmanager:extension:install dlf
     vendor/bin/typo3 extensionmanager:extension:install dfgviewer
 
+Weitere Schritte wie [hier](https://extensions.typo3.org/extension/dfgviewer/) beschrieben.
+
 ## Links
 
 * https://github.com/slub/dfg-viewer/
 * https://github.com/kitodo/kitodo-presentation
+* https://wiki.typo3.org/MySQL_configuration
 * https://get.typo3.org/version/9.5.20
 * https://docs.typo3.org/m/typo3/guide-installation/master/en-us/QuickInstall/Composer/Index.html
 * https://extensions.typo3.org/extension/dfgviewer/
