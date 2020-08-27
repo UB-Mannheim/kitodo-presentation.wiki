@@ -2,13 +2,40 @@
 
 ## Installation mit DFG Viewer als Beispielanwendung
 
-Voraussetzung ist ein Server / PC mit Linux, Apache 2.4, MariaDB (zu klären: funktioniert alternativ auch SQLite für Testinstallationen?) und PHP 7, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden die Linux-Distributionen Debian, Ubuntu oder vergleichbare.
+Voraussetzung ist ein Server / PC mit Linux, Apache 2.4, MariaDB (zu klären: funktioniert alternativ auch SQLite für Testinstallationen? Anscheinend nicht!) und PHP 7, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden die Linux-Distributionen Debian, Ubuntu oder vergleichbare.
 
 Zusätzlich sind die folgenden Debian-Pakete zu installieren: php7.4-gd, php7.4-intl, php7.4-zip.
 
+### Installation TYPO3
+
 Zunächst wird TYPO3 Version 9.5 installiert. Die Installation muss mit Composer erfolgen. Achtung! Neuere Versionen von TYPO3 werden momentan nicht unterstützt.
 
-Anschließend installiert man die TYPO3-Extension DFG Viewer. Zu klären: Installation in TYPO3 oder Installation mit Composer?
+#### Datenbank und Datenbankbenutzer einrichten
+
+    # Create new database "dfgviewer" with user "typo3".
+    mysqladmin create dfgviewer
+    mysql
+    MariaDB [(none)]> GRANT ALL ON dfgviewer.* TO typo3@localhost IDENTIFIED BY 'password';
+    MariaDB [(none)]> exit
+
+### Installation DFG Viewer
+
+    cd /var/www
+    composer create-project typo3/cms-base-distribution:^9 dfgviewer
+    touch dfgviewer/public/FIRST_INSTALL
+    chown -R www-data: dfgviewer
+    cd /var/www/html
+    ln -s ../dfgviewer/public/* .
+
+Now connect to http://localhost/ with your webbrowser. You should see the TYPO3 installation wizzard. Read and fix any problems shown in the environment overview.
+
+Anschließend installiert man die TYPO3-Extension DFG Viewer.
+
+    cd /var/www/dfgviewer
+    sed -i s/7.2/7.4/ composer.json
+    composer require slub/dfgviewer
+    vendor/bin/typo3 extensionmanager:extension:install dlf
+    vendor/bin/typo3 extensionmanager:extension:install dfgviewer
 
 ## Links
 
