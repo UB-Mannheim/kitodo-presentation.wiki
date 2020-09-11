@@ -42,7 +42,17 @@ Anschließend installiert man die TYPO3-Extension DFG Viewer.
     vendor/bin/typo3 extensionmanager:extension:install dlf
     vendor/bin/typo3 extensionmanager:extension:install dfgviewer
 
-Weitere Schritte wie [hier](https://extensions.typo3.org/extension/dfgviewer/) beschrieben.
+### ID Fix
+
+Als nächstes soll man die ID Konstanten von DFG-Viewer anpassen:
+
+    http://localhost/typo3 (oder andere Adresse von Admin Panel) -> Template -> [Site name] -> Right-Click on Viewer -> Info
+    -> Da soll man Uid merken
+    Weiter geht man: [Site name] -> Constant Editor (Drop-down menu oben) -> Category: PLUGIN.TX_DFGVIEWER -> config.kitodoPageView
+    -> In dem Feld soll man den gemerkten Uid eintragen
+
+
+Weitere Information und Besipiele kann man [hier](https://extensions.typo3.org/extension/dfgviewer/) anschauen.
 
 ## Links
 
