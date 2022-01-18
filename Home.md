@@ -43,7 +43,7 @@ Zunächst wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Comp
     cd /var/www/html
     ln -s ../dfgviewer/public/* .
 
-Now connect to http://localhost/ with your webbrowser. You should see the [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html). Read and fix any problems shown in the environment overview.
+Now connect to http://localhost/ (or http://localhost/typo3/install.php) with your webbrowser. You should see the [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html). Read and fix any problems shown in the environment overview.
 
 ### Installation DFG Viewer
 
