@@ -4,8 +4,21 @@
 
 ### Grundinstallation
 
-Voraussetzung ist ein Server / PC mit Linux, Apache 2.4, MariaDB (zu klären: funktioniert alternativ auch SQLite für Testinstallationen? Anscheinend nicht!) und PHP 7, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian, Ubuntu oder vergleichbare.
+Voraussetzung ist ein Server / PC mit Linux, Apache 2.4, MariaDB (_zu klären: funktioniert alternativ auch SQLite für Testinstallationen? Anscheinend nicht!_) und PHP 7, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian, Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.
 
+#### Installation Apache 2.4  
+    apt update  
+    apt install apache2   
+Apache Service: `service apache2 status|start|stop|restart`
+
+#### Installation MariaDB
+
+    apt install mariadb-server
+    mysql_install_db
+    mysql_secure_installation  
+DB Service: `service mysql status|start|stop|restart`
+
+#### Installation PHP
 Zusätzlich sind die folgenden Debian-Pakete zu installieren: php7.4-gd, php7.4-intl, php7.4-zip.
 
     apt install php7.4-gd php7.4-intl php7.4-zip
