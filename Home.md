@@ -52,7 +52,7 @@ Als nächstes soll man die ID Konstanten von DFG-Viewer anpassen:
     -> In dem Feld soll man den gemerkten Uid eintragen
 
 
-Weitere Information und Besipiele kann man [hier](https://extensions.typo3.org/extension/dfgviewer/) anschauen.
+Weitere Information und Beispiele kann man [hier](https://extensions.typo3.org/extension/dfgviewer/) anschauen.
 
 ## Links
 
