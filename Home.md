@@ -9,7 +9,7 @@ Voraussetzung ist ein Server / PC mit Linux, Apache 2.4, MariaDB (_zu klären: f
 #### Installation Apache 2.4  
     apt update  
     apt install apache2   
-Apache Service: `service apache2 status|start|stop|restart`
+Apache Service: `service apache2 status|start|stop|restart|reload`
 
 #### Installation MariaDB
 
