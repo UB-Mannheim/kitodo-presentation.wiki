@@ -55,7 +55,7 @@ Eg. One of the problems (_max_execution_time_ _and max_input_vars_) is fixable i
     cd /etc/php/7.4/mods-available  
     nano typo3.ini  
 
-Adding: (or the resp. values the page shows)  
+Adding: (or the resp. values the page shows [wiki](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/SystemRequirements/Index.html))  
 
     ;Settings for Typo3:  
     max_execution_time=240  
