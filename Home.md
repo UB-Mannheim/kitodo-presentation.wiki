@@ -25,17 +25,17 @@ Zusätzlich sind die folgenden Pakete zu installieren:
 
 ### Installation TYPO3
 
-Zunächst wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer erfolgen. Achtung! Neuere Versionen von TYPO3 werden momentan nicht unterstützt.
-
 #### Datenbank und Datenbankbenutzer einrichten
+Als nächstes wird die Datenbank erstellt und ein Nutzer für Typo3 angelegt:
 
-    # Create new database "dfgviewer" with user "typo3":
+    # Create new database "dfgviewer" with user "TYPO3":
     mysqladmin create dfgviewer
     mysql
     MariaDB [(none)]> GRANT ALL ON dfgviewer.* TO typo3@localhost IDENTIFIED BY 'password';
     MariaDB [(none)]> exit
 
 #### Install TYPO3 release 9  
+Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer erfolgen. Achtung! Neuere Versionen von TYPO3 werden momentan nicht unterstützt.
 
     # Install TYPO3 r9 in 'dfgviewer' folder:
     cd /var/www
