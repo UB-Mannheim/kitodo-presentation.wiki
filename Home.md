@@ -39,12 +39,26 @@ Zunächst wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Comp
 
     # Install TYPO3 r9 in 'dfgviewer' folder:
     cd /var/www
+    apt install composer
     composer create-project typo3/cms-base-distribution:^9 dfgviewer
     touch dfgviewer/public/FIRST_INSTALL
     chown -R www-data: dfgviewer
     cd /var/www/html
     ln -s ../dfgviewer/public/* .
+    ln -s ../dfgviewer/public/.htaccess .
     a2enmod php7.4
+
+    # Add apache config:
+    nano /etc/apache2/sites-available/dfgviewer.conf
+    # write into the config file:
+      <Directory /var/www/html/>
+          AllowOverride All
+      </Directory>
+
+    # Enable config:
+    a2ensite dfgviewer
+
+    # restart apache2 service:
     service apache2 restart
 
 #### Typo3 setup
