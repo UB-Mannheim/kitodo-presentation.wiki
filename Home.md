@@ -63,6 +63,10 @@ Adding: (or the resp. values the page shows [wiki](https://docs.typo3.org/m/typo
 
 Save the file, reload the page and follow the upcoming instructions. Btw. DB User was set before to _typo3@localhost_ with PW _password_  !
 
+#### Typo3 image processing setup (maybe optional?)
+
+    apt install ghostscript graphicsmagick graphicsmagick-imagemagick-compat  
+
 ### Installation DFG Viewer
 
 Anschließend installiert man die TYPO3-Extension DFG Viewer.
