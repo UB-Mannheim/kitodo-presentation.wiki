@@ -42,6 +42,7 @@ Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer e
     chown -R www-data: dfgviewer
     cd /var/www/html
     ln -s ../dfgviewer/public/* .
+    # TODO: the following command should not be necessary. Remove it if everything works without it.
     ln -s ../dfgviewer/public/.htaccess .
     a2enmod php7.4
 
