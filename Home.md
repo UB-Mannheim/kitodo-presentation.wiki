@@ -4,24 +4,21 @@
 
 ### Grundinstallation
 
-Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** (_zu klären: funktioniert alternativ auch SQLite für Testinstallationen? Anscheinend nicht!_) und **PHP 7**, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian, Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.
+Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** (_zu klären: funktioniert alternativ auch SQLite für Testinstallationen? Anscheinend nicht!_) und **PHP 7**, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian, Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.  
 
-#### Installation Apache 2.4  
+Superuser Rechte vorausgesetzt (`sudo` oder `sudo su`).  
+
+#### Installation Apache 2.4  & MariaDB
     apt update  
-    apt install apache2   
-Apache Service: `service apache2 status|start|stop|restart|reload`
-
-#### Installation MariaDB
-
-    apt install mariadb-server
-    mysql_install_db
-    mysql_secure_installation  
+    apt install apache2 mariadb-server   
+Apache Service: `service apache2 status|start|stop|restart|reload`  
 DB Service: `service mysql status|start|stop|restart`
 
 #### Installation PHP
 Zusätzlich sind die folgenden Pakete zu installieren:
 
     apt install php7.4-gd php7.4-intl php7.4-zip php7.4-xml php7.4-curl libapache2-mod-php php-mysql
+
 
 ### Installation TYPO3
 
@@ -75,11 +72,16 @@ Adding: (or the resp. values the page shows [wiki](https://docs.typo3.org/m/typo
     max_execution_time=240  
     max_input_vars=1500  
 
-Save the file, reload the page and follow the upcoming instructions. Btw. DB User was set before to _typo3@localhost_ with PW _password_  !
+Save the file and activate the mod:
+
+    phpenmod typo3  
+
+Reload the page and follow the upcoming instructions. Btw: the DB User was set before to _typo3@localhost_ with PW _password_  !
 
 #### Typo3 image processing setup (maybe optional?)
 
     apt install ghostscript graphicsmagick graphicsmagick-imagemagick-compat  
+
 
 ### Installation DFG Viewer
 
