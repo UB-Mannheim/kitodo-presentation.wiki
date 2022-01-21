@@ -48,7 +48,8 @@ Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer e
     # Add apache config:
     nano /etc/apache2/sites-available/dfgviewer.conf
     # write into the config file:
-      <Directory /var/www/html/>
+    # TODO: check the directory path. /var/www/html/ does not work!
+      <Directory /var/www/>
           AllowOverride All
       </Directory>
 
