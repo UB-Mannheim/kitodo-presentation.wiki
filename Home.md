@@ -17,7 +17,7 @@ DB Service: `service mysql status|start|stop|restart`
 #### Installation PHP
 Zusätzlich sind die folgenden Pakete zu installieren:
 
-    apt install php7.4-gd php7.4-intl php7.4-zip php7.4-xml php7.4-curl libapache2-mod-php php-mysql
+    apt install libapache2-mod-php php-curl php-gd php-intl php-mysql php-xml php-zip
 
 
 ### Installation TYPO3
