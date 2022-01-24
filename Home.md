@@ -42,8 +42,6 @@ Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer e
     chown -R www-data: dfgviewer
     cd /var/www/html
     ln -s ../dfgviewer/public/* .
-    # TODO: the following command should not be necessary. Remove it if everything works without it.
-    ln -s ../dfgviewer/public/.htaccess .
     a2enmod php7.4
 
     # Add apache config:
@@ -65,8 +63,8 @@ Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer e
 Now connect to http://localhost/ (or http://localhost/typo3/install.php) with your webbrowser. You should see the [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html). Read and fix any problems shown in the environment overview.   
 Eg. One of the problems (_max_execution_time_ _and max_input_vars_) is fixable in following way:  
  
-    cd /etc/php/7.4/mods-available  
-    nano typo3.ini  
+    #create new modification file: 
+    nano /etc/php/7.4/mods-available/typo3.ini  
 
 Adding: (or the resp. values the page shows [wiki](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/SystemRequirements/Index.html))  
 
@@ -74,9 +72,10 @@ Adding: (or the resp. values the page shows [wiki](https://docs.typo3.org/m/typo
     max_execution_time=240  
     max_input_vars=1500  
 
-Save the file and activate the mod:
+Save the file `Ctrl+S`, activate the mod and restart the server:
 
-    phpenmod typo3  
+    phpenmod typo3 
+    service apache2 restart 
 
 Reload the page and follow the upcoming instructions. Btw: the DB User was set before to _typo3@localhost_ with PW _password_  !
 
