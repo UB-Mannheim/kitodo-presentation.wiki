@@ -76,7 +76,10 @@ Save the file (`Ctrl+S`), activate the mod and restart the server:
     phpenmod typo3 
     service apache2 restart 
 
-Reload the page and follow the upcoming instructions. Btw: the DB User was set before to _typo3@localhost_ with PW _password_  !
+Reload the page and follow the upcoming instructions. Btw: the DB User was set before to _typo3@localhost_ with PW _password_ !  
+If you let the install tool create a page for testing purposes, you have to reset its page configuration:  
+_Backend -> Site Management -> Sites -> [Created Site] -> Delete Site Configuration_  
+Otherwise the site wont load correctly!
 
 #### Typo3 image processing setup (_optional_)
 
