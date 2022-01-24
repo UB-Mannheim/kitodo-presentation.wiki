@@ -71,7 +71,7 @@ Adding: (or the resp. values the page shows [wiki](https://docs.typo3.org/m/typo
     max_execution_time=240  
     max_input_vars=1500  
 
-Save the file `Ctrl+S`, activate the mod and restart the server:
+Save the file (`Ctrl+S`), activate the mod and restart the server:
 
     phpenmod typo3 
     service apache2 restart 
