@@ -88,7 +88,7 @@ Otherwise the site wont load correctly!
 
 ### Installation DFG Viewer
 
-Anschließend installiert man die TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/):
+Anschließend installiert man die TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/). Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations Ordner und die Hauptseite des Viewers.
 
     cd /var/www/dfgviewer
     sed -i s/7.2/7.4/ composer.json
