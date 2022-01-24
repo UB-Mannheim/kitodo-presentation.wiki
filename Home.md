@@ -88,13 +88,15 @@ Otherwise the site wont load correctly!
 
 ### Installation DFG Viewer
 
-Anschließend installiert man die TYPO3-Extension DFG Viewer.
+Anschließend installiert man die TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/):
 
     cd /var/www/dfgviewer
     sed -i s/7.2/7.4/ composer.json
     composer require slub/dfgviewer
     vendor/bin/typo3 extensionmanager:extension:install dlf
     vendor/bin/typo3 extensionmanager:extension:install dfgviewer
+
+Nach einem reload sollte nur unter _Backend -> Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein. 
 
 ### ID Fix
 
