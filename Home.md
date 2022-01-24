@@ -47,7 +47,6 @@ Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer e
     # Add apache config:
     nano /etc/apache2/sites-available/dfgviewer.conf
     # write into the config file:
-    # TODO: check the directory path. /var/www/html/ does not work!
       <Directory /var/www/>
           AllowOverride All
       </Directory>
@@ -61,7 +60,7 @@ Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer e
 #### Typo3 setup
 
 Now connect to http://localhost/ (or http://localhost/typo3/install.php) with your webbrowser. You should see the [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html). Read and fix any problems shown in the environment overview.   
-Eg. One of the problems (_max_execution_time_ _and max_input_vars_) is fixable in following way:  
+Eg. One of the problems (_max_execution_time_ _and max_input_vars_) is fixable this way:  
  
     #create new modification file: 
     nano /etc/php/7.4/mods-available/typo3.ini  
