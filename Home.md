@@ -78,7 +78,7 @@ Save the file (`Ctrl+S`), activate the mod and restart the server:
 
 Reload the page and follow the upcoming instructions. Btw: the DB User was set before to _typo3@localhost_ with PW _password_  !
 
-#### Typo3 image processing setup (maybe optional?)
+#### Typo3 image processing setup (_optional_)
 
     apt install ghostscript graphicsmagick graphicsmagick-imagemagick-compat  
 
