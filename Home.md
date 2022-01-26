@@ -98,6 +98,31 @@ Anschließend installiert man die TYPO3-Extension [DFG-Viewer](https://extension
 
 Nach einem reload sollte nun unter _Backend -> Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein. 
 
+#### DFG Viewer config
+Es müssen zwei Typo3 Konfigurationseinstellungen gesetzt werden. Diese kann man entweder über das Backend machen oder direkt in typo3conf/LocalConfiguration.php:  
+
+Weg 1: Backend  
+Unter _Backend -> Admin Tools -> Settings -> Configure Installation-Wide Options_ werden alle Kofigurationen augelistet. Ganz oben lassen sich diese filtern.
+
+1. _pageNotFoundOnCHashError_: Den Haken entfernen
+2. _requireCacheHashPresenceParameters_: "tx_dlf[id], set[mets]" eintragen
+3. Änderungen durch den Button "Write cofiguration" schreiben  
+
+Weg 2: direkt
+Im Installationsverzeichnis (zb. '/var/www/dfgviewer/public/typo3conf') in die LocalConfigurartion.php folgende werte in die Struktur einfügen:
+
+    'FE' => [
+      'cacheHash' => [
+        'requireCacheHashPresenceParameters' => [
+            'tx_dlf[id]',
+            'set[mets]',
+        ],
+      ],
+      'pageNotFoundOnCHashError' => false,
+    ],
+
+Wobei darauf geachtet werden muss, dass bereits vorhandene Schlüssel abgeändert werden müssen.
+
 #### ID Fix
 
 Als nächstes müssen die ID Konstanten vom DFG-Viewer angepasst werden:
