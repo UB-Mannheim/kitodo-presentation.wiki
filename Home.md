@@ -88,7 +88,7 @@ Otherwise the site wont load correctly!
 
 ### Installation DFG Viewer
 
-Anschließend installiert man die TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/). Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations Ordner und die Hauptseite des Viewers.
+Anschließend installiert man die TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/). Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers.
 
     cd /var/www/dfgviewer
     sed -i s/7.2/7.4/ composer.json
@@ -109,7 +109,7 @@ Unter _Backend -> Admin Tools -> Settings -> Configure Installation-Wide Options
 3. Änderungen durch den Button "Write cofiguration" schreiben  
 
 Weg 2: direkt
-Im Installationsverzeichnis (zb. '/var/www/dfgviewer/public/typo3conf') in die LocalConfigurartion.php folgende werte in die Struktur einfügen:
+Im Installationsverzeichnis (zb. '/var/www/dfgviewer/public/typo3conf') in die LocalConfigurartion.php folgende Werte in die Struktur einfügen:
 
     'FE' => [
       'cacheHash' => [
