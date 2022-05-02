@@ -76,6 +76,18 @@ Save the file (`Ctrl+S`), activate the mod and restart the server:
     phpenmod typo3 
     service apache2 restart 
 
+Eg. An other problem may be _PHP xdebug.max_nesting_level is low_. To fix it, edit the xdebug config inside the apache2 conf directory:
+
+    nano /etc/php/7.4/apache2/conf.d/20-xdebug.ini
+
+And add following line:
+
+    xdebug.max_nesting_level = 500
+
+Save the file (`Ctrl+S`) and restart apache2 service:
+
+    service apache2 restart 
+
 Reload the page and follow the upcoming instructions. Btw: the DB User was set before to _typo3@localhost_ with PW _password_ !  
 If you let the install tool create a page for testing purposes, you have to reset its page configuration:  
 _Backend -> Site Management -> Sites -> [Created Site] -> Delete Site Configuration_  
