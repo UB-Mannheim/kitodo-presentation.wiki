@@ -4,14 +4,14 @@
 
 ### Grundinstallation
 
-Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** (_zu klären: funktioniert alternativ auch SQLite für Testinstallationen? Anscheinend nicht!_) und **PHP 7**, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian, Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.  
+Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** (_zu klären: funktioniert alternativ auch SQLite für Testinstallationen? Anscheinend nicht!_) und **PHP 7**, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian, Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.
 
-Superuser Rechte vorausgesetzt (`sudo` oder `sudo su`).  
+Superuser Rechte vorausgesetzt (`sudo` oder `sudo su`).
 
 #### Installation Apache 2.4  & MariaDB
-    apt update  
-    apt install apache2 mariadb-server   
-Apache Service: `service apache2 status|start|stop|restart|reload`  
+    apt update
+    apt install apache2 mariadb-server
+Apache Service: `service apache2 status|start|stop|restart|reload`
 DB Service: `service mysql status|start|stop|restart`
 
 #### Installation PHP
@@ -31,7 +31,7 @@ Als nächstes wird die Datenbank erstellt und ein Nutzer für Typo3 angelegt:
     MariaDB [(none)]> GRANT ALL ON dfgviewer.* TO typo3@localhost IDENTIFIED BY 'password';
     MariaDB [(none)]> exit
 
-#### Install TYPO3 release 9  
+#### Install TYPO3 release 9
 Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer erfolgen. Achtung! Neuere Versionen von TYPO3 werden momentan nicht unterstützt.
 
     # Install TYPO3 r9 in 'dfgviewer' folder:
@@ -59,22 +59,22 @@ Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer e
 
 #### Typo3 setup
 
-Now connect to http://localhost/ (or http://localhost/typo3/install.php) with your webbrowser. You should see the [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html). Read and fix any problems shown in the environment overview.   
-##### Eg. One of the problems (_max_execution_time_ _and max_input_vars_) is fixable this way:  
- 
-    #create new modification file: 
-    nano /etc/php/7.4/mods-available/typo3.ini  
+Now connect to http://localhost/ (or http://localhost/typo3/install.php) with your webbrowser. You should see the [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html). Read and fix any problems shown in the environment overview.
+##### Eg. One of the problems (_max_execution_time_ _and max_input_vars_) is fixable this way:
 
-Adding: (or the resp. values the page shows [wiki](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/SystemRequirements/Index.html))  
+    #create new modification file:
+    nano /etc/php/7.4/mods-available/typo3.ini
 
-    ;Settings for Typo3:  
-    max_execution_time=240  
-    max_input_vars=1500  
+Adding: (or the resp. values the page shows [wiki](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/SystemRequirements/Index.html))
+
+    ;Settings for Typo3:
+    max_execution_time=240
+    max_input_vars=1500
 
 Save the file (`Ctrl+S`), activate the mod and restart the server:
 
-    phpenmod typo3 
-    service apache2 restart 
+    phpenmod typo3
+    service apache2 restart
 
 ##### Eg. An other problem may be _PHP xdebug.max_nesting_level is low_. To fix it, edit the xdebug config inside the apache2 conf directory:
 
@@ -86,16 +86,16 @@ And add following line:
 
 Save the file (`Ctrl+S`) and restart apache2 service:
 
-    service apache2 restart 
+    service apache2 restart
 
-Reload the page and follow the upcoming instructions. Btw: the DB User was set before to _typo3@localhost_ with PW _password_ !  
-If you let the install tool create a page for testing purposes, you have to reset its page configuration:  
-_Backend -> Site Management -> Sites -> [Created Site] -> Delete Site Configuration_  
+Reload the page and follow the upcoming instructions. Btw: the DB User was set before to _typo3@localhost_ with PW _password_ !
+If you let the install tool create a page for testing purposes, you have to reset its page configuration:
+_Backend -> Site Management -> Sites -> [Created Site] -> Delete Site Configuration_
 Otherwise the site wont load correctly!
 
 #### Typo3 image processing setup (_optional_)
 
-    apt install ghostscript graphicsmagick graphicsmagick-imagemagick-compat  
+    apt install ghostscript graphicsmagick graphicsmagick-imagemagick-compat
 
 
 ### Installation DFG Viewer
@@ -108,17 +108,17 @@ Anschließend installiert man die TYPO3-Extension [DFG-Viewer](https://extension
     vendor/bin/typo3 extensionmanager:extension:install dlf
     vendor/bin/typo3 extensionmanager:extension:install dfgviewer
 
-Nach einem reload sollte nun unter _Backend -> Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein. 
+Nach einem reload sollte nun unter _Backend -> Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein.
 
 #### DFG Viewer config
-Es müssen zwei Typo3 Konfigurationseinstellungen gesetzt werden. Diese kann man entweder über das Backend machen oder direkt in typo3conf/LocalConfiguration.php:  
+Es müssen zwei Typo3 Konfigurationseinstellungen gesetzt werden. Diese kann man entweder über das Backend machen oder direkt in typo3conf/LocalConfiguration.php:
 
-Weg 1: Backend  
+Weg 1: Backend
 Unter _Backend -> Admin Tools -> Settings -> Configure Installation-Wide Options_ werden alle Kofigurationen augelistet. Ganz oben lassen sich diese filtern.
 
 1. _pageNotFoundOnCHashError_: Den Haken entfernen
 2. _requireCacheHashPresenceParameters_: "tx_dlf[id], set[mets]" eintragen
-3. Änderungen durch den Button "Write cofiguration" schreiben  
+3. Änderungen durch den Button "Write configuration" schreiben
 
 Weg 2: direkt
 Im Installationsverzeichnis (zb. '/var/www/dfgviewer/public/typo3conf') in die LocalConfigurartion.php folgende Werte in die Struktur einfügen:
@@ -137,7 +137,7 @@ Wobei darauf geachtet werden muss, dass bereits vorhandene Schlüssel abgeänder
 
 #### ID Fix
 
-Als nächstes müssen die ID Konstanten des DFG-Viewers angepasst werden: 
+Als nächstes müssen die ID Konstanten des DFG-Viewers angepasst werden:
 1. Zunächst muss man die _Uid_ der Seite herausfinden. Diese findet man unter: _Backend_ -> _Web_ -> _Template_ -> _DFG Viewer_ -> Right-Click on _Viewer_ -> _Info_
 2. Die _Uid_ muss man sich nun kopieren bzw. merken.
 3. Nun muss man in die Einstellungen für den DFG-Viewer. Diese findet man unter: _DFG Viewer_ -> _Constant Editor_ (im Drop-Down-Menü (links/mittig) auswählbar) -> _Category: PLUGIN.TX_DFGVIEWER_
@@ -147,8 +147,8 @@ Als nächstes müssen die ID Konstanten des DFG-Viewers angepasst werden:
 Weitere Information und Beispiele kann man [hier](https://extensions.typo3.org/extension/dfgviewer/) anschauen.
 
 ### Test
-Der Aufruf folgender Seite 
-http://localhost/index.php?id=2&tx_dlf%5Bpage%5D=1&tx_dlf%5Bdouble%5D=0&tx_dlf%5Bid%5D=https%3A%2F%2Fdigital.slub-dresden.de%2Foai%2F%3Fverb%3DGetRecord%26metadataPrefix%3Dmets%26identifier%3Doai%3Ade%3Aslub-dresden%3Adb%3Aid-263566811&tx_dlf%5Bpagegrid%5D=1&cHash=3deb716062d5ea61c9640e5c5c5711dd 
+Der Aufruf folgender Seite
+http://localhost/index.php?id=2&tx_dlf%5Bpage%5D=1&tx_dlf%5Bdouble%5D=0&tx_dlf%5Bid%5D=https%3A%2F%2Fdigital.slub-dresden.de%2Foai%2F%3Fverb%3DGetRecord%26metadataPrefix%3Dmets%26identifier%3Doai%3Ade%3Aslub-dresden%3Adb%3Aid-263566811&tx_dlf%5Bpagegrid%5D=1&cHash=3deb716062d5ea61c9640e5c5c5711dd
 sollte die Übersicht eines Digitalisates der SLUB Dresden öffnen. (Gegebenenfalls muss die id im Link angepasst werden und auf die Uid des Viewers gesetzt werden.)
 
 
