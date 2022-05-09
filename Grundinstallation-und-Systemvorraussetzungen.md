@@ -1,32 +1,32 @@
 # Installationsanleitungen
 
-1. Grundinstallation und Systemvorraussetzungen
-2.
-3.
-4. 
+1. [Grundinstallation und Systemvorraussetzungen](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Grundinstallation-und-Systemvorraussetzungen)
+2. [Installation Kitodo.Presentation](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation)
+3. [Installation Kitodo.Presentation mit DFG Viewer als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-als-Beispielanwendung)
+4. [Installation Kitodo.Presentation mit DFG Viewer und OCR On Demand Testcode als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-und-OCR-On-Demand-Testcode-als-Beispielanwendung)
 
-## Grundinstallation und Systemvorraussetzungen
+# Grundinstallation und Systemvorraussetzungen
 
 Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** und **PHP 7**, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian, Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.
 
 Superuser Rechte vorausgesetzt (`sudo` oder `sudo su`).
 
-### Installation Apache 2.4  & MariaDB
+## Installation Apache 2.4  & MariaDB
     apt update
     apt install apache2 mariadb-server
 Apache Service: `service apache2 status|start|stop|restart|reload`   
 DB Service: `service mysql status|start|stop|restart`   
 
-### Installation PHP
+## Installation PHP
 Zusätzlich sind die folgenden Pakete zu installieren:
 
     apt install libapache2-mod-php php-curl php-gd php-intl php-mysql php-xml php-zip
 
 
 
-## Installation TYPO3
+# Installation TYPO3
 
-### Datenbank und Datenbankbenutzer einrichten
+## Datenbank und Datenbankbenutzer einrichten
 Als nächstes wird die Datenbank erstellt und ein Nutzer für Typo3 angelegt:
 
     # Erstelle eine neue datenbank "dfgviewer" mit dem user "TYPO3":
@@ -36,7 +36,7 @@ Als nächstes wird die Datenbank erstellt und ein Nutzer für Typo3 angelegt:
     MariaDB [(none)]> GRANT ALL ON dfgviewer.* TO typo3@localhost IDENTIFIED BY 'password';
     MariaDB [(none)]> exit
 
-### Installation TYPO3 release 9
+## Installation TYPO3 release 9
 Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer erfolgen.
 
     # Installiere TYPO3 r9 im 'dfgviewer' Verzeichnis:
@@ -64,7 +64,7 @@ Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer e
     # Starte den apache2 Service neu:
     service apache2 restart
 
-### Typo3 setup
+## Typo3 setup
 
 Nun ruft man http://localhost/ (oder http://localhost/typo3/install.php) mir dem Browser auf. Das [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html) sollte angezeigt werden. Lesen und beheben Sie alle Probleme, die in der Umgebungsübersicht angezeigt werden.
 Einige Probleme können z. B. sein:
@@ -103,6 +103,6 @@ Wenn Sie das Installationsprogramm eine Seite zu Testzwecken erstellen lassen, m
 _Backend -> Site Management -> Sites -> [Created Site] -> Delete Site Configuration_
 Sonst wird die Seite nicht richtig geladen!
 
-### Typo3 image processing setup (_optional_)
+## Typo3 image processing setup (_optional_)
 
     apt install ghostscript graphicsmagick graphicsmagick-imagemagick-compat
