@@ -9,6 +9,7 @@
 
 ## Links
 
+* http://dfg-viewer.de/en/the-project/
 * https://github.com/slub/dfg-viewer/
 * https://github.com/kitodo/kitodo-presentation
 * https://wiki.typo3.org/MySQL_configuration
