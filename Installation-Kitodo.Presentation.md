@@ -1,11 +1,11 @@
 # Installationsanleitungen
 
-1. Grundinstallation und Systemvorraussetzungen
-2. Installation Kitodo.Presentation
-3.
-4. 
+1. [Grundinstallation und Systemvorraussetzungen](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Grundinstallation-und-Systemvorraussetzungen)
+2. [Installation Kitodo.Presentation](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation)
+3. [Installation Kitodo.Presentation mit DFG Viewer als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-als-Beispielanwendung)
+4. [Installation Kitodo.Presentation mit DFG Viewer und OCR On Demand Testcode als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-und-OCR-On-Demand-Testcode-als-Beispielanwendung)
 
-## Installation Kitodo.Presentation
+# Installation Kitodo.Presentation
 Im Folgenden wird die Installation der TYPO3-Extension [Kitodo.Presentation (dlf)](https://extensions.typo3.org/extension/dlf/) gezeigt.
 
     cd /var/www/dfgviewer
