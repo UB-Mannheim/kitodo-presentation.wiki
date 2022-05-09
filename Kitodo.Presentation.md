@@ -1,40 +1,40 @@
-# Kitodo.Presentation
+# Installationsanleitungen
 
-## Installation mit DFG Viewer als Beispielanwendung
+## Grundinstallation und Systemvorraussetzungen
 
-### Grundinstallation
-
-Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** (_zu klären: funktioniert alternativ auch SQLite für Testinstallationen? Anscheinend nicht!_) und **PHP 7**, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian, Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.
+Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** und **PHP 7**, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian, Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.
 
 Superuser Rechte vorausgesetzt (`sudo` oder `sudo su`).
 
-#### Installation Apache 2.4  & MariaDB
+### Installation Apache 2.4  & MariaDB
     apt update
     apt install apache2 mariadb-server
-Apache Service: `service apache2 status|start|stop|restart|reload`
-DB Service: `service mysql status|start|stop|restart`
+Apache Service: `service apache2 status|start|stop|restart|reload`   
+DB Service: `service mysql status|start|stop|restart`   
 
-#### Installation PHP
+### Installation PHP
 Zusätzlich sind die folgenden Pakete zu installieren:
 
     apt install libapache2-mod-php php-curl php-gd php-intl php-mysql php-xml php-zip
 
 
-### Installation TYPO3
 
-#### Datenbank und Datenbankbenutzer einrichten
+## Installation TYPO3
+
+### Datenbank und Datenbankbenutzer einrichten
 Als nächstes wird die Datenbank erstellt und ein Nutzer für Typo3 angelegt:
 
-    # Create new database "dfgviewer" with user "TYPO3":
+    # Erstelle eine neue datenbank "dfgviewer" mit dem user "TYPO3":
     mysqladmin create dfgviewer
     mysql
+
     MariaDB [(none)]> GRANT ALL ON dfgviewer.* TO typo3@localhost IDENTIFIED BY 'password';
     MariaDB [(none)]> exit
 
-#### Install TYPO3 release 9
-Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer erfolgen. Achtung! Neuere Versionen von TYPO3 werden momentan nicht unterstützt.
+### Installation TYPO3 release 9
+Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer erfolgen.
 
-    # Install TYPO3 r9 in 'dfgviewer' folder:
+    # Installiere TYPO3 r9 im 'dfgviewer' Verzeichnis:
     cd /var/www
     apt install composer
     composer create-project typo3/cms-base-distribution:^9 dfgviewer
@@ -42,65 +42,84 @@ Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer e
     chown -R www-data: dfgviewer
     cd /var/www/html
     ln -s ../dfgviewer/public/* .
+
+    #aktiviere php7.4
     a2enmod php7.4
 
-    # Add apache config:
+    # Füge eine apache2 Konfiguration hinzu:
     nano /etc/apache2/sites-available/dfgviewer.conf
     # write into the config file:
       <Directory /var/www/>
           AllowOverride All
       </Directory>
 
-    # Enable config:
+    # Aktiviere die config:
     a2ensite dfgviewer
 
-    # restart apache2 service:
+    # Starte den apache2 Service neu:
     service apache2 restart
 
-#### Typo3 setup
+### Typo3 setup
 
-Now connect to http://localhost/ (or http://localhost/typo3/install.php) with your webbrowser. You should see the [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html). Read and fix any problems shown in the environment overview.
-##### Eg. One of the problems (_max_execution_time_ _and max_input_vars_) is fixable this way:
+Nun ruft man http://localhost/ (oder http://localhost/typo3/install.php) mir dem Browser auf. Das [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html) sollte angezeigt werden. Lesen und beheben Sie alle Probleme, die in der Umgebungsübersicht angezeigt werden.
+Einige Probleme können z. B. sein:
+#### Problem _max_execution_time_ _and max_input_vars_:
+Ist auf diese Weise zu beheben:
 
     #create new modification file:
     nano /etc/php/7.4/mods-available/typo3.ini
 
-Adding: (or the resp. values the page shows [wiki](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/SystemRequirements/Index.html))
+Ergänzen: (bzw. die auf der Seite angezeigten Werte [wiki](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/SystemRequirements/Index.html))
 
     ;Settings for Typo3:
     max_execution_time=240
     max_input_vars=1500
 
-Save the file (`Ctrl+S`), activate the mod and restart the server:
+Datei speichern (`Ctrl+S`), mod aktivieren apache2 service neu starten:
 
     phpenmod typo3
     service apache2 restart
 
-##### Eg. An other problem may be _PHP xdebug.max_nesting_level is low_. To fix it, edit the xdebug config inside the apache2 conf directory:
+#### Problem _PHP xdebug.max_nesting_level is low_:
+Um das Problem zu beheben, bearbeiten Sie die xdebug-Konfiguration im apache2 conf-Verzeichnis:
 
     nano /etc/php/7.4/apache2/conf.d/20-xdebug.ini
 
-And add following line:
+Und fügen Sie folgende Zeile hinzu:
 
     xdebug.max_nesting_level = 500
 
-Save the file (`Ctrl+S`) and restart apache2 service:
+Datei speichern  (`Ctrl+S`) und apache2 service neu starten:
 
     service apache2 restart
 
-Reload the page and follow the upcoming instructions. Btw: the DB User was set before to _typo3@localhost_ with PW _password_ !
-If you let the install tool create a page for testing purposes, you have to reset its page configuration:
+Laden Sie die Seite neu und befolgen Sie die folgenden Anweisungen. Übrigens: Der DB-Benutzer war zuvor auf _typo3@localhost_ mit PW _password_ !
+Wenn Sie das Installationsprogramm eine Seite zu Testzwecken erstellen lassen, müssen Sie dessen Seitenkonfiguration zurücksetzen:
 _Backend -> Site Management -> Sites -> [Created Site] -> Delete Site Configuration_
-Otherwise the site wont load correctly!
+Sonst wird die Seite nicht richtig geladen!
 
-#### Typo3 image processing setup (_optional_)
+### Typo3 image processing setup (_optional_)
 
     apt install ghostscript graphicsmagick graphicsmagick-imagemagick-compat
 
 
-### Installation DFG Viewer
+## Installation Kitodo.Presentation
+Im Folgenden wird die Installation der TYPO3-Extension [Kitodo.Presentation (dlf)](https://extensions.typo3.org/extension/dlf/) gezeigt.
 
-Anschließend installiert man die TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/). Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers.
+    cd /var/www/dfgviewer
+    sed -i s/7.2/7.4/ composer.json
+    composer require kitodo/presentation
+    vendor/bin/typo3 extensionmanager:extension:install dlf
+
+Damit wird die neuste Version von Kitodo.Presentation installiert. Will man eine andere Version installieren muss man den composoer aufruf entsprechend anpassen. Hier am Beispiel für Presentation 3.3.x
+
+    composer require kitodo/presentation:^3.3
+
+...
+
+## Installation Kitodo.Presentation mit DFG Viewer als Beispielanwendung
+
+Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/) gezeigt. Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers.
 
     cd /var/www/dfgviewer
     sed -i s/7.2/7.4/ composer.json
@@ -160,4 +179,5 @@ sollte die Übersicht eines Digitalisates der SLUB Dresden öffnen. (Gegebenenfa
 * https://get.typo3.org/version/9.5.20
 * https://docs.typo3.org/m/typo3/guide-installation/master/en-us/QuickInstall/Composer/Index.html
 * https://extensions.typo3.org/extension/dfgviewer/
+* https://extensions.typo3.org/extension/dlf/
 * https://docs.typo3.org/p/slub/dfgviewer/5.1/en-us/
