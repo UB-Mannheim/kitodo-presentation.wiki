@@ -128,3 +128,7 @@ Die Stammseite http://localhost/index.php?id=1 aufrufen und im Eingabefeld den L
 
 ## OCR-On-Demand
 Um die Volltexterzeugung zu testen, benötigt man ein Dokument ohne vorhandenen Volltext. Wird so ein Dokument im DFG-Viewer dargestellt, werden zwei zusätzliche Buttons angezeigt, mit denen man OCR für die aktuelle Seite oder das ganze Buch erstellen kann. Nach einem Reload der Seite sollte der Volltext vorhanden sein. Sollte er nicht angezeigt werden, kann man nachsehen,  ob er im Verzeichnis `/var/www/dfgviewer/public/fileadmin/fulltextFolder/logXXXXX/`angelegt wurde.
+
+
+# Links
+- https://getcomposer.org/doc/articles/troubleshooting.md
