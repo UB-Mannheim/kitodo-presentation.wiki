@@ -133,3 +133,4 @@ Um die Volltexterzeugung zu testen, benötigt man ein Dokument ohne vorhandenen 
 # Links
 - https://getcomposer.org/doc/articles/troubleshooting.md
 - https://getcomposer.org/doc/04-schema.md#repositories
+- https://getcomposer.org/doc/articles/aliases.md#branch-alias
