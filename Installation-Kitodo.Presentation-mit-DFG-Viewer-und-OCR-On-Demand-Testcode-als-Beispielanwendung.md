@@ -131,6 +131,7 @@ Um die Volltexterzeugung zu testen, benötigt man ein Dokument ohne vorhandenen 
 
 
 # Links
+- https://docs.typo3.org/m/typo3/guide-installation/10.4/en-us/Composer/Index.html
 - https://getcomposer.org/doc/articles/troubleshooting.md
 - https://getcomposer.org/doc/04-schema.md#repositories
 - https://getcomposer.org/doc/articles/aliases.md#branch-alias
