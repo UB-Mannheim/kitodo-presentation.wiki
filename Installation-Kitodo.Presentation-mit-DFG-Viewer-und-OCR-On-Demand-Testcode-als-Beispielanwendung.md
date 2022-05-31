@@ -30,9 +30,9 @@ Workaround:
 	mv dfg-viewer/ dfgviewer
 	mv kitodo-presentation/ dlf
 	cd dfgviewer 
-	git checkout ocr-test-04-26
+	git checkout 5.3-ocr-test
 	cd ../dlf
-	git checkout ocr-test-3.3.x-04-26
+	git checkout 3.3.x-ocr-test
 	
 ## DFG Viewer config
 Es müssen zwei Typo3 Konfigurationseinstellungen gesetzt werden. Diese können entweder über das Backend erfolgen oder direkt in typo3conf/LocalConfiguration.php:  
