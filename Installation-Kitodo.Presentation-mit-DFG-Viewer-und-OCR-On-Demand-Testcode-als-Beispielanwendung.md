@@ -22,7 +22,7 @@ Nach einem Reload sollte nun unter _Backend -> Web -> Page_ der Seitenbaum "_DFG
 (Solange keine Möglichkeit gefunden wurde, wie der composer auf die Testbranches zugreifen kann -> workaround!)  
 Workaround:
 
-        cd /var/www/dfgviewer/public/typo3conf/ext
+	cd /var/www/dfgviewer/public/typo3conf/ext
 	rm -R dfgviewer
 	rm -R dlf
 	git clone https://github.com/csidirop/kitodo-presentation
