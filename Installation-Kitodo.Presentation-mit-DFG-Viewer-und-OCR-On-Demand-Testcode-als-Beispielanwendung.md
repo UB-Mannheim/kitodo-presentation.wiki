@@ -42,7 +42,7 @@ Weg 1: Backend
 Unter _Backend -> Admin Tools -> Settings -> Configure Installation-Wide Options_ werden alle Konfigurationen aufgelistet. Ganz oben lassen sich diese filtern.
 
 1. _pageNotFoundOnCHashError_: Den Haken entfernen
-2. _requireCacheHashPresenceParameters_: "tx_dlf[id], set[mets]" eintragen
+2. _requireCacheHashPresenceParameters_: "`tx_dlf[id], set[mets]`" eintragen
 3. Änderungen durch den Button "Write cofiguration" schreiben  
 
 Weg 2: direkt
