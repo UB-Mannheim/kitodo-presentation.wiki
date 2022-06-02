@@ -90,15 +90,15 @@ Im Backend _Web -> Page -> DFG-Viewer -> Viewer -> Eigenschaften bearbeiten -> R
 Im Backend unter _Admin Tools -> Settings -> Extension Configuration -> dlf_ lassen sich Einstellungen zu Kitodo.Presentation bearbeiten. Unter dem Tab _Fulltextocr_ müssen nun alle Einstellungen überprüft und ggfs. angepasst werden. 
 
 Beispielsweise:
-  - fulltextocr.fulltextFolder = fileadmin/fulltextFolder
-  - fulltextocr.fulltextTempFolder = fileadmin/\_temp_/fulltextTempFolder
-  - fulltextocr.fulltextImagesFolder = fileadmin/\_temp_/imagesTempFolder
-  - fulltextocr.ocrDummy = true / Haken setzen
-  - fulltextocr.ocrEngine = tesseract
-  - fulltextocr.ocrLanguages = frak2021_1.069
-  - fulltextocr.ocrOptions = alto
-  - fulltextocr.ocrDelay = 10
-  - fulltextocr.ocrLock = true / Haken setzen
+  - fulltextocr.fulltextFolder = _fileadmin/fulltextFolder_
+  - fulltextocr.fulltextTempFolder = _fileadmin/\_temp\_/fulltextTempFolder_
+  - fulltextocr.fulltextImagesFolder = _fileadmin/\_temp\_/imagesTempFolder_
+  - fulltextocr.ocrDummy = _true / Haken setzen_
+  - fulltextocr.ocrEngine = _tesseract_
+  - fulltextocr.ocrLanguages = _frak2021_1.069_
+  - fulltextocr.ocrOptions = _alto_
+  - fulltextocr.ocrDelay = _10_
+  - fulltextocr.ocrLock = _true / Haken setzen_
 
 Falls die Arbeitsverzeichnisse noch nicht vorhanden sind, müssen diese in `/var/www/dfgviewer/public/fileadmin` angelegt werden und mit den entsprechenden Lese- und Schreibrechten für den `www-data`-User versehen werden:
 
