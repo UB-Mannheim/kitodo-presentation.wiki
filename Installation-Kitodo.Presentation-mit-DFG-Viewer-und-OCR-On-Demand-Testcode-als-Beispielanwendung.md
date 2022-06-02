@@ -25,7 +25,7 @@ Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://exte
     vendor/bin/typo3 extensionmanager:extension:install dlf
     vendor/bin/typo3 extensionmanager:extension:install dfgviewer
 
-Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers. Nach einem Reload sollte nun unter _Backend -> Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein. 
+Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers. Nach einem Reload sollte nun unter _Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein. 
 	
 ## Konfiguration
 
@@ -33,7 +33,7 @@ Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfi
 Es müssen zwei Typo3 Konfigurationseinstellungen gesetzt werden. Diese können entweder über das Backend erfolgen oder direkt in typo3conf/LocalConfiguration.php:  
 
 Weg 1: Backend  
-Unter _Backend -> Admin Tools -> Settings -> Configure Installation-Wide Options_ werden alle Konfigurationen aufgelistet. Ganz oben lassen sich diese filtern.
+Unter _Admin Tools -> Settings -> Configure Installation-Wide Options_ werden alle Konfigurationen aufgelistet. Ganz oben lassen sich diese filtern.
 
 1. _pageNotFoundOnCHashError_: Den Haken entfernen
 2. _requireCacheHashPresenceParameters_: "`tx_dlf[id], set[mets]`" eintragen
@@ -56,7 +56,7 @@ Wobei darauf geachtet werden muss, dass bereits vorhandene Schlüssel abgeänder
 
 ### ID Fix
 Als nächstes müssen die ID Konstanten des DFG-Viewers angepasst werden: 
-1. Zunächst muss man die _UID_ der Seite herausfinden. Diese findet man unter: _Backend_ -> _Web_ -> _Template_ -> _DFG Viewer_ -> Right-Click on _Viewer_ -> _Info_
+1. Zunächst muss man die _UID_ der Seite herausfinden. Diese findet man unter: _Web_ -> _Template_ -> _DFG Viewer_ -> Right-Click on _Viewer_ -> _Info_
 2. Die _UID_ muss man sich nun kopieren bzw. merken.
 3. Nun muss man in die Einstellungen für den DFG-Viewer. Diese findet man unter: _DFG Viewer_ -> _Constant Editor_ (im Drop-Down-Menü (links/mittig) auswählbar) -> _Category: PLUGIN.TX_DFGVIEWER_
 4. Unter der Einstellung _config.kitodoPageView_ muss nun in dem vorgesehenen Feld die _UID_ eingetragen werden.
