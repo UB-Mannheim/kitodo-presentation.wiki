@@ -8,6 +8,8 @@
 
 # Installation Kitodo.Presentation mit DFG Viewer als Beispielanwendung
 
+## Installation
+
 Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/) gezeigt. Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers.
 
     cd /var/www/dfgviewer
@@ -17,6 +19,8 @@ Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://exte
     vendor/bin/typo3 extensionmanager:extension:install dfgviewer
 
 Nach einem reload sollte nun unter _Backend -> Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein.
+
+## Konfigurationen
 
 ### DFG Viewer config
 Es müssen zwei Typo3 Konfigurationseinstellungen gesetzt werden. Diese kann man entweder über das Backend machen oder direkt in typo3conf/LocalConfiguration.php:
