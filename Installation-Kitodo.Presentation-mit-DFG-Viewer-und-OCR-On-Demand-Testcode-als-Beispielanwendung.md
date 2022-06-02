@@ -10,33 +10,22 @@
 
 ## Installation
 
-Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/) mit OCR-On-Demand Funktionalität gezeigt. Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers.
+Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/) mit OCR-On-Demand Funktionalität gezeigt. 
 
     cd /var/www/dfgviewer
     composer config platform.php 7.4
     #oder: sed -i s/7.2/7.4/ composer.json
-    composer require slub/dfgviewer
+
+    apt install jq
+    jq '.repositories += [{"type": "git", "url": "https://github.com/csidirop/dfg-viewer.git" }, {"type": "git", "url": "https://github.com/csidirop/kitodo-presentation.git"}, {"type": "git", "url": "https://github.com/csidirop/slub_digitalcollections.git" }] | .require += {"csidirop/dfgviewer": "dev-5.3-ocr-test"} | . += {"minimum-stability": "dev"}' composer.json > composer-edit.json
+    mv composer.json composer.json.bak
+    mv composer-edit.json composer.json
+
+    composer update
     vendor/bin/typo3 extensionmanager:extension:install dlf
     vendor/bin/typo3 extensionmanager:extension:install dfgviewer
 
-Nach einem Reload sollte nun unter _Backend -> Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein. 
-
-### Austausch mit OCR-On-Demand Testcode
-
-(Solange keine Möglichkeit gefunden wurde, wie der composer auf die Testbranches zugreifen kann -> workaround!)  
-Workaround:
-
-	cd /var/www/dfgviewer/public/typo3conf/ext
-	rm -R dfgviewer
-	rm -R dlf
-	git clone https://github.com/csidirop/kitodo-presentation
-	git clone https://github.com/csidirop/dfg-viewer
-	mv dfg-viewer/ dfgviewer
-	mv kitodo-presentation/ dlf
-	cd dfgviewer 
-	git checkout 5.3-ocr-test
-	cd ../dlf
-	git checkout 3.3.x-ocr-test
+Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers. Nach einem Reload sollte nun unter _Backend -> Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein. 
 	
 ## Konfiguration
 
