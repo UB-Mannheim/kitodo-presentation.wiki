@@ -98,9 +98,9 @@ Im Backend _Web -> Page -> DFG-Viewer -> Viewer -> Eigenschaften bearbeiten -> R
 Im Backend unter _Admin Tools -> Settings -> Extension Configuration -> dlf_ lassen sich Einstellungen zu Kitodo.Presentation bearbeiten. Unter dem Tab _Fulltextocr_ müssen nun alle Einstellungen überprüft und ggfs. angepasst werden. 
 
 Beispielsweise:
-  - fulltextocr.fulltextFolder = fulltextFolder
-  - fulltextocr.fulltextTempFolder = \_temp_/fulltextTempFolder
-  - fulltextocr.fulltextImagesFolder = \_temp_/imagesTempFolder
+  - fulltextocr.fulltextFolder = fileadmin/fulltextFolder
+  - fulltextocr.fulltextTempFolder = fileadmin/\_temp_/fulltextTempFolder
+  - fulltextocr.fulltextImagesFolder = fileadmin/\_temp_/imagesTempFolder
   - fulltextocr.ocrDummy = true / Haken setzen
   - fulltextocr.ocrEngine = tesseract
   - fulltextocr.ocrLanguages = frak2021_1.069
@@ -108,7 +108,11 @@ Beispielsweise:
   - fulltextocr.ocrDelay = 10
   - fulltextocr.ocrLock = true / Haken setzen
 
-Falls die Arbeitsverzeichnisse noch nicht vorhanden sind, müssen diese in `/var/www/dfgviewer/public/fileadmin` angelegt werden und mit den entsprechenden Lese- und Schreibrechten für den `www-data`-User versehen werden.
+Falls die Arbeitsverzeichnisse noch nicht vorhanden sind, müssen diese in `/var/www/dfgviewer/public/fileadmin` angelegt werden und mit den entsprechenden Lese- und Schreibrechten für den `www-data`-User versehen werden:
+
+    cd /var/www/dfgviewer/public/fileadmin  
+    mkdir fulltextFolder _temp_/fulltextTempFolder _temp_/imagesTempFolder
+    chown -R www-data .
 
 ## Kurzinstallation Tesseract v5
     sudo apt install tesseract
