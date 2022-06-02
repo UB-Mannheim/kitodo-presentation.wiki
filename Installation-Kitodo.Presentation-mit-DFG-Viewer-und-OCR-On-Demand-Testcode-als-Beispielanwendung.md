@@ -88,6 +88,7 @@ Wobei ggfs. die ID anhand der UID angepasst werden muss.
 Im Backend _Web -> Page -> DFG-Viewer -> Viewer -> Eigenschaften bearbeiten -> Resources_ 
 1. Die TypoScript Configuration um die Extension dfgviewer aus dem rechten Feld ergänzen
 2. Die Page TSConfig um die Zeile `TCEMAIN.permissions.groupid = UID` ergänzen, wobei UID die ID aus dem vorherigen Schritt ist.
+3. Speichern
 
 #### Extension settings anpassen
 Im Backend unter _Admin Tools -> Settings -> Extension Configuration -> dlf_ lassen sich Einstellungen zu Kitodo.Presentation bearbeiten. Unter dem Tab _Fulltextocr_ müssen nun alle Einstellungen überprüft und ggfs. angepasst werden. 
