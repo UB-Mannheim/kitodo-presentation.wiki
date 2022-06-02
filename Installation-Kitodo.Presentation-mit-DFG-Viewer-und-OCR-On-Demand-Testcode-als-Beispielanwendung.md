@@ -20,7 +20,7 @@ Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://exte
 
 Nach einem Reload sollte nun unter _Backend -> Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein. 
 
-## Austausch mit OCR-On-Demand Testcode
+### Austausch mit OCR-On-Demand Testcode
 
 (Solange keine Möglichkeit gefunden wurde, wie der composer auf die Testbranches zugreifen kann -> workaround!)  
 Workaround:
@@ -37,7 +37,9 @@ Workaround:
 	cd ../dlf
 	git checkout 3.3.x-ocr-test
 	
-## DFG Viewer config
+## Konfiguration
+
+### DFG Viewer config
 Es müssen zwei Typo3 Konfigurationseinstellungen gesetzt werden. Diese können entweder über das Backend erfolgen oder direkt in typo3conf/LocalConfiguration.php:  
 
 Weg 1: Backend  
@@ -62,14 +64,14 @@ Im Installationsverzeichnis muss man (z. B. `/var/www/dfgviewer/public/typo3conf
 
 Wobei darauf geachtet werden muss, dass bereits vorhandene Schlüssel abgeändert werden.
 
-## ID Fix
+### ID Fix
 Als nächstes müssen die ID Konstanten des DFG-Viewers angepasst werden: 
 1. Zunächst muss man die _UID_ der Seite herausfinden. Diese findet man unter: _Backend_ -> _Web_ -> _Template_ -> _DFG Viewer_ -> Right-Click on _Viewer_ -> _Info_
 2. Die _UID_ muss man sich nun kopieren bzw. merken.
 3. Nun muss man in die Einstellungen für den DFG-Viewer. Diese findet man unter: _DFG Viewer_ -> _Constant Editor_ (im Drop-Down-Menü (links/mittig) auswählbar) -> _Category: PLUGIN.TX_DFGVIEWER_
 4. Unter der Einstellung _config.kitodoPageView_ muss nun in dem vorgesehenen Feld die _UID_ eingetragen werden.
 
-## Eingabefeld hinzufügen
+### Eingabefeld hinzufügen
 Im Backend unter _Web -> Page -> DFG-Viewer_ auf den Button "+ Content" klicken und ein HTML Objekt hinzufügen. Anschließend muss folgender Code eintragen werden:
 
     <div class="abstract">
@@ -86,13 +88,13 @@ Im Backend unter _Web -> Page -> DFG-Viewer_ auf den Button "+ Content" klicken 
 
 Wobei ggfs. die ID anhand der UID angepasst werden muss.
 	
-## TSConfig anpassen
+### TSConfig anpassen
 Im Backend _Web -> Page -> DFG-Viewer -> Viewer -> Eigenschaften bearbeiten -> Resources_ 
 1. Die TypoScript Configuration um die Extension dfgviewer aus dem rechten Feld ergänzen
 2. Die Page TSConfig um die Zeile `TCEMAIN.permissions.groupid = UID` ergänzen, wobei UID die ID aus dem vorherigen Schritt ist.
 3. Speichern
 
-## Extension settings anpassen
+### Extension settings anpassen
 Im Backend unter _Admin Tools -> Settings -> Extension Configuration -> dlf_ lassen sich Einstellungen zu Kitodo.Presentation bearbeiten. Unter dem Tab _Fulltextocr_ müssen nun alle Einstellungen überprüft und ggfs. angepasst werden. 
 
 Beispielsweise:
