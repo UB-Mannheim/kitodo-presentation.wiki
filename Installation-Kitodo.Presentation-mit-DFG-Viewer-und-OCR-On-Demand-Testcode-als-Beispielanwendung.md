@@ -13,7 +13,8 @@
 Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/) mit OCR-On-Demand Funktionalität gezeigt. Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers.
 
     cd /var/www/dfgviewer
-    sed -i s/7.2/7.4/ composer.json
+    composer config platform.php 7.4
+    #oder: sed -i s/7.2/7.4/ composer.json
     composer require slub/dfgviewer
     vendor/bin/typo3 extensionmanager:extension:install dlf
     vendor/bin/typo3 extensionmanager:extension:install dfgviewer
