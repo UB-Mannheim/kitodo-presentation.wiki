@@ -49,6 +49,8 @@ Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer e
     cd /var/www/html
     ln -s ../dfgviewer/public/* .
 
+Nun müssen noch einige PHP-Einstellungen vorgenommen werden: (einige Befehle sind möglicherweise nicht auf allen Distributionen vorhanden, so dass doe mods manuell kopiert/verschoben werden müssen)
+
     #aktiviere php7.4
     a2enmod php7.4
 
