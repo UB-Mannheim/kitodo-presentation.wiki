@@ -7,6 +7,9 @@
 2c. [Installation Kitodo.Presentation mit DFG Viewer und OCR On Demand Testcode als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-und-OCR-On-Demand-Testcode-als-Beispielanwendung)  
 
 # Installation Kitodo.Presentation
+
+## Installation
+
 Im Folgenden wird die Installation der TYPO3-Extension [Kitodo.Presentation (dlf)](https://extensions.typo3.org/extension/dlf/) gezeigt.
 
     cd /var/www/dfgviewer
@@ -14,8 +17,12 @@ Im Folgenden wird die Installation der TYPO3-Extension [Kitodo.Presentation (dlf
     composer require kitodo/presentation
     vendor/bin/typo3 extensionmanager:extension:install dlf
 
-Damit wird die neuste Version von Kitodo.Presentation installiert. Will man eine andere Version installieren muss man den composoer aufruf entsprechend anpassen. Hier am Beispiel für Presentation 3.3.x
+Damit wird die neuste Version von Kitodo.Presentation installiert. Will man eine andere Version installieren muss man den Composeraufruf entsprechend anpassen. Hier am Beispiel für Presentation 3.3.x
 
     composer require kitodo/presentation:^3.3
+
+...
+
+## Konfiguration
 
 ...
