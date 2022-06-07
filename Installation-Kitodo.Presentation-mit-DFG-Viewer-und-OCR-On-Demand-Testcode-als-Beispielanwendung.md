@@ -140,3 +140,8 @@ Um die Volltexterzeugung zu testen, benötigt man ein Dokument ohne vorhandenen 
 - https://getcomposer.org/doc/articles/troubleshooting.md
 - https://getcomposer.org/doc/04-schema.md#repositories
 - https://getcomposer.org/doc/articles/aliases.md#branch-alias
+
+
+# Vorschau
+![DFGviewer-OCR-On-Demand](https://user-images.githubusercontent.com/43964592/172356947-c20dd120-9477-4df5-b0fa-9d53a1badf6e.gif)
+https://user-images.githubusercontent.com/43964592/172356975-95cf1db3-95f1-40e6-8454-40d13f4b9a67.mp4
