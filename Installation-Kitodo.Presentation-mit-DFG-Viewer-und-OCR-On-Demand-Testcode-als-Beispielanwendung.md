@@ -69,10 +69,11 @@ Im Backend unter _Web -> Page -> DFG-Viewer_ auf den Button "+ Content" klicken 
     <div class="abstract">
 	<form method="get" action="index.php">
 	  <div>
-		<label for="mets">Fügen Sie hier den Link zu Ihrer <acronym title="(engl.) metadata encoding and transmission standard; (dt.) Metadatenkodierungs- und -übertragungsstandard">METS</acronym>-Datei bzw. <acronym title="(engl.) open archives initiative; (dt.) Initiative für freien Datenaustausch">OAI</acronym>-Schnittstelle ein:</label><br />
+		<label for="mets">Fügen Sie hier den Link zu Ihrer <acronym title="(engl.) metadata encoding and transmission standard; (dt.) Metadatenkodierungs- und -übertragungsstandard">METS</acronym>-Datei bzw. <acronym title="(engl.) open archives initiative; (dt.) Initiative für freien Datenaustausch">OAI</acronym>-Schnittstelle ein:</label> <br/>
 		<input type="hidden" name = "id" value = "2">
-		<input type="text" class="url" name="tx_dlf[id]" value="" /><br />
+		<input type="text" class="url" name="tx_dlf[id]" value="" required="true"/> <br/>
 		<input type="hidden" name="no_cache" value="1" />
+    		<input type="reset">
 		<input type="submit" class="submit" value="Demonstrator aufrufen!" />
 	  </div>
 	</form>
