@@ -65,3 +65,7 @@ Weitere Information und Beispiele kann man [hier](https://extensions.typo3.org/e
 Der Aufruf folgender Seite
 http://localhost/index.php?id=2&tx_dlf%5Bpage%5D=1&tx_dlf%5Bdouble%5D=0&tx_dlf%5Bid%5D=https%3A%2F%2Fdigital.slub-dresden.de%2Foai%2F%3Fverb%3DGetRecord%26metadataPrefix%3Dmets%26identifier%3Doai%3Ade%3Aslub-dresden%3Adb%3Aid-263566811&tx_dlf%5Bpagegrid%5D=1&cHash=3deb716062d5ea61c9640e5c5c5711dd
 sollte die Übersicht eines Digitalisates der SLUB Dresden öffnen. (Gegebenenfalls muss die id im Link angepasst werden und auf die Uid des Viewers gesetzt werden.)
+
+## Vorschau
+![DFGviewer-orig](https://user-images.githubusercontent.com/43964592/172356671-a3b27308-6e0e-44a9-a2cf-6acda9edddff.gif)
+https://user-images.githubusercontent.com/43964592/172356713-e8ac9f6b-cf4a-4343-ac43-cdae76f86a8b.mp4
