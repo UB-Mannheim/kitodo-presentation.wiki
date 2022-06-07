@@ -71,7 +71,7 @@ Im Backend unter _Web -> Page -> DFG-Viewer_ auf den Button "+ Content" klicken 
 	  <div>
 		<label for="mets">Fügen Sie hier den Link zu Ihrer <acronym title="(engl.) metadata encoding and transmission standard; (dt.) Metadatenkodierungs- und -übertragungsstandard">METS</acronym>-Datei bzw. <acronym title="(engl.) open archives initiative; (dt.) Initiative für freien Datenaustausch">OAI</acronym>-Schnittstelle ein:</label> <br/>
 		<input type="hidden" name = "id" value = "2">
-		<input type="text" class="url" name="tx_dlf[id]" value="" required="true"/> <br/>
+		<input type="text" class="url" name="tx_dlf[id]" value="" required="true" pattern="[0-9a-zA-Z].*" placeholder="https://digi.bib.uni-mannheim.de/fileadmin/digi/1652998276/1652998276.xml"/> <br/>
 		<input type="hidden" name="no_cache" value="1" />
 		<input type="reset">
 		<input type="submit" class="submit" value="Demonstrator aufrufen!" />
