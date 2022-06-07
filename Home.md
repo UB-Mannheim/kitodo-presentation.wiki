@@ -8,7 +8,16 @@
 2b. [Installation Kitodo.Presentation mit DFG Viewer als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-als-Beispielanwendung)  
 2c. [Installation Kitodo.Presentation mit DFG Viewer und OCR On Demand Testcode als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-und-OCR-On-Demand-Testcode-als-Beispielanwendung)  
 
-## Links
+## Vorschau
+### DFG Viewer (orig.):
+![DFGviewer-orig](https://user-images.githubusercontent.com/43964592/172353773-8ca7351a-40f3-408e-a412-6bd978d7b92f.gif)
+https://user-images.githubusercontent.com/43964592/172351982-d058053b-5991-45eb-8fb1-9cdada2b7f71.mp4
+
+### DFG Viewer (OCR-On-Demand):
+![DFGviewer-OCR-On-Demand](https://user-images.githubusercontent.com/43964592/172356175-6950d35b-102b-418e-bb43-90bdc3b924ff.gif)
+https://user-images.githubusercontent.com/43964592/172356233-6bff55a2-9977-460b-a7e5-e03eab5a2fb9.mp4
+
+## Weiterführende Links
 
 * http://dfg-viewer.de/en/the-project/
 * https://github.com/slub/dfg-viewer/
