@@ -73,7 +73,7 @@ Im Backend unter _Web -> Page -> DFG-Viewer_ auf den Button "+ Content" klicken 
 		<input type="hidden" name = "id" value = "2">
 		<input type="text" class="url" name="tx_dlf[id]" value="" required="true"/> <br/>
 		<input type="hidden" name="no_cache" value="1" />
-    		<input type="reset">
+		<input type="reset">
 		<input type="submit" class="submit" value="Demonstrator aufrufen!" />
 	  </div>
 	</form>
