@@ -46,9 +46,10 @@ Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer e
     cd /var/www/html
     ln -s ../dfgviewer/public/* .
 
-Nun müssen noch einige PHP-Einstellungen vorgenommen werden: (einige Befehle sind möglicherweise nicht auf allen Distributionen vorhanden, so dass doe mods manuell kopiert/verschoben werden müssen)
+Nun müssen noch einige PHP-Einstellungen vorgenommen werden: (einige Befehle sind möglicherweise nicht auf allen Distributionen vorhanden, so dass die mods manuell kopiert/verschoben werden müssen)
 
-    #aktiviere php7.4
+    # Aktiviere php7.4 (php8.1 für Debian bookworm).
+    # Normalerweise nicht notwendig, da es automatisch aktiviert wird.
     a2enmod php7.4
 
     # Füge eine apache2 Konfiguration hinzu:
