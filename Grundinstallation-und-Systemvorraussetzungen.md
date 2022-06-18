@@ -32,10 +32,7 @@ Als nächstes wird die Datenbank erstellt und ein Nutzer für Typo3 angelegt:
 
     # Erstelle eine neue datenbank "dfgviewer" mit dem user "TYPO3":
     mysqladmin create dfgviewer
-    mysql
-
-    MariaDB [(none)]> GRANT ALL ON dfgviewer.* TO typo3@localhost IDENTIFIED BY 'password';
-    MariaDB [(none)]> exit
+    mysql --execute="GRANT ALL ON dfgviewer.* TO typo3@localhost IDENTIFIED BY 'password';"
 
 ## Installation TYPO3 release 9
 Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer erfolgen.
