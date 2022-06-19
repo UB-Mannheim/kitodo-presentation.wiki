@@ -6,7 +6,7 @@
 2b. [Installation Kitodo.Presentation mit DFG Viewer als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-als-Beispielanwendung)  
 2c. [Installation Kitodo.Presentation mit DFG Viewer und OCR On Demand Testcode als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-und-OCR-On-Demand-Testcode-als-Beispielanwendung)  
 
-# Grundinstallation und Systemvorraussetzungen
+# Grundinstallation und Systemvoraussetzungen
 
 Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** und **PHP 7**, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian, Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.
 
@@ -107,3 +107,8 @@ Sonst wird die Seite nicht richtig geladen!
 ## Typo3 image processing setup (_optional_)
 
     apt install ghostscript graphicsmagick graphicsmagick-imagemagick-compat
+
+## Hilfe für Fehlersuche
+
+* https://www.typo3lexikon.de/typo3-tutorials/fehlermeldungen/oops-an-error-occurred.html
+
