@@ -69,7 +69,7 @@ Nun müssen noch einige PHP-Einstellungen vorgenommen werden: (einige Befehle si
 
 Nun ruft man http://localhost/ (oder http://localhost/typo3/install.php) mir dem Browser auf. Das [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html) sollte angezeigt werden. Lesen und beheben Sie alle Probleme, die in der Umgebungsübersicht angezeigt werden.
 Einige Probleme können z. B. sein:
-#### Problem _max_execution_time_ _and max_input_vars_:
+#### Problem _Low PHP script execution time_ and _PHP max_input_vars very low_ (_max_execution_time_ & _max_input_vars_):
 Ist auf diese Weise zu beheben:
 
     #create new modification file:
