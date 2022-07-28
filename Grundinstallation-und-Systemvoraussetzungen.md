@@ -49,6 +49,7 @@ Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer e
     chown -R www-data: dfgviewer
     cd /var/www/html
     ln -s ../dfgviewer/public/* .
+    ln -s ../dfgviewer/public/.htaccess
 
 Nun müssen noch einige PHP-Einstellungen vorgenommen werden: (einige Befehle sind möglicherweise nicht auf allen Distributionen vorhanden, so dass die mods manuell kopiert/verschoben werden müssen)
 
