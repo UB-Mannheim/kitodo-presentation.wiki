@@ -46,6 +46,7 @@ Presentation:
 DFG-Viewer:
 * http://dfg-viewer.de/en/the-project/
 * https://github.com/slub/dfg-viewer/
+* https://github.com/KIT-SOC4S/dfg-viewer
 * https://github.com/csidirop/dfg-viewer/tree/5.3-ocr
 * https://extensions.typo3.org/extension/dfgviewer/
 * https://docs.typo3.org/p/slub/dfgviewer/5.1/en-us/
