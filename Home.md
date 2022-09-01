@@ -34,5 +34,3 @@ https://user-images.githubusercontent.com/43964592/172356233-6bff55a2-9977-460b-
 * https://extensions.typo3.org/extension/dfgviewer/
 * https://extensions.typo3.org/extension/dlf/
 * https://docs.typo3.org/p/slub/dfgviewer/5.1/en-us/
-
-#test
