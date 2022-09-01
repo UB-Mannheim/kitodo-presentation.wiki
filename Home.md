@@ -8,7 +8,7 @@ For a complete overview of all features, visit the [Kitodo homepage](https://www
 
 ## Installationsanleitungen
 
-A. Manuelle Installation:
+A. Lokale Installation:
 1. [Grundinstallation und Systemvoraussetzungen](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Grundinstallation-und-Systemvoraussetzungen)
 2. Installation der Erweiterungen: (_eine Option wählen_)  
 2a. [Installation Kitodo.Presentation](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation)  
