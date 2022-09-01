@@ -135,14 +135,6 @@ Die Stammseite http://localhost/index.php?id=1 aufrufen und im Eingabefeld den L
 ## OCR-On-Demand
 Um die Volltexterzeugung zu testen, benötigt man ein Dokument ohne vorhandenen Volltext. Wird so ein Dokument im DFG-Viewer dargestellt, werden zwei zusätzliche Buttons angezeigt, mit denen man OCR für die aktuelle Seite oder das ganze Buch erstellen kann. Nach einem Reload der Seite sollte der Volltext vorhanden sein. Sollte er nicht angezeigt werden, kann man nachsehen,  ob er im Verzeichnis `/var/www/dfgviewer/public/fileadmin/fulltextFolder/logXXXXX/`angelegt wurde.
 
-
-# Links
-- https://docs.typo3.org/m/typo3/guide-installation/10.4/en-us/Composer/Index.html
-- https://getcomposer.org/doc/articles/troubleshooting.md
-- https://getcomposer.org/doc/04-schema.md#repositories
-- https://getcomposer.org/doc/articles/aliases.md#branch-alias
-
-
 # Vorschau
 ![DFGviewer-OCR-On-Demand](https://user-images.githubusercontent.com/43964592/172356947-c20dd120-9477-4df5-b0fa-9d53a1badf6e.gif)
 https://user-images.githubusercontent.com/43964592/172356975-95cf1db3-95f1-40e6-8454-40d13f4b9a67.mp4

@@ -35,13 +35,26 @@ https://user-images.githubusercontent.com/43964592/172351982-d058053b-5991-45eb-
 https://user-images.githubusercontent.com/43964592/172356233-6bff55a2-9977-460b-a7e5-e03eab5a2fb9.mp4
 
 ## Weiterführende Links
+Presentation:
+* https://www.kitodo.org/software/kitodopresentation/features
+* https://github.com/kitodo/kitodo-presentation
+* https://github.com/csidirop/kitodo-presentation/tree/3.3.x-ocr
+* https://github.com/UB-Mannheim/kitodo-presentation-docker
+* https://github.com/csidirop/kitodo-presentation-docker
+* https://extensions.typo3.org/extension/dlf/
 
+DFG-Viewer:
 * http://dfg-viewer.de/en/the-project/
 * https://github.com/slub/dfg-viewer/
-* https://github.com/kitodo/kitodo-presentation
-* https://wiki.typo3.org/MySQL_configuration
-* https://get.typo3.org/version/9.5.20
-* https://docs.typo3.org/m/typo3/guide-installation/master/en-us/QuickInstall/Composer/Index.html
+* https://github.com/csidirop/dfg-viewer/tree/5.3-ocr
 * https://extensions.typo3.org/extension/dfgviewer/
-* https://extensions.typo3.org/extension/dlf/
 * https://docs.typo3.org/p/slub/dfgviewer/5.1/en-us/
+
+Typo3:
+* https://get.typo3.org/version/9.5.20
+* https://wiki.typo3.org/MySQL_configuration
+* https://docs.typo3.org/m/typo3/guide-installation/master/en-us/QuickInstall/Composer/Index.html 
+* https://docs.typo3.org/m/typo3/guide-installation/10.4/en-us/Composer/Index.html
+* https://getcomposer.org/doc/articles/troubleshooting.md
+* https://getcomposer.org/doc/04-schema.md#repositories
+* https://getcomposer.org/doc/articles/aliases.md#branch-alias
