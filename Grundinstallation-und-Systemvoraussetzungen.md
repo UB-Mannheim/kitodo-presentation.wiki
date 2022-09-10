@@ -23,11 +23,9 @@ Zusätzlich sind die folgenden Pakete zu installieren:
 
     apt install libapache2-mod-php php-curl php-gd php-intl php-mysql php-xml php-zip
 
-Und folgende Apache2 Mods zu aktivieren:
+Und folgende Apache2-Module zu aktivieren:
 
-    a2enmod headers
-    a2enmod expires
-    a2enmod rewrite
+    a2enmod expires headers rewrite
 
 # Installation TYPO3
 
