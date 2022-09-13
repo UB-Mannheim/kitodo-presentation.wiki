@@ -57,6 +57,7 @@ TYPO3:
 * https://docs.typo3.org/m/typo3/guide-installation/master/en-us/QuickInstall/Composer/Index.html 
 * https://docs.typo3.org/m/typo3/guide-installation/10.4/en-us/Composer/Index.html
 * https://extensions.typo3.org/extension/typo3_console/
+* https://docs.typo3.org/p/helhum/typo3-console/7.1/en-us/CommandReference/Index.html
 * https://getcomposer.org/doc/articles/troubleshooting.md
 * https://getcomposer.org/doc/04-schema.md#repositories
 * https://getcomposer.org/doc/articles/aliases.md#branch-alias
