@@ -56,6 +56,7 @@ TYPO3:
 * https://wiki.typo3.org/MySQL_configuration
 * https://docs.typo3.org/m/typo3/guide-installation/master/en-us/QuickInstall/Composer/Index.html 
 * https://docs.typo3.org/m/typo3/guide-installation/10.4/en-us/Composer/Index.html
+* https://extensions.typo3.org/extension/typo3_console/
 * https://getcomposer.org/doc/articles/troubleshooting.md
 * https://getcomposer.org/doc/04-schema.md#repositories
 * https://getcomposer.org/doc/articles/aliases.md#branch-alias
