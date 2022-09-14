@@ -52,6 +52,7 @@ DFG-Viewer:
 * https://docs.typo3.org/p/slub/dfgviewer/5.1/en-us/
 
 TYPO3:
+* https://typo3.org/cms/roadmap
 * https://get.typo3.org/version/9.5.20
 * https://wiki.typo3.org/MySQL_configuration
 * https://docs.typo3.org/m/typo3/guide-installation/master/en-us/QuickInstall/Composer/Index.html 
