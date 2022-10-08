@@ -24,6 +24,55 @@ Damit wird die neuste Version von Kitodo.Presentation installiert. Will man eine
 
 ...
 
+### Installation solr
+
+_solr_ wird für die Volltextsuche benötigt.
+
+Die neueste Version wird so installiert (Stand 2022-10-08):
+
+```
+wget https://downloads.apache.org/lucene/solr/8.11.2/solr-8.11.2.tgz
+tar xzf solr-8.11.2.tgz 
+solr-8.11.2/bin/install_solr_service.sh solr-8.11.2.tgz 
+```
+
+Protokoll der Installation:
+
+```
+id: ‘solr’: no such user
+Creating new user: solr
+Adding system user `solr' (UID 113) ...
+Adding new group `solr' (GID 122) ...
+Adding new user `solr' (UID 113) with group `solr' ...
+Creating home directory `/var/solr' ...
+
+Extracting solr-8.11.2.tgz to /opt
+
+
+Installing symlink /opt/solr -> /opt/solr-8.11.2 ...
+
+
+Installing /etc/init.d/solr script ...
+
+
+Installing /etc/default/solr.in.sh ...
+
+Service solr installed.
+Customize Solr startup configuration in /etc/default/solr.in.sh
+● solr.service - LSB: Controls Apache Solr as a Service
+     Loaded: loaded (/etc/init.d/solr; generated)
+     Active: active (exited) since Sat 2022-10-08 21:13:24 CEST; 5s ago
+       Docs: man:systemd-sysv-generator(8)
+    Process: 146069 ExecStart=/etc/init.d/solr start (code=exited, status=0/SUCCESS)
+        CPU: 8ms
+
+Oct 08 21:13:21 ocr-02 systemd[1]: Starting LSB: Controls Apache Solr as a Service...
+Oct 08 21:13:21 ocr-02 su[146071]: (to solr) root on none
+Oct 08 21:13:21 ocr-02 su[146071]: pam_unix(su-l:session): session opened for user solr(uid=113) by (uid=0)
+Oct 08 21:13:23 ocr-02 solr[146145]: Started Solr server on port 8983 (pid=146141). Happy searching!
+Oct 08 21:13:24 ocr-02 systemd[1]: Started LSB: Controls Apache Solr as a Service.
+```
+
 ## Konfiguration
 
 ...
