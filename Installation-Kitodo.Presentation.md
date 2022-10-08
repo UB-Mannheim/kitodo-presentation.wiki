@@ -73,6 +73,8 @@ Oct 08 21:13:23 ocr-02 solr[146145]: Started Solr server on port 8983 (pid=14614
 Oct 08 21:13:24 ocr-02 systemd[1]: Started LSB: Controls Apache Solr as a Service.
 ```
 
+Siehe auch https://idroot.us/install-apache-solr-debian-11/.
+
 ## Konfiguration
 
 ...
