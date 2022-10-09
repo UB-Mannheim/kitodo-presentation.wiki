@@ -138,3 +138,9 @@ Um die Volltexterzeugung zu testen, benötigt man ein Dokument ohne vorhandenen 
 # Vorschau
 ![DFGviewer-OCR-On-Demand](https://user-images.githubusercontent.com/43964592/172356947-c20dd120-9477-4df5-b0fa-9d53a1badf6e.gif)
 https://user-images.githubusercontent.com/43964592/172356975-95cf1db3-95f1-40e6-8454-40d13f4b9a67.mp4
+
+# Anwendungsbeispiele
+
+METS-Dateien für den Test der OCR-Funktionalität findet man u. a. bei den
+[Bibliotheken, die Kitodo.Presentation verwenden](https://docs.typo3.org/p/kitodo/presentation/3.3/en-us/Introduction/Index.html).
+
