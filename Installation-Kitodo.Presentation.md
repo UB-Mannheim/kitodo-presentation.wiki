@@ -73,7 +73,15 @@ Oct 08 21:13:23 ocr-02 solr[146145]: Started Solr server on port 8983 (pid=14614
 Oct 08 21:13:24 ocr-02 systemd[1]: Started LSB: Controls Apache Solr as a Service.
 ```
 
-Siehe auch https://idroot.us/install-apache-solr-debian-11/.
+Anschließend sind noch Konfigurationsdateien und ein Plugin von Kitodo.Presentation ins Verzeichnis von solr zu kopieren:
+
+```
+cp -av public/typo3conf/ext/dlf/Configuration/ApacheSolr/configsets/dlf /opt/solr/server/solr/configsets/
+mkdir -p /opt/solr/contrib/ocrsearch/lib
+cp -av public/typo3conf/ext/dlf/Build/Test/solr/contrib/ocrsearch/lib/solr-ocrhighlighting-0.7.1.jar /opt/solr/contrib/ocrsearch/lib/
+```
+
+Siehe auch https://idroot.us/install-apache-solr-debian-11/ und https://docs.typo3.org/p/kitodo/presentation/3.3/en-us/Configuration/Index.html.
 
 ## Konfiguration
 
