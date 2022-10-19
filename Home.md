@@ -35,7 +35,7 @@ B. Installation mit Docker:
 [-> As video](https://user-images.githubusercontent.com/43964592/172356233-6bff55a2-9977-460b-a7e5-e03eab5a2fb9.mp4)
 
 ## Weiterführende Links
-Presentation:
+### Presentation
 * https://www.kitodo.org/software/kitodopresentation/features
 * https://github.com/kitodo/kitodo-presentation
 * https://github.com/csidirop/kitodo-presentation/tree/3.3.x-ocr
@@ -43,7 +43,7 @@ Presentation:
 * https://github.com/csidirop/kitodo-presentation-docker
 * https://extensions.typo3.org/extension/dlf/
 
-DFG-Viewer:
+### DFG-Viewer
 * http://dfg-viewer.de/en/the-project/
 * https://github.com/slub/dfg-viewer/
 * https://github.com/KIT-SOC4S/dfg-viewer
@@ -51,12 +51,12 @@ DFG-Viewer:
 * https://extensions.typo3.org/extension/dfgviewer/
 * https://docs.typo3.org/p/slub/dfgviewer/5.1/en-us/
 
-METS-Beispiele:
+### METS-Beispiele
 * https://gdz.sub.uni-goettingen.de/mets/PPN001458469.mets.xml. Weitere für Göttingen über die Sammlung, z. B. VD17 https://gdz.sub.uni-goettingen.de/collection/vd17-mainstream, dort Werk auswählen. Den METS-Link findet man bei "Export".
 * https://publikationsserver.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml. Die TU Braunschweig hat nur wenige Sammlungen. Über https://publikationsserver.tu-braunschweig.de/content/collections/childrens_books.xml findet man digitalisierte Kinderbücher. Teilweise sind diese nur als PDF online, aber ansonsten ist auch ein METS-Link dabei.
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN65627140X, http://gei-digital.gei.de/viewer/metsresolver?id=PPN816659915. Den METS-Link muss man über die PPN selbst erzeugen. Sammlungen: https://gei-digital.gei.de/viewer/index/. Die PPN findet man über "Bibliografische Daten".
 
-TYPO3:
+### TYPO3
 * https://typo3.org/cms/roadmap
 * https://get.typo3.org/version/9.5.20
 * https://wiki.typo3.org/MySQL_configuration
