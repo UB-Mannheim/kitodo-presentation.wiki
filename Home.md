@@ -52,9 +52,22 @@ B. Installation mit Docker:
 * https://docs.typo3.org/p/slub/dfgviewer/5.1/en-us/
 
 ### METS-Beispiele
-* https://gdz.sub.uni-goettingen.de/mets/PPN001458469.mets.xml. Weitere für Göttingen über die Sammlung, z. B. VD17 https://gdz.sub.uni-goettingen.de/collection/vd17-mainstream, dort Werk auswählen. Den METS-Link findet man bei "Export".
-* https://publikationsserver.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml. Die TU Braunschweig hat nur wenige Sammlungen. Über https://publikationsserver.tu-braunschweig.de/content/collections/childrens_books.xml findet man digitalisierte Kinderbücher. Teilweise sind diese nur als PDF online, aber ansonsten ist auch ein METS-Link dabei, allerdings anscheinend nicht immer (https://nbn-resolving.org/urn:nbn:de:gbv:084-20292) und das METS ist eventuell unbrauchbar.
-* http://gei-digital.gei.de/viewer/metsresolver?id=PPN65627140X, http://gei-digital.gei.de/viewer/metsresolver?id=PPN816659915. Den METS-Link muss man über die PPN selbst erzeugen. Sammlungen: https://gei-digital.gei.de/viewer/index/. Die PPN findet man über "Bibliografische Daten".
+
+#### [TU Braunschweig](https://www.tu-braunschweig.de/ub)
+* https://publikationsserver.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml
+Die TU Braunschweig hat nur wenige Sammlungen. Über https://publikationsserver.tu-braunschweig.de/content/collections/childrens_books.xml findet man digitalisierte Kinderbücher. Teilweise sind diese nur als PDF online, aber ansonsten ist auch ein METS-Link dabei, allerdings anscheinend nicht immer (https://nbn-resolving.org/urn:nbn:de:gbv:084-20292) und das METS ist eventuell unbrauchbar.
+
+#### [Georg-Eckert-Institut Braunschweig](https://www.gei.de/)
+* http://gei-digital.gei.de/viewer/metsresolver?id=PPN65627140X
+* http://gei-digital.gei.de/viewer/metsresolver?id=PPN816659915
+Den METS-Link muss man über die PPN selbst erzeugen. Sammlungen: https://gei-digital.gei.de/viewer/index/. Die PPN findet man über "Bibliografische Daten".
+
+#### [UB Freiburg](https://www.ub.uni-freiburg.de/)
+* http://dl.ub.uni-freiburg.de/diglit/gobeo1647/mets
+
+#### [SUB Göttingen](https://sub.uni-goettingen.de/)
+* https://gdz.sub.uni-goettingen.de/mets/PPN001458469.mets.xml
+Weitere für Göttingen über die Sammlung, z. B. VD17 https://gdz.sub.uni-goettingen.de/collection/vd17-mainstream, dort Werk auswählen. Den METS-Link findet man bei "Export".
 
 ### TYPO3
 * https://typo3.org/cms/roadmap
