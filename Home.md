@@ -35,21 +35,6 @@ B. Installation mit Docker:
 [-> As video](https://user-images.githubusercontent.com/43964592/172356233-6bff55a2-9977-460b-a7e5-e03eab5a2fb9.mp4)
 
 ## Weiterführende Links
-### Presentation
-* https://www.kitodo.org/software/kitodopresentation/features
-* https://github.com/kitodo/kitodo-presentation
-* https://github.com/csidirop/kitodo-presentation/tree/3.3.x-ocr
-* https://github.com/UB-Mannheim/kitodo-presentation-docker
-* https://github.com/csidirop/kitodo-presentation-docker
-* https://extensions.typo3.org/extension/dlf/
-
-### DFG-Viewer
-* http://dfg-viewer.de/en/the-project/
-* https://github.com/slub/dfg-viewer/
-* https://github.com/KIT-SOC4S/dfg-viewer
-* https://github.com/csidirop/dfg-viewer/tree/5.3-ocr
-* https://extensions.typo3.org/extension/dfgviewer/
-* https://docs.typo3.org/p/slub/dfgviewer/5.1/en-us/
 
 ### METS-Beispiele
 
@@ -71,6 +56,23 @@ Die TU Braunschweig hat nur wenige Sammlungen. Über https://publikationsserver.
 * https://gdz.sub.uni-goettingen.de/mets/PPN001458469.mets.xml
 
 Weitere für Göttingen über die Sammlung, z. B. VD17 https://gdz.sub.uni-goettingen.de/collection/vd17-mainstream, dort Werk auswählen. Den METS-Link findet man bei "Export".
+
+### Presentation
+* https://www.kitodo.org/software/kitodopresentation/features
+* https://github.com/kitodo/kitodo-presentation
+* https://github.com/csidirop/kitodo-presentation/tree/3.3.x-ocr
+* https://github.com/UB-Mannheim/kitodo-presentation-docker
+* https://github.com/csidirop/kitodo-presentation-docker
+* https://extensions.typo3.org/extension/dlf/
+
+### DFG-Viewer
+* http://dfg-viewer.de/en/the-project/
+* https://github.com/slub/dfg-viewer/
+* https://github.com/KIT-SOC4S/dfg-viewer
+* https://github.com/csidirop/dfg-viewer/tree/5.3-ocr
+* https://extensions.typo3.org/extension/dfgviewer/
+* https://docs.typo3.org/p/slub/dfgviewer/5.1/en-us/
+
 
 ### TYPO3
 * https://typo3.org/cms/roadmap
