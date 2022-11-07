@@ -36,16 +36,8 @@ B. Installation mit Docker:
 
 ## METS-Beispiele
 
-Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, die mit Kitodo.Presentation verwendet werden können.
+Nachfolgend finden sich einige Beispiele in alphabetischer Reihenfolge für METS-Dateien **ohne Volltexte**, die mit Kitodo.Presentation verwendet werden können.
 (Stand 2022.11)
-
-### [UB Mannheim](https://www.bib.uni-mannheim.de/)
-* https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59087/59087.xml
-* https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59088/59088.xml
-
-**Sammlungen:** https://digi.bib.uni-mannheim.de/
-
-**Anmerkung:** Viele Digitalisate haben bereits Volltexte.
 
 ### [Georg-Eckert-Institut Braunschweig](https://www.gei.de/)
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN65627140X (GEI)
@@ -57,6 +49,33 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 **Anmerkung 1:** Den METS-Link findet man unter dem Reiter "Zitieren und Nachnutzen". Falls dieser dort nicht aufgeführt wird muss man ihn über die PPN selbst erzeugen. Die PPN findet man über dem Reiter "Bibliografische Daten" oder wenn man dem Link "Gesamtwerk" folgt. Hat man die PPN fügt man sie am Ende der URL ein: `http://gei-digital.gei.de/viewer/metsresolver?id=` ein.
 
 **Anmerkung 2:** Nicht alle METS lassen sich mit Kitodo.Presentation darstellen. zb. https://gei-digital.gei.de/viewer/metsresolver?id=PPN620983388 (Hier felt der `fileSec` Abschnitt vollständig. Kein Werk? Sammlung?)
+
+
+### [Münchener Digitalisierungszentrum](https://www.digitale-sammlungen.de/)
+**Sammlungen:** https://www.digitale-sammlungen.de/de/sammlungen
+
+**Anmerkung:** Allgemeine Sammlung aus diversen Quellen. Nicht alle führen zu METS-Dateien.
+
+
+### [SLUB](https://www.slub-dresden.de/)
+* https://digital.slub-dresden.de/oai?verb=GetRecord&metadataPrefix=mets&identifier=oai:de:slub-dresden:db:id-263566811
+
+**Sammlungen:** https://digital.slub-dresden.de/kollektionen
+
+**Exempl. Sammlung:** https://digital.slub-dresden.de/kollektionen/1158
+
+**Anmerkung:** Viele Digitalisate haben bereits Volltexte.
+
+
+### [SUB Göttingen](https://sub.uni-goettingen.de/)
+* https://gdz.sub.uni-goettingen.de/mets/PPN001458469.mets.xml
+* https://gdz.sub.uni-goettingen.de/mets/PPN1810742196.mets.xml
+
+**Sammlungen:** https://gdz.sub.uni-goettingen.de/
+
+**Exempl. Sammlung:** https://gdz.sub.uni-goettingen.de/collection/vd17-mainstream
+
+**Anmerkung:** Den METS-Link findet man bei "Export" -> "Andere Formate".
 
 
 ### [TU Braunschweig](https://www.tu-braunschweig.de/ub)
@@ -76,22 +95,11 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 **Sammlungen:** https://www.ub.uni-freiburg.de/go/dipro
 
 
-### [SUB Göttingen](https://sub.uni-goettingen.de/)
-* https://gdz.sub.uni-goettingen.de/mets/PPN001458469.mets.xml
-* https://gdz.sub.uni-goettingen.de/mets/PPN1810742196.mets.xml
+### [UB Mannheim](https://www.bib.uni-mannheim.de/)
+* https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59087/59087.xml
+* https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59088/59088.xml
 
-**Sammlungen:** https://gdz.sub.uni-goettingen.de/
-
-**Exempl. Sammlung:** https://gdz.sub.uni-goettingen.de/collection/vd17-mainstream
-
-**Anmerkung:** Den METS-Link findet man bei "Export" -> "Andere Formate".
-
-### [SLUB](https://www.slub-dresden.de/)
-* https://digital.slub-dresden.de/oai?verb=GetRecord&metadataPrefix=mets&identifier=oai:de:slub-dresden:db:id-263566811
-
-**Sammlungen:** https://digital.slub-dresden.de/kollektionen
-
-**Exempl. Sammlung:** https://digital.slub-dresden.de/kollektionen/1158
+**Sammlungen:** https://digi.bib.uni-mannheim.de/
 
 **Anmerkung:** Viele Digitalisate haben bereits Volltexte.
 
@@ -103,11 +111,6 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 
 **Anmerkung:** Noch keinen Weg gefunden, um METS-Links zu erhalten.
 
-
-### [Münchener Digitalisierungszentrum](https://www.digitale-sammlungen.de/)
-**Sammlungen:** https://www.digitale-sammlungen.de/de/sammlungen
-
-**Anmerkung:** Allgemeine Sammlung aus diversen Quellen. Nicht alle führen zu METS-Dateien.
 
 ## Weiterführende Links
 ### Presentation
