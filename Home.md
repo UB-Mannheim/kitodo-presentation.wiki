@@ -38,24 +38,75 @@ B. Installation mit Docker:
 
 ### METS-Beispiele
 
-#### [Georg-Eckert-Institut Braunschweig](https://www.gei.de/)
-* http://gei-digital.gei.de/viewer/metsresolver?id=PPN65627140X
-* http://gei-digital.gei.de/viewer/metsresolver?id=PPN816659915
+Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, die mit Kitodo.Presentation verwendet werden können.
+(Stand 2022.11)
 
-Den METS-Link muss man über die PPN selbst erzeugen. Sammlungen: https://gei-digital.gei.de/viewer/index/. Die PPN findet man über "Bibliografische Daten".
+#### [UB Mannheim](https://www.bib.uni-mannheim.de/)
+* https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59087/59087.xml
+* https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59088/59088.xml
+
+**Sammlungen:** https://digi.bib.uni-mannheim.de/
+
+**Anmerkung:** Viele Digitalisate haben bereits Volltete.
+
+#### [Georg-Eckert-Institut Braunschweig](https://www.gei.de/)
+* http://gei-digital.gei.de/viewer/metsresolver?id=PPN65627140X (GEI)
+* http://gei-digital.gei.de/viewer/metsresolver?id=PPN647735415 (GEI)
+* http://gei-digital.gei.de/viewer/metsresolver?id=PPN816659915 (ULB Halle)
+
+**Sammlungen:** https://gei-digital.gei.de/viewer/index/ .
+
+**Anmerkung 1:** Den METS-Link findet man unter dem Reiter "Zitieren und Nachnutzen". Falls dieser dort nicht aufgeführt wird muss man ihn über die PPN selbst erzeugen. Die PPN findet man über dem Reiter "Bibliografische Daten" oder wenn man dem Link "Gesamtwerk" folgt. Hat man die PPN fügt man sie am Ende der URL ein: `http://gei-digital.gei.de/viewer/metsresolver?id=` ein.
+
+**Anmerkung 2:** Nicht alle METS lassen sich mit Kitodo.Presentation darstellen. zb. https://gei-digital.gei.de/viewer/metsresolver?id=PPN620983388 (Hier felt der `fileSec` Abschnitt vollständig. Kein Werk? Sammlung?)
+
 
 #### [TU Braunschweig](https://www.tu-braunschweig.de/ub)
 * https://publikationsserver.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml
+* https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml
 
-Die TU Braunschweig hat nur wenige Sammlungen. Über https://publikationsserver.tu-braunschweig.de/content/collections/childrens_books.xml findet man digitalisierte Kinderbücher. Teilweise sind diese nur als PDF online, aber ansonsten ist auch ein METS-Link dabei, allerdings anscheinend nicht immer (https://nbn-resolving.org/urn:nbn:de:gbv:084-20292) und das METS ist eventuell unbrauchbar.
+**Exempl. Sammlung:** https://publikationsserver.tu-braunschweig.de/content/collections/childrens_books.xml 
+
+**Anmerkung:** Die TU Braunschweig hat nur wenige Sammlungen. Über den obigen Link findet man digitalisierte Kinderbücher. Teilweise sind diese nur als PDF online, aber ansonsten ist auch ein METS-Link dabei (unter "Dateien"), allerdings anscheinend nicht immer (https://nbn-resolving.org/urn:nbn:de:gbv:084-20292). Die meisten (alle?) METS sind eventuell unbrauchbar (zB.: https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml -> Bildlinks verweisen auf einen lokalen *relativen* Pfad: http://localhost/max/00000028.jpg).
+
 
 #### [UB Freiburg](https://www.ub.uni-freiburg.de/)
 * http://dl.ub.uni-freiburg.de/diglit/gobeo1647/mets
+* http://dl.ub.uni-freiburg.de/diglitData2/mets/stapff1704.xml
+* http://dl.ub.uni-freiburg.de/diglitData/mets/hs1001-3.xml
+
+**Sammlungen:** https://www.ub.uni-freiburg.de/go/dipro
+
 
 #### [SUB Göttingen](https://sub.uni-goettingen.de/)
 * https://gdz.sub.uni-goettingen.de/mets/PPN001458469.mets.xml
+* https://gdz.sub.uni-goettingen.de/mets/PPN1810742196.mets.xml
 
-Weitere für Göttingen über die Sammlung, z. B. VD17 https://gdz.sub.uni-goettingen.de/collection/vd17-mainstream, dort Werk auswählen. Den METS-Link findet man bei "Export".
+**Sammlungen:** https://gdz.sub.uni-goettingen.de/
+
+**Exempl. Sammlung:** https://gdz.sub.uni-goettingen.de/collection/vd17-mainstream
+
+**Anmerkung:** Den METS-Link findet man bei "Export" -> "Andere Formate".
+
+#### [SLUB](https://www.slub-dresden.de/)
+* https://digital.slub-dresden.de/oai?verb=GetRecord&metadataPrefix=mets&identifier=oai:de:slub-dresden:db:id-263566811
+
+**Sammlungen:** https://digital.slub-dresden.de/kollektionen
+**Exempl. Sammlung:** https://digital.slub-dresden.de/kollektionen/1158
+
+**Anmerkung:** Viele Digitalisate haben bereits Volltete.
+
+
+#### [ULB Halle](https://bibliothek.uni-halle.de/)
+* ...
+
+**Sammlungen:** https://digital.bibliothek.uni-halle.de/hd/nav/classification/656128 .
+
+**Anmerkung:** Noch keinen Weg gefunden, um METS-Links zu erhalten.
+
+
+#### [Münchener Digitalisierungszentrum](https://www.digitale-sammlungen.de/)
+**Sammlungen:** https://www.digitale-sammlungen.de/de/sammlungen
 
 ### Presentation
 * https://www.kitodo.org/software/kitodopresentation/features
