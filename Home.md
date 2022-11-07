@@ -52,7 +52,7 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN647735415 (GEI)
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN816659915 (ULB Halle)
 
-**Sammlungen:** https://gei-digital.gei.de/viewer/index/ .
+**Sammlungen:** https://gei-digital.gei.de/viewer/index/
 
 **Anmerkung 1:** Den METS-Link findet man unter dem Reiter "Zitieren und Nachnutzen". Falls dieser dort nicht aufgeführt wird muss man ihn über die PPN selbst erzeugen. Die PPN findet man über dem Reiter "Bibliografische Daten" oder wenn man dem Link "Gesamtwerk" folgt. Hat man die PPN fügt man sie am Ende der URL ein: `http://gei-digital.gei.de/viewer/metsresolver?id=` ein.
 
@@ -63,7 +63,7 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 * https://publikationsserver.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml
 * https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml
 
-**Exempl. Sammlung:** https://publikationsserver.tu-braunschweig.de/content/collections/childrens_books.xml 
+**Exempl. Sammlung:** https://publikationsserver.tu-braunschweig.de/content/collections/childrens_books.xml
 
 **Anmerkung:** Die TU Braunschweig hat nur wenige Sammlungen. Über den obigen Link findet man digitalisierte Kinderbücher. Teilweise sind diese nur als PDF online, aber ansonsten ist auch ein METS-Link dabei (unter "Dateien"), allerdings anscheinend nicht immer (https://nbn-resolving.org/urn:nbn:de:gbv:084-20292). Die meisten (alle?) METS sind eventuell unbrauchbar (zB.: https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml -> Bildlinks verweisen auf einen lokalen *relativen* Pfad: http://localhost/max/00000028.jpg).
 
@@ -96,15 +96,16 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 
 
 ### [ULB Halle](https://bibliothek.uni-halle.de/)
-* ...
+* ... (siehe GEI)
 
-**Sammlungen:** https://digital.bibliothek.uni-halle.de/hd/nav/classification/656128 .
+**Sammlungen:** https://digital.bibliothek.uni-halle.de/hd/nav/classification/656128
 
 **Anmerkung:** Noch keinen Weg gefunden, um METS-Links zu erhalten.
 
 
 ### [Münchener Digitalisierungszentrum](https://www.digitale-sammlungen.de/)
 **Sammlungen:** https://www.digitale-sammlungen.de/de/sammlungen
+**Anmerkung:** Allgemeine Sammlung aus diversen Quellen. Nicht alle führen zu METS-Dateien.
 
 ## Weiterführende Links
 ### Presentation
@@ -128,7 +129,7 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 * https://typo3.org/cms/roadmap
 * https://get.typo3.org/version/9.5.20
 * https://wiki.typo3.org/MySQL_configuration
-* https://docs.typo3.org/m/typo3/guide-installation/master/en-us/QuickInstall/Composer/Index.html 
+* https://docs.typo3.org/m/typo3/guide-installation/master/en-us/QuickInstall/Composer/Index.html
 * https://docs.typo3.org/m/typo3/guide-installation/10.4/en-us/Composer/Index.html
 * https://extensions.typo3.org/extension/typo3_console/
 * https://docs.typo3.org/p/helhum/typo3-console/7.1/en-us/CommandReference/Index.html
