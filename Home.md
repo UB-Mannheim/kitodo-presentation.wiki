@@ -34,14 +34,12 @@ B. Installation mit Docker:
 ![DFGviewer-OCR-On-Demand](https://user-images.githubusercontent.com/43964592/172356175-6950d35b-102b-418e-bb43-90bdc3b924ff.gif)
 [-> As video](https://user-images.githubusercontent.com/43964592/172356233-6bff55a2-9977-460b-a7e5-e03eab5a2fb9.mp4)
 
-## Weiterführende Links
-
-### METS-Beispiele
+## METS-Beispiele
 
 Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, die mit Kitodo.Presentation verwendet werden können.
 (Stand 2022.11)
 
-#### [UB Mannheim](https://www.bib.uni-mannheim.de/)
+### [UB Mannheim](https://www.bib.uni-mannheim.de/)
 * https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59087/59087.xml
 * https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59088/59088.xml
 
@@ -49,7 +47,7 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 
 **Anmerkung:** Viele Digitalisate haben bereits Volltete.
 
-#### [Georg-Eckert-Institut Braunschweig](https://www.gei.de/)
+### [Georg-Eckert-Institut Braunschweig](https://www.gei.de/)
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN65627140X (GEI)
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN647735415 (GEI)
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN816659915 (ULB Halle)
@@ -61,7 +59,7 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 **Anmerkung 2:** Nicht alle METS lassen sich mit Kitodo.Presentation darstellen. zb. https://gei-digital.gei.de/viewer/metsresolver?id=PPN620983388 (Hier felt der `fileSec` Abschnitt vollständig. Kein Werk? Sammlung?)
 
 
-#### [TU Braunschweig](https://www.tu-braunschweig.de/ub)
+### [TU Braunschweig](https://www.tu-braunschweig.de/ub)
 * https://publikationsserver.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml
 * https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml
 
@@ -70,7 +68,7 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 **Anmerkung:** Die TU Braunschweig hat nur wenige Sammlungen. Über den obigen Link findet man digitalisierte Kinderbücher. Teilweise sind diese nur als PDF online, aber ansonsten ist auch ein METS-Link dabei (unter "Dateien"), allerdings anscheinend nicht immer (https://nbn-resolving.org/urn:nbn:de:gbv:084-20292). Die meisten (alle?) METS sind eventuell unbrauchbar (zB.: https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml -> Bildlinks verweisen auf einen lokalen *relativen* Pfad: http://localhost/max/00000028.jpg).
 
 
-#### [UB Freiburg](https://www.ub.uni-freiburg.de/)
+### [UB Freiburg](https://www.ub.uni-freiburg.de/)
 * http://dl.ub.uni-freiburg.de/diglit/gobeo1647/mets
 * http://dl.ub.uni-freiburg.de/diglitData2/mets/stapff1704.xml
 * http://dl.ub.uni-freiburg.de/diglitData/mets/hs1001-3.xml
@@ -78,7 +76,7 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 **Sammlungen:** https://www.ub.uni-freiburg.de/go/dipro
 
 
-#### [SUB Göttingen](https://sub.uni-goettingen.de/)
+### [SUB Göttingen](https://sub.uni-goettingen.de/)
 * https://gdz.sub.uni-goettingen.de/mets/PPN001458469.mets.xml
 * https://gdz.sub.uni-goettingen.de/mets/PPN1810742196.mets.xml
 
@@ -88,7 +86,7 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 
 **Anmerkung:** Den METS-Link findet man bei "Export" -> "Andere Formate".
 
-#### [SLUB](https://www.slub-dresden.de/)
+### [SLUB](https://www.slub-dresden.de/)
 * https://digital.slub-dresden.de/oai?verb=GetRecord&metadataPrefix=mets&identifier=oai:de:slub-dresden:db:id-263566811
 
 **Sammlungen:** https://digital.slub-dresden.de/kollektionen
@@ -97,7 +95,7 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 **Anmerkung:** Viele Digitalisate haben bereits Volltete.
 
 
-#### [ULB Halle](https://bibliothek.uni-halle.de/)
+### [ULB Halle](https://bibliothek.uni-halle.de/)
 * ...
 
 **Sammlungen:** https://digital.bibliothek.uni-halle.de/hd/nav/classification/656128 .
@@ -105,9 +103,10 @@ Nachfolgend finden sich einige Beispiele für METS-Dateien **ohne Volltexte**, d
 **Anmerkung:** Noch keinen Weg gefunden, um METS-Links zu erhalten.
 
 
-#### [Münchener Digitalisierungszentrum](https://www.digitale-sammlungen.de/)
+### [Münchener Digitalisierungszentrum](https://www.digitale-sammlungen.de/)
 **Sammlungen:** https://www.digitale-sammlungen.de/de/sammlungen
 
+## Weiterführende Links
 ### Presentation
 * https://www.kitodo.org/software/kitodopresentation/features
 * https://github.com/kitodo/kitodo-presentation
