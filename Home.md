@@ -39,6 +39,43 @@ B. Installation mit Docker:
 Nachfolgend finden sich einige Beispiele in alphabetischer Reihenfolge für METS-Dateien **ohne Volltexte**, die mit Kitodo.Presentation verwendet werden können.
 (Stand 2022.11)
 
+### [Bibliotheksverbund Bayern](https://www.bib-bvb.de/)
+* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-824&pid=13400522
+* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-824&pid=13379257
+* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-384&pid=648498
+* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-384&pid=9443484
+
+**Exempl. Sammlung:** http://digital.bib-bvb.de/collections/KUEI/#/documents/DTL-5559
+
+**Anmerkung:** Einheitliche Presentation (Digiviewer) der Digitalisate aller Mitglieder des Verbundes. Die meisten liegen leider nur im MarcXML- oder sogar nur im PDF-Format vor.   
+Zu den Mitgliedern gehören:
+
+* UB Augsburg
+* UB Bayreuth
+* UB Erlangen-Nürnberg
+* UB Regensburg
+* UB Eichstätt-Ingonstadt
+* SUSTB Augsburg
+* Staatsbibliothek Bamberg
+* Zentralinstitut für Kunstgeschichte
+* ...
+
+Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen Link zum DFG Viewer. Dieser befindet sich in der linken Seitenleiste über den Tabs und unter dem Logo der Institution. Durch diesen lässt sich auch der METS-Link erzeugen: Dazu kopiert man den hinten Teil der URL der *nach* `https://dfg-viewer.de/show/?set[mets]=` kommt. Diesen muss man "zurück dekodieren", dies kann man bspw. mit dieser Seite machen: https://www.urldecoder.io/
+
+
+### [BLB Karlsruhe](https://blb-karlsruhe.de/)
+
+* https://digital.blb-karlsruhe.de/oai?verb=GetRecord&metadataPrefix=mets&identifier=4314364
+* https://digital.blb-karlsruhe.de/oai?verb=GetRecord&metadataPrefix=mets&identifier=5654690
+* https://digital.blb-karlsruhe.de/oai?verb=GetRecord&metadataPrefix=mets&identifier=4807107
+
+**Sammlungen:** https://digital.blb-karlsruhe.de/
+
+**Exempl. Sammlung:** https://digital.blb-karlsruhe.de/topic/view/5912519
+
+**Anmerkung:** Um den METS-Link zu erhalten muss man unter "Links" dem Link zum "IIIF-Viewer" folgen. Es öffnet sich ein Viewer. Oben recht befindet sich ein kleiner Button mit einem `i` und der Beschriftung "Informationen/Metadaten über dieses Objekt anzeigen". Wenn man diesen anklickt erscheinen mehr Informationen zu dem Werk, unteranderem auch der METS-Link unter "Links".
+
+
 ### [Georg-Eckert-Institut Braunschweig](https://www.gei.de/)
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN65627140X (GEI)
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN647735415 (GEI)
@@ -51,10 +88,26 @@ Nachfolgend finden sich einige Beispiele in alphabetischer Reihenfolge für METS
 **Anmerkung 2:** Nicht alle METS lassen sich mit Kitodo.Presentation darstellen. zb. https://gei-digital.gei.de/viewer/metsresolver?id=PPN620983388 (Hier felt der `fileSec` Abschnitt vollständig. Kein Werk? Sammlung?)
 
 
-### [Münchener Digitalisierungszentrum](https://www.digitale-sammlungen.de/)
+### [Kreisarchiv Calw](https://www.kreisarchiv-calw.de/)
+* https://digital.kreisarchiv-calw.de/kawcp/oai/?verb=GetRecord&metadataPrefix=mets&mode=view&identifier=97536 (OAI / läd nicht)
+
+**Sammlungen:** https://digital.kreisarchiv-calw.de/
+
+
+### [Münchener Digitalisierungszentrum](https://www.digitale-sammlungen.de/) & [Bayerische Staatsbibliothek](https://www.bsb-muenchen.de/)
+* http://daten.digitale-sammlungen.de/~db/mets/bsb00107766_mets.xml
+* http://daten.digitale-sammlungen.de/~db/mets/bsb00130104_mets.xml
+* http://daten.digitale-sammlungen.de/~db/mets/bsb00001981_mets.xml
+* http://daten.digitale-sammlungen.de/~db/mets/bsb00053618_mets.xml
+* http://daten.digitale-sammlungen.de/~db/mets/bsb00029468_mets.xml
+
 **Sammlungen:** https://www.digitale-sammlungen.de/de/sammlungen
 
-**Anmerkung:** Allgemeine Sammlung aus diversen Quellen. Nicht alle führen zu METS-Dateien.
+**Anmerkung:** Allgemeine Sammlung aus diversen Quellen. Nicht alle führen zu METS-Dateien (viele führen zu MarcXML). Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen Link zum DFG Viewer. Diesen findet man in der linken Seitenleiste unter dem Link "Vollständige Information"-> "Weitere Links/Formate" -> "DFG-Viewer". Durch diesen lässt sich auch der METS-Link erzeugen: Dazu kopiert man den hinten Teil der URL der *nach* `https://dfg-viewer.de/show/?set[mets]=` kommt. Diesen muss man "zurück dekodieren", dies kann man bspw. mit dieser Seite machen: https://www.urldecoder.io/
+
+**Sammlungen:** https://www.bsb-muenchen.de/sammlungen/historische-drucke/bestaende/
+
+**Anmerkung:** Viele (alle?) Digitalisate sind nur im MarcXML Format vorhanden.
 
 
 ### [SLUB](https://www.slub-dresden.de/)
@@ -95,6 +148,16 @@ Nachfolgend finden sich einige Beispiele in alphabetischer Reihenfolge für METS
 **Sammlungen:** https://www.ub.uni-freiburg.de/go/dipro
 
 
+### [UB Heidelberg](https://ub.uni-heidelberg.de)
+* https://digi.ub.uni-heidelberg.de/diglitData/mets/lehm204.xml
+* https://digi.ub.uni-heidelberg.de/diglitData/mets/rueger1928.xml
+* https://digi.ub.uni-heidelberg.de/diglitData/mets/kordenbusch1773.xml
+
+**Sammlungen:** https://www.ub.uni-heidelberg.de/helios/digi/digilit.html
+
+**Anmerkung:** Viele Digitalisate haben bereits Volltexte.
+
+
 ### [UB Mannheim](https://www.bib.uni-mannheim.de/)
 * https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59087/59087.xml
 * https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59088/59088.xml
@@ -102,6 +165,13 @@ Nachfolgend finden sich einige Beispiele in alphabetischer Reihenfolge für METS
 **Sammlungen:** https://digi.bib.uni-mannheim.de/
 
 **Anmerkung:** Viele Digitalisate haben bereits Volltexte.
+
+
+### [UB Potsdam](https://www.ub.uni-potsdam.de/)
+* https://digital.ub.uni-potsdam.de/oai/?verb=GetRecord&metadataPrefix=mets&mode=view&identifier=321511 (OAI / läd nicht)
+* https://digital.ub.uni-potsdam.de/oai/?verb=GetRecord&metadataPrefix=mets&mode=view&identifier=197091 (OAI / läd nicht)
+
+**Sammlungen:** https://digital.ub.uni-potsdam.de/
 
 
 ### [ULB Halle](https://bibliothek.uni-halle.de/)
