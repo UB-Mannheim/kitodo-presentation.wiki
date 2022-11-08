@@ -45,6 +45,8 @@ Nachfolgend finden sich einige Beispiele in alphabetischer Reihenfolge für METS
 * http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-384&pid=648498
 * http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-384&pid=9443484
 
+**Übersicht:**  http://digital.bib-bvb.de
+
 **Exempl. Sammlung:** http://digital.bib-bvb.de/collections/KUEI/#/documents/DTL-5559
 
 **Anmerkung:** Einheitliche Presentation (Digiviewer) der Digitalisate aller Mitglieder des Verbundes. Die meisten liegen leider nur im MarcXML- oder sogar nur im PDF-Format vor.   
