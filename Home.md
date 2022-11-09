@@ -211,11 +211,12 @@ Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen 
 
 
 ### [ULB Halle](https://bibliothek.uni-halle.de/)
-* ... (siehe GEI)
+* http://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=94835
+* http://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=9834
 
 **Sammlungen:** https://digital.bibliothek.uni-halle.de/hd/nav/classification/656128
 
-**Anmerkung:** Noch keinen Weg gefunden, um METS-Links zu erhalten.
+**Anmerkung:** Zwei Links bekannt. Noch keinen Weg gefunden, um weitere METS-Links zu erhalten.
 
 
 ## Weiterführende Links
