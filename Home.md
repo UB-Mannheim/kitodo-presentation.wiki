@@ -115,15 +115,17 @@ Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen 
 
 
 ### [Münchener Digitalisierungszentrum](https://www.digitale-sammlungen.de/) & [Bayerische Staatsbibliothek](https://www.bsb-muenchen.de/)
-* http://daten.digitale-sammlungen.de/~db/mets/bsb00107766_mets.xml
-* http://daten.digitale-sammlungen.de/~db/mets/bsb00130104_mets.xml
-* http://daten.digitale-sammlungen.de/~db/mets/bsb00001981_mets.xml
-* http://daten.digitale-sammlungen.de/~db/mets/bsb00053618_mets.xml
-* http://daten.digitale-sammlungen.de/~db/mets/bsb00029468_mets.xml
+* ~~http://daten.digitale-sammlungen.de/~db/mets/bsb00107766_mets.xml~~
+* ~~http://daten.digitale-sammlungen.de/~db/mets/bsb00130104_mets.xml~~
+* ~~http://daten.digitale-sammlungen.de/~db/mets/bsb00001981_mets.xml~~
+* ~~http://daten.digitale-sammlungen.de/~db/mets/bsb00053618_mets.xml~~
+* ~~http://daten.digitale-sammlungen.de/~db/mets/bsb00029468_mets.xml~~
+-> wie es scheint werden die METS Dateien "on the fly" generiert und nach kurzer Zeit wieder gelöscht. Die URLs sind also nicht mehr gültig und müssen neu generiert werden. Dazu mehr in der Anmerkung.
 
 **Sammlungen:** https://www.digitale-sammlungen.de/de/sammlungen
 
-**Anmerkung:** Allgemeine Sammlung aus diversen Quellen. Nicht alle führen zu METS-Dateien (viele führen zu MarcXML). Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen Link zum DFG Viewer. Diesen findet man in der linken Seitenleiste unter dem Link "Vollständige Information"-> "Weitere Links/Formate" -> "DFG-Viewer". Durch diesen lässt sich auch der METS-Link erzeugen: Dazu kopiert man den hinten Teil der URL der *nach* `https://dfg-viewer.de/show/?set[mets]=` kommt. Diesen muss man "zurück dekodieren", dies kann man bspw. mit dieser Seite machen: https://www.urldecoder.io/
+**Anmerkung:** Allgemeine Sammlung aus diversen Quellen. Aus (vermutlich) allen Digitalisaten, lassen sich METS-Dateiem erzeugen. Dazu beötigt man den "Identifikator des digitalen Objekts", welcher sich in der Übersichtsseite bei den "Vollständigen Informationen" des jew. Digitalisates befindet, oder in der Seitenansicht in der linken Seitenleiste unter "Vollständige Information". Hat man diesen fügt man ihn am Ende folgender URL ein: `https://daten.digitale-sammlungen.de/~zend-bsb/metsexport/?zendid=` ein. Daraufhin wird der DFG-Viewer mit geladenem Digitalisat geöfnet.
+Durch diese URL lässt sich nun auch der METS-Link erzeugen: Dazu kopiert man den hinten Teil der URL der *nach* `https://dfg-viewer.de/show/?set[mets]=` kommt. Diesen muss man "zurück dekodieren", dies kann man bspw. mit dieser Seite machen: https://www.urldecoder.io/
 
 **Sammlungen:** https://www.bsb-muenchen.de/sammlungen/historische-drucke/bestaende/
 
