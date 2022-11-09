@@ -193,8 +193,8 @@ Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen 
 
 
 ### [UB Potsdam](https://www.ub.uni-potsdam.de/)
-* https://digital.ub.uni-potsdam.de/oai/?verb=GetRecord&metadataPrefix=mets&mode=view&identifier=321511 (OAI / läd nicht)
 * https://digital.ub.uni-potsdam.de/oai/?verb=GetRecord&metadataPrefix=mets&mode=view&identifier=197091 (OAI / läd nicht)
+* https://digital.ub.uni-potsdam.de/oai/?verb=GetRecord&metadataPrefix=mets&mode=view&identifier=197071 (OAI / läd nicht)
 
 **Sammlungen:** https://digital.ub.uni-potsdam.de/
 
