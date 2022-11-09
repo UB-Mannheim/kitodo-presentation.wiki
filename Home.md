@@ -176,6 +176,17 @@ Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen 
 **Sammlungen:** https://digital.ub.uni-potsdam.de/
 
 
+### [UB Tübingen](https://ub.uni-tuebingen.de/)
+* http://idb.ub.uni-tuebingen.de/opendigi/DkXI312/mets
+* http://idb.ub.uni-tuebingen.de/opendigi/FoXXVIII9_qt/mets
+* http://idb.ub.uni-tuebingen.de/opendigi/Bd231_qt_2/mets
+* http://idb.ub.uni-tuebingen.de/opendigi/Bi211_fol-4/mets
+* http://idb.ub.uni-tuebingen.de/opendigi/KeXXI21/mets
+* http://idb.ub.uni-tuebingen.de/opendigi/Eg14_fol/mets
+
+**Sammlungen:** http://idb.ub.uni-tuebingen.de/digitue/
+
+
 ### [ULB Halle](https://bibliothek.uni-halle.de/)
 * ... (siehe GEI)
 
