@@ -120,6 +120,7 @@ Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen 
 * ~~http://daten.digitale-sammlungen.de/~db/mets/bsb00001981_mets.xml~~
 * ~~http://daten.digitale-sammlungen.de/~db/mets/bsb00053618_mets.xml~~
 * ~~http://daten.digitale-sammlungen.de/~db/mets/bsb00029468_mets.xml~~
+
 -> wie es scheint werden die METS Dateien "on the fly" generiert und nach kurzer Zeit wieder gelöscht. Die URLs sind also nicht mehr gültig und müssen neu generiert werden. Dazu mehr in der Anmerkung.
 
 **Sammlungen:** https://www.digitale-sammlungen.de/de/sammlungen
