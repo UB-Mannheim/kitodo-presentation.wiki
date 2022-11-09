@@ -40,10 +40,13 @@ Nachfolgend finden sich einige Beispiele in alphabetischer Reihenfolge für METS
 (Stand 2022.11)
 
 ### [Bibliotheksverbund Bayern](https://www.bib-bvb.de/)
-* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-824&pid=13400522
-* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-824&pid=13379257
-* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-384&pid=648498
-* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-384&pid=9443484
+* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-824&pid=13400522 (UB Eichstätt-Ingonstadt)
+* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-824&pid=13379257 (UB Eichstätt-Ingonstadt)
+* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-824&pid=12832855 (UB Eichstätt-Ingonstadt)
+* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-384&pid=648498 (SUSTB Augsburg)
+* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-384&pid=9443484 (SUSTB Augsburg)
+* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-29&pid=5745796 (UB Erlangen-Nürnberg)
+* http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-29&pid=6211427 (UB Erlangen-Nürnberg)
 
 **Übersicht:**  http://digital.bib-bvb.de
 
@@ -114,6 +117,8 @@ Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen 
 
 ### [SLUB](https://www.slub-dresden.de/)
 * https://digital.slub-dresden.de/oai?verb=GetRecord&metadataPrefix=mets&identifier=oai:de:slub-dresden:db:id-263566811
+* https://digital.slub-dresden.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=oai:de:slub-dresden:db:id-512520879
+* https://digital.slub-dresden.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=oai:de:slub-dresden:db:id-312648766
 
 **Sammlungen:** https://digital.slub-dresden.de/kollektionen
 
@@ -136,8 +141,11 @@ Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen 
 ### [TU Braunschweig](https://www.tu-braunschweig.de/ub)
 * https://publikationsserver.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml
 * https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml
+* https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00000108/mets.xml
 
 **Exempl. Sammlung:** https://publikationsserver.tu-braunschweig.de/content/collections/childrens_books.xml
+
+**Exempl. Sammlung:** https://leopard.tu-braunschweig.de/content/collections/botanical_and_zoological.xml
 
 **Anmerkung:** Die TU Braunschweig hat nur wenige Sammlungen. Über den obigen Link findet man digitalisierte Kinderbücher. Teilweise sind diese nur als PDF online, aber ansonsten ist auch ein METS-Link dabei (unter "Dateien"), allerdings anscheinend nicht immer (https://nbn-resolving.org/urn:nbn:de:gbv:084-20292). Die meisten (alle?) METS sind eventuell unbrauchbar (zB.: https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml -> Bildlinks verweisen auf einen lokalen *relativen* Pfad: http://DOMAIN/max/00000028.jpg).
 
