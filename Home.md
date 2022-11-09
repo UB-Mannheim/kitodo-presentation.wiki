@@ -81,6 +81,21 @@ Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen 
 **Anmerkung:** Um den METS-Link zu erhalten muss man unter "Links" dem Link zum "IIIF-Viewer" folgen. Es öffnet sich ein Viewer. Oben recht befindet sich ein kleiner Button mit einem `i` und der Beschriftung "Informationen/Metadaten über dieses Objekt anzeigen". Wenn man diesen anklickt erscheinen mehr Informationen zu dem Werk, unteranderem auch der METS-Link unter "Links".
 
 
+### [Digitale Bibliothek des Bibliotheksservice-Zentrums Baden-Württemberg (BSZ) und der Verbundzentrale des GBV](https://www.digishelf.de/)
+* https://digishelf.de/sourcefile?id=846805723
+* https://digishelf.de/sourcefile?id=846778912
+* https://digishelf.de/sourcefile?id=54962810x4
+* https://digishelf.de/sourcefile?id=1125064-1_1880
+* https://digishelf.de/sourcefile?id=1159451-2_1933
+* https://digishelf.de/sourcefile?id=bsz443371393
+* https://digishelf.de/sourcefile?id=bsz435380834
+* https://digishelf.de/sourcefile?id=bsz435423223
+
+**Sammlungen:** https://digishelf.de/
+
+**Anmerkung:** Die METS-Dateien befinden sich unter dem Reiter " Zitieren und Nachnutzen".
+
+
 ### [Georg-Eckert-Institut Braunschweig](https://www.gei.de/)
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN65627140X (GEI)
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN647735415 (GEI)
