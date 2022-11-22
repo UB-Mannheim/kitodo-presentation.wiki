@@ -132,6 +132,7 @@ Durch diese URL lässt sich nun auch der METS-Link erzeugen: Dazu kopiert man de
 
 **Anmerkung:** Viele (alle?) Digitalisate sind nur im MarcXML Format vorhanden.
 
+
 ### [Landesarchiv NRW](https://www.slub-dresden.de/)
 * https://www.landesarchiv-nrw.de/digitalisate/Abt_Ostwestfalen-Lippe/L108A/~000/00001/mets.xml (Abteilung Ostwestfalen-Lippe)
 * http://archiv.kreis-borken.de/archivdata/AH%2002-002/mets.xml (Kreisarchiv Borken, Handschrifft)
@@ -144,7 +145,6 @@ Durch diese URL lässt sich nun auch der METS-Link erzeugen: Dazu kopiert man de
 * https://www.stadt-muenster.de/archiv-nrw/Archive-Stadt-Muenster/Stadtreg_Fach%2065%20Nr.%2027/mets.xml (Stadtarchiv Münster, Handschrift)
 * https://www.stadt-muenster.de/archiv-nrw/Archive-Stadt-Muenster/Stadtreg_Fach%2065%20Nr.%2023/mets.xml (Stadtarchiv Münster, Handschrift)
 * http://stadtarchiv-versmold.de/Protokolle/C%201151/mets.xml (Stadtarchiv Versmold, Handschrift)
-
 
 **Sammlungen:** https://www.archive.nrw.de/archivsuche (Haken bei "Nur mit Digitalisat" setzen)
 
