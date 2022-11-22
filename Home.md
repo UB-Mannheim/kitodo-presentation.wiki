@@ -132,6 +132,28 @@ Durch diese URL lässt sich nun auch der METS-Link erzeugen: Dazu kopiert man de
 
 **Anmerkung:** Viele (alle?) Digitalisate sind nur im MarcXML Format vorhanden.
 
+### [Landesarchiv NRW](https://www.slub-dresden.de/)
+* https://www.landesarchiv-nrw.de/digitalisate/Abt_Ostwestfalen-Lippe/L108A/~000/00001/mets.xml (Abteilung Ostwestfalen-Lippe)
+* http://archiv.kreis-borken.de/archivdata/AH%2002-002/mets.xml (Kreisarchiv Borken, Handschrifft)
+* http://archiv.kreis-borken.de/archivdata/AH%2003-128/mets.xml (Kreisarchiv Borken, Handschrifft)
+* https://archiv-sg.solingen.de/02.%20Best%C3%A4nde%20st%C3%A4dtischer%20Provenienz/2.6.%20Buergerrollen/BR-O/BR-O%20-%2026/mets.xml (Stadtarchiv Solingen, Handschrift)
+* https://archiv-sg.solingen.de/02.%20Best%C3%A4nde%20st%C3%A4dtischer%20Provenienz/2.3.%20Rat%20und%20Aussch%C3%BCsse/V-B/V-B-001-Bd-07/mets.xml (Stadtarchiv Solingen)
+* https://anwendungen.bielefeld.de/Digitalisate//104_002_21/ArchiveNRW/410_001/mets.xml (Stadtarchiv Bielefeld, Handschrift)
+* https://anwendungen.bielefeld.de/Digitalisate//300_11/ArchiveNRW/001/mets.xml (Stadtarchiv Bielefeld)
+* http://www.lwl.org/325dig-download/Lesesaal-Digitalisate/C_Adelsarchive/D%C3%BCl/D%C3%BCl.HH/D%C3%BCl.HH.S/D%C3%BCl.HH.S_2%2039/mets.xml (Vereinigte Westfälische Adelsarchive e.V., Handschrift)
+* https://www.stadt-muenster.de/archiv-nrw/Archive-Stadt-Muenster/Stadtreg_Fach%2065%20Nr.%2027/mets.xml (Stadtarchiv Münster, Handschrift)
+* https://www.stadt-muenster.de/archiv-nrw/Archive-Stadt-Muenster/Stadtreg_Fach%2065%20Nr.%2023/mets.xml (Stadtarchiv Münster, Handschrift)
+* http://stadtarchiv-versmold.de/Protokolle/C%201151/mets.xml (Stadtarchiv Versmold, Handschrift)
+
+
+**Sammlungen:** https://www.archive.nrw.de/archivsuche (Haken bei "Nur mit Digitalisat" setzen)
+
+**Anmerkung:** Digitalisate lassen sich im DFG-Viewer öffnen, indem man auf das kleine unbeschrifftete Bild-Symbol klickt. Daraufhin wird der DFG-Viewer mit geladenem Digitalisat geöfnet.
+Durch diese URL lässt sich nun auch der METS-Link erzeugen: Dazu kopiert man den hinten Teil der URL der *nach* `https://dfg-viewer.de/show/?set[mets]=` kommt. Diesen muss man "zurück dekodieren", dies kann man bspw. mit dieser Seite machen: https://www.urldecoder.io/
+
+* Stadtarchiv Solingen: fileGrp MAX und MIX sind vorhanden aber leer -> Fehler bei der OCR Erzeugung weil DEFAULT zu Gunsten von MAX übergangen wird.
+* Stadtarchiv Kreuztal, Historisches Archiv Krupp, Kreisarchiv des Rheinisch-Bergischen Kreises: Keine korrekten Digitalisate / Link fehlerhaft oder nicht vorhanden
+
 
 ### [SLUB](https://www.slub-dresden.de/)
 * https://digital.slub-dresden.de/oai?verb=GetRecord&metadataPrefix=mets&identifier=oai:de:slub-dresden:db:id-263566811
