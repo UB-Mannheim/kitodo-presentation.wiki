@@ -96,6 +96,18 @@ Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen 
 **Anmerkung:** Die METS-Dateien befinden sich unter dem Reiter " Zitieren und Nachnutzen".
 
 
+### [e-Manuscripta](https://www.e-manuscripta.ch/)
+* https://www.e-manuscripta.ch/oai?verb=GetRecord&metadataPrefix=mets&identifier=990631
+* https://www.e-manuscripta.ch/oai?verb=GetRecord&metadataPrefix=mets&identifier=3732978
+* https://www.e-manuscripta.ch/oai?verb=GetRecord&metadataPrefix=mets&identifier=2335306
+* https://www.e-manuscripta.ch/oai?verb=GetRecord&metadataPrefix=mets&identifier=3222027 (Handschrift)
+* https://www.e-manuscripta.ch/oai?verb=GetRecord&metadataPrefix=mets&identifier=1673238 (Handschrift)
+
+**Sammlungen:** https://www.e-manuscripta.ch/nav/classification/48
+
+**Anmerkung:** Digitalisierte handschriftliche Quellen aus Schweizer Bibliotheken und Archiven. Um die METS-Links zu bekommen gibt es zwei Wege: Entweder über das IIIF Manifest oder den METS Resolver. Das IIIF Manifest ist unter "Links" zu finden. Klickt man darauf wird dieses angezeigt (In den meisten Browsern schön formatiert). Dort kann man nach dem METS-Eintrag suchen und den Link kopieren. Für den zweiten Weg über den METS Resolver muss man aus der URL den letzen (numerischen) Teil kopieren (zb.: `3732978` aus `https://www.e-manuscripta.ch/bau/content/titleinfo/3732978`) und diesen am Ende der URL des METS Resolvers einfügen: `https://www.e-manuscripta.ch/oai?verb=GetRecord&metadataPrefix=mets&identifier=`.
+
+
 ### [Georg-Eckert-Institut Braunschweig](https://www.gei.de/)
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN65627140X (GEI)
 * http://gei-digital.gei.de/viewer/metsresolver?id=PPN647735415 (GEI)
