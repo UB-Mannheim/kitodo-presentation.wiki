@@ -275,13 +275,20 @@ Durch diese URL lässt sich nun auch der METS-Link erzeugen: Dazu kopiert man de
 
 
 ### TYPO3
-* https://typo3.org/cms/roadmap
-* https://get.typo3.org/version/9.5.20
-* https://wiki.typo3.org/MySQL_configuration
-* https://docs.typo3.org/m/typo3/guide-installation/master/en-us/QuickInstall/Composer/Index.html
-* https://docs.typo3.org/m/typo3/guide-installation/10.4/en-us/Composer/Index.html
-* https://extensions.typo3.org/extension/typo3_console/
-* https://docs.typo3.org/p/helhum/typo3-console/7.1/en-us/CommandReference/Index.html
-* https://getcomposer.org/doc/articles/troubleshooting.md
-* https://getcomposer.org/doc/04-schema.md#repositories
-* https://getcomposer.org/doc/articles/aliases.md#branch-alias
+* TYPO3 allgemein:
+  * https://typo3.org/cms/roadmap
+  * https://get.typo3.org/version/9.5.20
+  * https://wiki.typo3.org/MySQL_configuration
+  * https://docs.typo3.org/m/typo3/guide-installation/master/en-us/QuickInstall/Composer/Index.html
+  * https://docs.typo3.org/m/typo3/guide-installation/10.4/en-us/Composer/Index.html
+* Composer und Extensions:
+  * https://extensions.typo3.org/extension/typo3_console/
+  * https://docs.typo3.org/p/helhum/typo3-console/7.1/en-us/CommandReference/Index.html
+  * https://getcomposer.org/doc/articles/troubleshooting.md
+  * https://getcomposer.org/doc/04-schema.md#repositories
+  * https://getcomposer.org/doc/articles/aliases.md#branch-alias
+* Cache clearing:
+  * https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ApiOverview/CachingFramework/Architecture/Index.html
+  * https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ApiOverview/CachingFramework/Developer/Index.html#caching-developer-example
+  * https://stackoverflow.com/questions/62515746/typo3-9-clear-cache-for-a-page-id
+  * https://stackoverflow.com/questions/66097519/get-current-pageid-in-typo3-v10-4
