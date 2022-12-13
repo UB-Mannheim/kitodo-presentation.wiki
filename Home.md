@@ -248,12 +248,18 @@ Durch diese URL lässt sich nun auch der METS-Link erzeugen: Dazu kopiert man de
 
 
 ### [ULB Halle](https://bibliothek.uni-halle.de/)
-* http://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=94835
-* http://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=9834
+* https://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=94835
+* https://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=94836
+* https://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=94837
+* https://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=94838
+* https://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=94839
+* https://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=94840
+* https://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=9834
+* https://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=9835
 
 **Sammlungen:** https://digital.bibliothek.uni-halle.de/hd/nav/classification/656128
 
-**Anmerkung:** Zwei Links bekannt. Noch keinen Weg gefunden, um weitere METS-Links zu erhalten.
+**Anmerkung:** Zwei Links bekannt, der rest durch Testen erlangt. Noch keinen Weg gefunden, um weitere METS-Links zu erhalten.
 
 
 ## Weiterführende Links
