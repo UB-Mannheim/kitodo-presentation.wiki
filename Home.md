@@ -167,7 +167,11 @@ Durch diese URL lässt sich nun auch der METS-Link erzeugen: Dazu kopiert man de
 * Stadtarchiv Kreuztal, Historisches Archiv Krupp, Kreisarchiv des Rheinisch-Bergischen Kreises: Keine korrekten Digitalisate / Link fehlerhaft oder nicht vorhanden
 
 
-### [SLUB](https://www.slub-dresden.de/)
+### [Schleswig-Holsteinische Landesbibliothek](https://digibib.schleswig-holstein.de/)
+* https://databib.schleswig-holstein.de/SHt137_Badeort_Westerland_386969809/SHt137_Badeort_Westerland_386969809.xml
+
+
+### [SLUB Dresden](https://www.slub-dresden.de/)
 * https://digital.slub-dresden.de/oai?verb=GetRecord&metadataPrefix=mets&identifier=oai:de:slub-dresden:db:id-263566811
 * https://digital.slub-dresden.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=oai:de:slub-dresden:db:id-512520879
 * https://digital.slub-dresden.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=oai:de:slub-dresden:db:id-312648766
