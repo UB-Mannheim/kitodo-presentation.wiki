@@ -8,7 +8,7 @@
 
 # Installation Kitodo.Presentation
 
-## Installation
+## Installation Kitodo.Presentation
 
 Im Folgenden wird die Installation der TYPO3-Extension [Kitodo.Presentation (dlf)](https://extensions.typo3.org/extension/dlf/) gezeigt.
 
@@ -22,18 +22,21 @@ Damit wird die neuste Version von Kitodo.Presentation installiert. Will man eine
 
     composer require kitodo/presentation:^3.3
 
+### Konfiguration
+
 ...
 
-### Installation solr
+## Installation solr
 
 _solr_ wird für die Volltextsuche benötigt.
 
-Die neueste Version wird so installiert (Stand 2022-10-08):
+Die [neueste Version](https://solr.apache.org/guide/8_8/index.html) wird so installiert (Stand 2022-10-08):
 
 ```
+cd /opt
 wget https://downloads.apache.org/lucene/solr/8.11.2/solr-8.11.2.tgz
-tar xzf solr-8.11.2.tgz 
-solr-8.11.2/bin/install_solr_service.sh solr-8.11.2.tgz 
+tar xzf solr-8.11.2.tgz
+solr-8.11.2/bin/install_solr_service.sh solr-8.11.2.tgz
 ```
 
 Protokoll der Installation:
@@ -76,13 +79,74 @@ Oct 08 21:13:24 ocr-02 systemd[1]: Started LSB: Controls Apache Solr as a Servic
 Anschließend sind noch Konfigurationsdateien und ein Plugin von Kitodo.Presentation ins Verzeichnis von solr zu kopieren:
 
 ```
-cp -av public/typo3conf/ext/dlf/Configuration/ApacheSolr/configsets/dlf /opt/solr/server/solr/configsets/
+cd /opt
+cp -av /var/www/typo3/public/typo3conf/ext/dlf/Configuration/ApacheSolr/configsets/dlf /opt/solr/server/solr/configsets/
 mkdir -p /opt/solr/contrib/ocrsearch/lib
-cp -av public/typo3conf/ext/dlf/Build/Test/solr/contrib/ocrsearch/lib/solr-ocrhighlighting-0.7.1.jar /opt/solr/contrib/ocrsearch/lib/
+apt install lsof
 ```
+Für presentation > 4:   
+`cp -av /var/www/typo3/public/typo3conf/ext/dlf/Build/Test/solr/contrib/ocrsearch/lib/solr-ocrhighlighting-0.7.1.jar /opt/solr/contrib/ocrsearch/lib/`
 
-Siehe auch https://idroot.us/install-apache-solr-debian-11/ und https://docs.typo3.org/p/kitodo/presentation/3.3/en-us/Configuration/Index.html.
+Für presentation < 4:   
+Plugin unter: https://github.com/dbmdz/solr-ocrhighlighting/releases   
+`cd  /opt/solr/contrib/ocrsearch/lib/ `   
+`wget https://github.com/dbmdz/solr-ocrhighlighting/releases/download/wip/solr-ocrhighlighting-0.8.4-SNAPSHOT.jar `
 
-## Konfiguration
+
+Siehe:
+* https://idroot.us/install-apache-solr-debian-11/
+* https://docs.typo3.org/p/kitodo/presentation/3.3/en-us/Configuration/Index.html
+* https://solr.apache.org/guide/8_8/installing-solr.html
+
+### Konfiguration
+
+#### Kommandos:
+
+Im solr Verzeichnis:  
+`bin/solr stop -all`  
+`bin/solr start -force`  
+`bin/solr create -c <collection/core?> -force`  
+`bin/post -c <collection/core?> <path/to/xml>`
+
+Im TYPO3 Verzeichnis:  
+`./vendor/bin/typo3 kitodo:index -d <http://URL/to/XML> -p 3 -s <collection/core?>`
+
+#### CLI: collection/core anlegen
+
+...
+
+#### Presentation: Core
+
+1. Settings -> Extension Configuration -> dlf -> Solr: Einstellungen prüfen und ggf. anpassen
+    * `Connection established!`= Verbindung zu Solr steht (keine Aussage über die Cores/Collections)
+2. New Tenant -> Kitodo Condiguration: Alles was geld ist aktivieren
+3. List -> Kitodo Condiguration -> Sorl Cores: Core auswählen, im Feld _Solr Core_ die Beichnung <collection/core?> von oben übernehmen und speichern
+    * Blaue Box mit infos über die Dokumente wird angezeigt
+
+...
+
+#### Presentation: Seiten
+Im folgenden müssen drei neue Seiten angelegt werden: _Seitenansicht_, _Suchergebnis_ und _Suche_
+
+1. Seitenansicht:
+    * Besitzt ein Contentemelent: _Pageview_ aus der Kategorie _Kitodo Plugins_
+        * Einstellungen:
+            * Plugin -> Startingpoint: Muss der _Kitodo Configuration_ Ordner ausgewählt werden
+            * Rest optional
+2. Suchergebnisse:
+    * Besitzt ein Contentemelent: _List View_ aus der Kategorie _Kitodo Plugins_
+        * Einstellungen:
+            * Plugin -> Startingpoint: Muss der _Kitodo Configuration_ Ordner ausgewählt werden
+            * Plugin -> Target page: Muss die Seite mit dem _Pageview_ Element ausgewählt werden (hier: _Seitenansicht_)
+            * Rest optional
+3. Suche:
+    * Besitzt ein Contentemelent: _Search_ aus der Kategorie _Kitodo Plugins_
+        * Einstellungen:
+            * Plugin -> Startingpoint: Muss der _Kitodo Configuration_ Ordner ausgewählt werden
+            * Plugin -> Target page: Muss die Seite mit dem _List View_ Element ausgewählt werden (hier: _Suchergebnisse_)
+            * Plugin -> Enable fulltext search: Aktivieren
+            * Plugin -> Number of search slots: Mehr als 1
+            * Plugin -> Solr Core: Auf den eingerichteten Core setzen
+            * Rest optional
 
 ...
