@@ -119,7 +119,7 @@ Im TYPO3 Verzeichnis:
 
 1. Settings -> Extension Configuration -> dlf -> Solr: Einstellungen prüfen und ggf. anpassen
     * `Connection established!`= Verbindung zu Solr steht (keine Aussage über die Cores/Collections)
-2. New Tenant -> Kitodo Condiguration: Alles was geld ist aktivieren
+2. New Tenant -> Kitodo Condiguration: Alles was gelb ist aktivieren
 3. List -> Kitodo Condiguration -> Sorl Cores: Core auswählen, im Feld _Solr Core_ die Beichnung <collection/core?> von oben übernehmen und speichern
     * Blaue Box mit infos über die Dokumente wird angezeigt
 
