@@ -306,3 +306,5 @@ Durch diese URL lässt sich nun auch der METS-Link erzeugen: Dazu kopiert man de
   * https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ApiOverview/CachingFramework/Developer/Index.html#caching-developer-example
   * https://stackoverflow.com/questions/62515746/typo3-9-clear-cache-for-a-page-id
   * https://stackoverflow.com/questions/66097519/get-current-pageid-in-typo3-v10-4
+* Solr in Docker:
+  * https://solr.apache.org/guide/solr/latest/deployment-guide/solr-in-docker.html
