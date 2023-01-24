@@ -99,30 +99,42 @@ Siehe:
 * https://docs.typo3.org/p/kitodo/presentation/3.3/en-us/Configuration/Index.html
 * https://solr.apache.org/guide/8_8/installing-solr.html
 
-### Konfiguration
-
-#### Kommandos:
+#### Anweisungen:
 
 Im solr Verzeichnis:  
 `bin/solr stop -all`  
 `bin/solr start -force`  
-`bin/solr create -c <collection/core?> -force`  
-`bin/post -c <collection/core?> <path/to/xml>`
+`bin/solr create -c <core> -force`  
+`bin/post -c <core> <path/to/xml>`
 
 Im TYPO3 Verzeichnis:  
-`./vendor/bin/typo3 kitodo:index -d <http://URL/to/XML> -p 3 -s <collection/core?>`
+`./vendor/bin/typo3 kitodo:index -d <http://URL/to/XML> -p <CoreID> -s <collection/core?>`  
+zB.:  `./vendor/bin/typo3 kitodo:index -d http://localhost/fileadmin/fulltextfolder/URN/nbn/de/bsz/180/digosi/30/tesseract-basic/log59088.xml -p 1 -s presentation`  
+zB.:  `./vendor/bin/typo3 kitodo:index -d https://digi.bib.uni-mannheim.de/fileadmin/digi/445662204/max/445662204_0001.jpg -p 1 -s presentation`
 
-#### CLI: collection/core anlegen
+Wobei die wichtigesten Parameter folgende sind:
+* `-d|--doc`: Die UID eines existierenden Dokumentes oder die URL zu einem METS XML
+* `-p|--pid`: Die Seiten-UID des Datenordners von Kitodo.Presentation
+* `-s|--solr`: Der Index (UID) oder die Bezeichnung des Solr Cores
 
-...
+Mehr: https://docs.typo3.org/p/kitodo/presentation/3.3/en-us/User/Index.html
 
 #### Presentation: Core
 
-1. Settings -> Extension Configuration -> dlf -> Solr: Einstellungen prüfen und ggf. anpassen
-    * `Connection established!`= Verbindung zu Solr steht (keine Aussage über die Cores/Collections)
-2. New Tenant -> Kitodo Condiguration: Alles was gelb ist aktivieren
-3. List -> Kitodo Condiguration -> Sorl Cores: Core auswählen, im Feld _Solr Core_ die Beichnung <collection/core?> von oben übernehmen und speichern
-    * Blaue Box mit infos über die Dokumente wird angezeigt
+1. Admin Tools -> Settings -> Extension Configuration -> dlf -> Solr:
+    * Einstellungen prüfen und ggf. anpassen:
+        * `solr.solrHost`: IP Adresse der Solr installation
+        * und weitere
+    * Extension Configuration neu öffnen
+        * Bei erfolgreicher Verbindung zu Solr wird die Meldung `Connection established!` angezeigt:  
+        -> 
+        * (keine Aussage über die Cores/Collections)
+2. Admin Tools -> New Tenant -> Kitodo Condiguration:
+    * Alles was gelb hinterlegt ist aktivieren  
+    -> 
+3. List -> Kitodo Condiguration -> Sorl Cores: Core auswählen, im Feld _Solr Core_ die Bezeichnung des Cores <core> von oben übernehmen und speichern
+    * Blaue Box mit Infos über den Core und die ggfs. indizierten Dokumente wird angezeigt  
+    -> 
 
 ...
 
