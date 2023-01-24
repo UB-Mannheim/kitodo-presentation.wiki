@@ -89,8 +89,7 @@ cp -av /var/www/typo3/public/typo3conf/ext/dlf/Build/Test/solr/contrib/ocrsearch
 Für presentation < 4:   
 Plugin unter: https://github.com/dbmdz/solr-ocrhighlighting/releases   
 ```
-cd  /opt/solr/contrib/ocrsearch/lib/ 
-wget https://github.com/dbmdz/solr-ocrhighlighting/releases/download/wip/solr-ocrhighlighting-0.8.4-SNAPSHOT.jar
+wget https://github.com/dbmdz/solr-ocrhighlighting/releases/download/wip/solr-ocrhighlighting-0.8.4-SNAPSHOT.jar  -P /opt/solr/contrib/ocrsearch/lib/
 ```
 
 
@@ -105,12 +104,21 @@ Im solr Verzeichnis:
 `bin/solr stop -all`  
 `bin/solr start -force`  
 `bin/solr create -c <core> -force`  
+`bin/solr create -c <core> -d </path/to/config/>`  
+  *  `-c: name`
+  *  `-d: confdir`
+  *  `-n: configName`
+  *  `-shards`
+  *  `-replicationFactor`
+  *  `-p: port]`
+  *  `-V`  
+
 `bin/post -c <core> <path/to/xml>`
 
 Im TYPO3 Verzeichnis:  
-`./vendor/bin/typo3 kitodo:index -d <http://URL/to/XML> -p <CoreID> -s <core>`  
-zB.:  `./vendor/bin/typo3 kitodo:index -d http://localhost/fileadmin/fulltextfolder/URN/nbn/de/bsz/180/digosi/30/tesseract-basic/log59088.xml -p 1 -s presentation`  
-zB.:  `./vendor/bin/typo3 kitodo:index -d https://digi.bib.uni-mannheim.de/fileadmin/digi/445662204/max/445662204_0001.jpg -p 1 -s presentation`
+`./vendor/bin/typo3 kitodo:index -d <http://URL/to/XML> -p <ConfigFolderUID> -s <core>`  
+zB.:  `./vendor/bin/typo3 kitodo:index -d http://localhost/fileadmin/fulltextfolder/URN/nbn/de/bsz/180/digosi/30/tesseract-basic/log59088.xml -p 3 -s dlf`  
+zB.:  `./vendor/bin/typo3 kitodo:index -d https://digi.bib.uni-mannheim.de/fileadmin/digi/445662204/445662204.xml -p 3 -s dlf`
 
 Wobei die wichtigesten Parameter folgende sind:
 * `-d|--doc`: Die UID eines existierenden Dokumentes oder die URL zu einer METS XML
