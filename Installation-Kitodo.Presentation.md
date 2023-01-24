@@ -108,12 +108,12 @@ Im solr Verzeichnis:
 `bin/post -c <core> <path/to/xml>`
 
 Im TYPO3 Verzeichnis:  
-`./vendor/bin/typo3 kitodo:index -d <http://URL/to/XML> -p <CoreID> -s <collection/core?>`  
+`./vendor/bin/typo3 kitodo:index -d <http://URL/to/XML> -p <CoreID> -s <core>`  
 zB.:  `./vendor/bin/typo3 kitodo:index -d http://localhost/fileadmin/fulltextfolder/URN/nbn/de/bsz/180/digosi/30/tesseract-basic/log59088.xml -p 1 -s presentation`  
 zB.:  `./vendor/bin/typo3 kitodo:index -d https://digi.bib.uni-mannheim.de/fileadmin/digi/445662204/max/445662204_0001.jpg -p 1 -s presentation`
 
 Wobei die wichtigesten Parameter folgende sind:
-* `-d|--doc`: Die UID eines existierenden Dokumentes oder die URL zu einem METS XML
+* `-d|--doc`: Die UID eines existierenden Dokumentes oder die URL zu einer METS XML
 * `-p|--pid`: Die Seiten-UID des Datenordners von Kitodo.Presentation
 * `-s|--solr`: Der Index (UID) oder die Bezeichnung des Solr Cores
 
@@ -128,13 +128,16 @@ Mehr: https://docs.typo3.org/p/kitodo/presentation/3.3/en-us/User/Index.html
     * Extension Configuration neu öffnen
         * Bei erfolgreicher Verbindung zu Solr wird die Meldung `Connection established!` angezeigt:  
         -> 
+![grafik](https://user-images.githubusercontent.com/43964592/214248598-a41a0dc3-3bd7-48ad-b63d-fee59c26a820.png)
         * (keine Aussage über die Cores/Collections)
 2. Admin Tools -> New Tenant -> Kitodo Condiguration:
     * Alles was gelb hinterlegt ist aktivieren  
     -> 
-3. List -> Kitodo Condiguration -> Sorl Cores: Core auswählen, im Feld _Solr Core_ die Bezeichnung des Cores <core> von oben übernehmen und speichern
+![grafik](https://user-images.githubusercontent.com/43964592/214248666-5aea992b-00e9-471e-9830-b31f3f25a0fd.png)
+3. Web -> List -> Kitodo Condiguration -> Sorl Cores: Core auswählen, im Feld _Solr Core_ die Bezeichnung des Cores <core> von oben übernehmen und speichern
     * Blaue Box mit Infos über den Core und die ggfs. indizierten Dokumente wird angezeigt  
     -> 
+![grafik](https://user-images.githubusercontent.com/43964592/214248745-8264abba-c2c8-4aac-8d11-108c5d969228.png)
 
 ...
 
