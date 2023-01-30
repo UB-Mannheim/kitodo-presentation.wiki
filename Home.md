@@ -39,7 +39,7 @@ B. Installation mit Docker:
 * https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59087/59087.xml
 * https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59088/59088.xml
 
-Weitere Beispiele von mehr als 15 Institutionen finden Sie [hier]().
+Weitere Beispiele von mehr als 15 Institutionen finden Sie [hier](https://github.com/UB-Mannheim/kitodo-presentation/wiki/METS-Examples).
 
 
 ## Weiterführende Links
