@@ -217,6 +217,19 @@ Durch diese URL lässt sich nun auch der METS-Link erzeugen: Dazu kopiert man de
 **Anmerkung:** Den METS-Link findet man bei "Export" -> "Andere Formate".
 
 
+### [SUB Hamburg](https://www.sub.uni-hamburg.de/)
+* http://mets.sub.uni-hamburg.de/kitodo/PPN1741525934
+* http://mets.sub.uni-hamburg.de/kitodo/PPN840224109
+* http://mets.sub.uni-hamburg.de/kitodo/PPN1025393694
+* http://mets.sub.uni-hamburg.de/kitodo/PPN840223439
+* http://mets.sub.uni-hamburg.de/kitodo/PPN173332318X
+* http://mets.sub.uni-hamburg.de/kitodo/PPN799197718
+
+**Sammlungen:** https://digitalisate.sub.uni-hamburg.de/
+
+**Anmerkung:** Digitalisate lassen sich im DFG-Viewer öffnen, indem man auf 'Metadaten' dem Link hinter 'Ansicht im DFG-Viewer' folgt. Daraufhin wird der DFG-Viewer mit geladenem Digitalisat geöfnet.
+Durch diese URL lässt sich nun auch der METS-Link gewinnen: Dazu kopiert man den hinten Teil der URL der *nach* `https://dfg-viewer.de/show/?tx_dlf[id]=` kommt.
+
 ### [TU Braunschweig](https://www.tu-braunschweig.de/ub)
 * https://publikationsserver.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml
 * https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00047681/mets.xml
