@@ -135,14 +135,14 @@ Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen 
 
 **Sammlungen:** https://digitale-sammlungen.gwlb.de/sammlungen (z.B.: Königliche Gartenbibliothek Herrenhausen: Drucke)
 
+**Anmerkung:** Den METS-Link findet man, indem man den Link von "Ganzes Werk herunterladen" kopiert und die '.pdf'-Endung durch '.xml' ersetzt.  
+z.B.: `http://digitale-sammlungen.gwlb.de/content/00070008/00070008.pdf` -> `http://digitale-sammlungen.gwlb.de/content/00070008/00070008.xml`
+
 
 ### [Kreisarchiv Calw](https://www.kreisarchiv-calw.de/)
 * https://digital.kreisarchiv-calw.de/kawcp/oai/?verb=GetRecord&metadataPrefix=mets&mode=view&identifier=97536 (OAI / läd nicht)
 
 **Sammlungen:** https://digital.kreisarchiv-calw.de/
-
-**Anmerkung:** Den METS-Link findet man, indem man den Link von "Ganzes Werk herunterladen" kopiert und die '.pdf'-Endung durch '.xml' ersetzt.  
-z.B.: `http://digitale-sammlungen.gwlb.de/content/00070008/00070008.pdf` -> `http://digitale-sammlungen.gwlb.de/content/00070008/00070008.xml`
 
 
 ### [Münchener Digitalisierungszentrum](https://www.digitale-sammlungen.de/) & [Bayerische Staatsbibliothek](https://www.bsb-muenchen.de/)
