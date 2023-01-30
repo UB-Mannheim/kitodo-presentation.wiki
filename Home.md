@@ -302,6 +302,19 @@ Durch diese URL lässt sich nun auch der METS-Link gewinnen: Dazu kopiert man de
 **Anmerkung:** Zwei Links bekannt, der rest durch Testen erlangt. Noch keinen Weg gefunden, um weitere METS-Links zu erhalten.
 
 
+### [Württembergische Landesbibliothek Stuttgart](https://www.wlb-stuttgart.de/)
+* https://digital.wlb-stuttgart.de/mets/urn:nbn:de:bsz:24-digibib-kxp17775180673
+* https://digital.wlb-stuttgart.de/mets/urn:nbn:de:bsz:24-digibib-bsz49243882X8
+* https://digital.wlb-stuttgart.de/mets/urn:nbn:de:bsz:24-digibib-bsz4709605314
+* https://digital.wlb-stuttgart.de/mets/urn:nbn:de:bsz:24-digibib-kxp17751632886
+* https://digital.wlb-stuttgart.de/mets/urn:nbn:de:bsz:24-digibib-bsz4946130338 (Hanschrift/Noten)
+
+**Sammlungen:** https://digital.wlb-stuttgart.de/sammlungen
+
+**Anmerkung:** Den METS-Link findet man, indem man den Link von "Ganzes Werk herunterladen" kopiert und den Teilpfad '/pdf/' durch '/xml/' ersetzt.  
+z.B.: `https://digital.wlb-stuttgart.de/pdf/urn:nbn:de:bsz:24-digibib-bsz49243882X8` -> `https://digital.wlb-stuttgart.de/mets/urn:nbn:de:bsz:24-digibib-bsz49243882X8`
+
+
 ## Weiterführende Links
 ### Presentation
 * https://www.kitodo.org/software/kitodopresentation/features
