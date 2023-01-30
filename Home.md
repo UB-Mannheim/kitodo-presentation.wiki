@@ -120,10 +120,29 @@ Alle Digitalisate die von der DFG gefördert wurden (korrekt?), enthalten einen 
 **Anmerkung 2:** Nicht alle METS lassen sich mit Kitodo.Presentation darstellen. zb. https://gei-digital.gei.de/viewer/metsresolver?id=PPN620983388 (Hier felt der `fileSec` Abschnitt vollständig. Kein Werk? Sammlung?)
 
 
+### [Gottfried Wilhelm Leibniz Bibliothek (gwlb)](https://www.gwlb.de/)
+* http://digitale-sammlungen.gwlb.de/content/376806117/376806117.xml (Viele Grafiken)
+* http://digitale-sammlungen.gwlb.de/content/57682352X/57682352X.xml (Viele Grafiken)
+* http://digitale-sammlungen.gwlb.de/content/597595992/597595992.xml (Hauptsächlich Grafiken)
+* http://digitale-sammlungen.gwlb.de/content/742567397/742567397.xml
+* http://digitale-sammlungen.gwlb.de/content/742684571/742684571.xml
+* http://digitale-sammlungen.gwlb.de/content/00070008/00070008.xml (Handschrift)
+* http://digitale-sammlungen.gwlb.de/content/00070009/00070009.xml (Handschrift)
+* http://digitale-sammlungen.gwlb.de/content/00070359/00070359.xml (Handschrift)
+* http://digitale-sammlungen.gwlb.de/content/00070205/00070205.xml (Handschrift)
+* http://digitale-sammlungen.gwlb.de/content/862916992/862916992.xml (Volltext vorhanden)
+* http://digitale-sammlungen.gwlb.de/content/862915147/862915147.xml (Volltext vorhanden)
+
+**Sammlungen:** https://digitale-sammlungen.gwlb.de/sammlungen (z.B.: Königliche Gartenbibliothek Herrenhausen: Drucke)
+
+
 ### [Kreisarchiv Calw](https://www.kreisarchiv-calw.de/)
 * https://digital.kreisarchiv-calw.de/kawcp/oai/?verb=GetRecord&metadataPrefix=mets&mode=view&identifier=97536 (OAI / läd nicht)
 
 **Sammlungen:** https://digital.kreisarchiv-calw.de/
+
+**Anmerkung:** Den METS-Link findet man, indem man den Link von "Ganzes Werk herunterladen" kopiert und die '.pdf'-Endung durch '.xml' ersetzt.  
+z.B.: `http://digitale-sammlungen.gwlb.de/content/00070008/00070008.pdf` -> `http://digitale-sammlungen.gwlb.de/content/00070008/00070008.xml`
 
 
 ### [Münchener Digitalisierungszentrum](https://www.digitale-sammlungen.de/) & [Bayerische Staatsbibliothek](https://www.bsb-muenchen.de/)
