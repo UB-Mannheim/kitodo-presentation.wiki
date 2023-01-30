@@ -271,7 +271,7 @@ Durch diese URL lässt sich nun auch der METS-Link gewinnen: Dazu kopiert man de
 * https://digital.wlb-stuttgart.de/mets/urn:nbn:de:bsz:24-digibib-bsz49243882X8
 * https://digital.wlb-stuttgart.de/mets/urn:nbn:de:bsz:24-digibib-bsz4709605314
 * https://digital.wlb-stuttgart.de/mets/urn:nbn:de:bsz:24-digibib-kxp17751632886
-* https://digital.wlb-stuttgart.de/mets/urn:nbn:de:bsz:24-digibib-bsz4946130338 (Hanschrift/Noten)
+* https://digital.wlb-stuttgart.de/mets/urn:nbn:de:bsz:24-digibib-bsz4946130338 (Handschrift/Noten)
 
 **Sammlungen:** https://digital.wlb-stuttgart.de/sammlungen
 
