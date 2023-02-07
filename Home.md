@@ -50,6 +50,7 @@ Weitere Beispiele von mehr als 15 Institutionen finden Sie [hier](https://github
 * https://github.com/UB-Mannheim/kitodo-presentation-docker
 * https://github.com/csidirop/kitodo-presentation-docker
 * https://extensions.typo3.org/extension/dlf/
+* https://packagist.org/packages/kitodo/presentation
 
 ### DFG-Viewer
 * http://dfg-viewer.de/en/the-project/
