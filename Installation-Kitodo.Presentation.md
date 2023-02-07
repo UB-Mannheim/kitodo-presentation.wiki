@@ -110,7 +110,7 @@ Im solr Verzeichnis:
   *  `-n: configName`
   *  `-shards`
   *  `-replicationFactor`
-  *  `-p: port]`
+  *  `-p: port`
   *  `-V`  
 
 `bin/post -c <core> <path/to/xml>`
