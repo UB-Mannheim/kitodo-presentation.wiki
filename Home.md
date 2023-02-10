@@ -59,6 +59,7 @@ Weitere Beispiele von mehr als 15 Institutionen finden Sie [hier](https://github
 * https://github.com/csidirop/dfg-viewer/tree/5.3-ocr
 * https://extensions.typo3.org/extension/dfgviewer/
 * https://docs.typo3.org/p/slub/dfgviewer/5.1/en-us/
+* https://packagist.org/packages/slub/dfgviewer
 
 
 ### TYPO3
