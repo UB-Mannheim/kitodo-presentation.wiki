@@ -155,7 +155,7 @@ Durch diese URL lässt sich nun auch der METS-Link erzeugen: Dazu kopiert man de
 
 **Sammlungen:** https://digibib.schleswig-holstein.de/
 
-**Anmerkung:** Die normale Bildanzeige funktioniert nicht (auch nicht im offiziellen DFG-Viewer).
+**Anmerkung:** Die normale Bildanzeige funktioniert nicht im offiziellen DFG-Viewer. (siehe https://github.com/slub/dfg-viewer/issues/217)
 
 
 ## [SLUB Dresden](https://www.slub-dresden.de/)
