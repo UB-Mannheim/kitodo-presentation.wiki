@@ -26,6 +26,12 @@ Damit wird die neuste Version von Kitodo.Presentation installiert.
 ### Konfiguration
 
 ...
+```
+vendor/bin/typo3cms configuration:set SYS/systemLocale en_US.UTF-8
+vendor/bin/typo3cms configuration:set SYS/fileCreateMask 0660
+vendor/bin/typo3cms configuration:set SYS/folderCreateMask 2770
+```
+...
 
 ## Installation solr
 
