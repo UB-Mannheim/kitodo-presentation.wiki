@@ -12,7 +12,7 @@ Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** und
 
 Superuser Rechte vorausgesetzt (`sudo` oder `sudo su`).
 
-## Installation Apache 2.4  & MariaDB
+## Installation Apache 2.4 & MariaDB
     apt update
     apt install apache2 mariadb-server
 Apache Service: `service apache2 status|start|stop|restart|reload`   
@@ -27,6 +27,12 @@ Und folgende Apache2-Module zu aktivieren:
 
     a2enmod expires headers rewrite
 
+Anschließend muss noch die Lokalisierung definiert werden:
+
+    apt install locales
+    sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen
+    locale-gen
+
 # Installation TYPO3
 
 ## Datenbank und Datenbankbenutzer einrichten
@@ -36,13 +42,13 @@ Als nächstes wird die Datenbank erstellt und ein Nutzer für Typo3 angelegt:
     mysqladmin create dfgviewer
     mysql --execute="GRANT ALL ON dfgviewer.* TO typo3@localhost IDENTIFIED BY 'password';"
 
-## Installation TYPO3 release 9
-Nun wird TYPO3 Version 9.5 installiert. Die Installation muss (!) mit Composer erfolgen.
+## Installation TYPO3 release 10
+Nun wird TYPO3 Version 10.4.x installiert. Die Installation muss (!) mit Composer erfolgen.
 
-    # Installiere TYPO3 r9 im 'dfgviewer' Verzeichnis:
+    # Installiere TYPO3 r10 im 'dfgviewer' Verzeichnis:
     cd /var/www
     apt install composer
-    composer create-project typo3/cms-base-distribution:^9 dfgviewer
+    composer create-project typo3/cms-base-distribution:^10 dfgviewer
     touch dfgviewer/public/FIRST_INSTALL
     chown -R www-data: dfgviewer
     cd /var/www/html
@@ -68,7 +74,7 @@ Nun müssen noch einige PHP-Einstellungen vorgenommen werden: (einige Befehle si
     # Starte den apache2 Service neu:
     service apache2 restart
 
-## Typo3 setup
+## TYPO3 setup
 
 Nun ruft man http://localhost/ (oder http://localhost/typo3/install.php) mir dem Browser auf. Das [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html) sollte angezeigt werden. Lesen und beheben Sie alle Probleme, die in der Umgebungsübersicht angezeigt werden.
 Einige Probleme können z. B. sein:
@@ -107,7 +113,7 @@ Wenn Sie das Installationsprogramm eine Seite zu Testzwecken erstellen lassen, m
 _Backend -> Site Management -> Sites -> [Created Site] -> Delete Site Configuration_
 Sonst wird die Seite nicht richtig geladen!
 
-## Typo3 image processing setup (_optional_)
+## TYPO3 image processing setup (_optional_)
 
     apt install ghostscript graphicsmagick graphicsmagick-imagemagick-compat
 
