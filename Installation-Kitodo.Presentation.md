@@ -18,9 +18,10 @@ Im Folgenden wird die Installation der TYPO3-Extension [Kitodo.Presentation (dlf
     composer require kitodo/presentation
     vendor/bin/typo3 extensionmanager:extension:install dlf
 
-Damit wird die neuste Version von Kitodo.Presentation installiert. Will man eine andere Version installieren muss man den Composeraufruf entsprechend anpassen. Hier am Beispiel für Presentation 3.3.x
-
-    composer require kitodo/presentation:^3.3
+Damit wird die neuste Version von Kitodo.Presentation installiert. 
+> Will man eine andere Version installieren muss man den Composeraufruf entsprechend anpassen. Hier am Beispiel für Presentation 3.3.x:
+> 
+>     composer require kitodo/presentation:^3.3
 
 ### Konfiguration
 
@@ -86,12 +87,11 @@ Für presentation > 4:
 cp -av /var/www/typo3/public/typo3conf/ext/dlf/Build/Test/solr/contrib/ocrsearch/lib/solr-ocrhighlighting-0.7.1.jar /opt/solr/contrib/ocrsearch/lib/
 ```
 
-Für presentation < 4:   
-Plugin unter: https://github.com/dbmdz/solr-ocrhighlighting/releases   
-```
-wget https://github.com/dbmdz/solr-ocrhighlighting/releases/download/wip/solr-ocrhighlighting-0.8.4-SNAPSHOT.jar  -P /opt/solr/contrib/ocrsearch/lib/
-```
-
+> Für presentation < 4:   
+> Plugin unter: https://github.com/dbmdz/solr-ocrhighlighting/releases   
+> ```
+> wget https://github.com/dbmdz/solr-ocrhighlighting/releases/download/wip/solr-ocrhighlighting-0.8.4-SNAPSHOT.jar  -P /opt/solr/contrib/ocrsearch/lib/
+> ```
 
 Siehe:
 * https://idroot.us/install-apache-solr-debian-11/
