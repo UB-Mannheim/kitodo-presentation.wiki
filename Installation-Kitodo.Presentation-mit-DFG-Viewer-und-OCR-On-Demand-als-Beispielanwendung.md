@@ -17,7 +17,7 @@ Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://exte
     #oder: sed -i s/7.2/7.4/ composer.json
 
     apt install jq
-    jq '.repositories += [{"type": "git", "url": "https://github.com/csidirop/dfg-viewer.git" }, {"type": "git", "url": "https://github.com/csidirop/kitodo-presentation.git"}, {"type": "git", "url": "https://github.com/csidirop/slub_digitalcollections.git" }] | .require += {"csidirop/dfgviewer": "dev-5.3-ocr"} | . += {"minimum-stability": "dev"}' composer.json > composer-edit.json
+    jq '.repositories += [{"type": "git", "url": "https://github.com/csidirop/dfg-viewer.git" }, {"type": "git", "url": "https://github.com/csidirop/kitodo-presentation.git"}, {"type": "git", "url": "https://github.com/csidirop/slub_digitalcollections.git" }] | .require += {"csidirop/dfgviewer": "dev-6.x-ocr"} | . += {"minimum-stability": "dev"}' composer.json > composer-edit.json
     mv composer.json composer.json.bak
     mv composer-edit.json composer.json
 
@@ -25,14 +25,27 @@ Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://exte
     vendor/bin/typo3 extensionmanager:extension:install dlf
     vendor/bin/typo3 extensionmanager:extension:install dfgviewer
 
+    chown -R www-data:www-data .
+    chmod +x public/typo3conf/ext/dlf/Classes/Plugin/Tools/FullTextGenerationScripts/*.sh
+
 Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers. Nach einem Reload sollte nun unter _Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein. 
 
 ![Übersicht](https://user-images.githubusercontent.com/43964592/171648367-27c9ad8b-c6e1-409a-98be-8ce64c381a0d.png)
 
 ## Konfiguration
 
+### TYPO3 config
+
+Einige Einstellungen müssen über die Kommandozeile gesetzt werden:
+```
+cd /var/www/dfgviewer
+vendor/bin/typo3cms configuration:set SYS/systemLocale en_US.UTF-8
+vendor/bin/typo3cms configuration:set SYS/fileCreateMask 0660
+vendor/bin/typo3cms configuration:set SYS/folderCreateMask 2770
+```
+
 ### DFG Viewer config
-Es müssen zwei Typo3 Konfigurationseinstellungen gesetzt werden. Diese können entweder über das Backend erfolgen oder direkt in typo3conf/LocalConfiguration.php:  
+Es müssen zwei TYPO3 Konfigurationseinstellungen gesetzt werden. Diese können entweder über das Backend erfolgen oder direkt in typo3conf/LocalConfiguration.php:  
 
 Weg 1: Backend  
 Unter _Admin Tools -> Settings -> Configure Installation-Wide Options_ werden alle Konfigurationen aufgelistet. Ganz oben lassen sich diese filtern.
@@ -57,7 +70,7 @@ Im Installationsverzeichnis muss man (z. B. `/var/www/dfgviewer/public/typo3conf
 Wobei darauf geachtet werden muss, dass bereits vorhandene Schlüssel abgeändert werden.
 
 ### ID Fix
-Als nächstes müssen die ID Konstanten des DFG-Viewers angepasst werden: 
+Falls der DFG-Viewer in einer neuen TYPO3 Instanz installiert wird sollten die IDs bereits korrekt gesetzt sein. Ansonsten könnten diese aber falsch gesetzt sein. Ist das der Fall müssen die ID Konstanten des DFG-Viewers angepasst werden: 
 1. Zunächst muss man die _UID_ der Seite herausfinden. Diese findet man unter: _Web_ -> _Template_ -> _DFG Viewer_ -> Right-Click on _Viewer_ -> _Info_
 2. Die _UID_ muss man sich nun kopieren bzw. merken.
 3. Nun muss man in die Einstellungen für den DFG-Viewer. Diese findet man unter: _DFG Viewer_ -> _Constant Editor_ (im Drop-Down-Menü (links/mittig) auswählbar) -> _Category: PLUGIN.TX_DFGVIEWER_
@@ -94,11 +107,7 @@ Beispielsweise:
   - fulltextocr.fulltextFolder = _fileadmin/fulltextFolder_
   - fulltextocr.fulltextTempFolder = _fileadmin/\_temp\_/fulltextTempFolder_
   - fulltextocr.fulltextImagesFolder = _fileadmin/\_temp\_/imagesTempFolder_
-  - fulltextocr.ocrDummy = _true / Haken setzen_
-  - fulltextocr.ocrEngine = _tesseract_
-  - fulltextocr.ocrLanguages = _frak2021_1.069_
-  - fulltextocr.ocrOptions = _alto_
-  - fulltextocr.ocrDelay = _10_
+  - fulltextocr.ocrPlaceholder = _true / Haken setzen_
   - fulltextocr.ocrLock = _true / Haken setzen_
 
 Falls die Arbeitsverzeichnisse noch nicht vorhanden sind, müssen diese in `/var/www/dfgviewer/public/fileadmin` angelegt werden und mit den entsprechenden Lese- und Schreibrechten für den `www-data`-User versehen werden:
@@ -106,6 +115,17 @@ Falls die Arbeitsverzeichnisse noch nicht vorhanden sind, müssen diese in `/var
     cd /var/www/dfgviewer/public/fileadmin  
     mkdir fulltextFolder _temp_/fulltextTempFolder _temp_/imagesTempFolder
     chown -R www-data .
+
+### Ordnersturktur für die Volltexte anlegen
+
+```
+cd /var/www/dfgviewer/
+mkdir -v -p public/fileadmin/fulltextFolder
+mkdir -v -p public/fileadmin/_temp_/ocrTempFolder/fulltext
+mkdir -v -p public/fileadmin/_temp_/ocrTempFolder/images
+mkdir -v -p public/fileadmin/_temp_/ocrTempFolder/lock
+chown -R www-data public/fileadmin/
+```
 
 ## Kurzinstallation Tesseract v5
     sudo apt install tesseract
@@ -128,12 +148,10 @@ Weitere Information und Beispiele findet man [hier](https://extensions.typo3.org
 ## Eingabefeld
 Die Stammseite http://localhost/index.php?id=1 aufrufen und im Eingabefeld den Link zu einer Mets Datei eingeben. 
   - Volltext vorhanden: https://digi.bib.uni-mannheim.de/fileadmin/digi/1652998276/1652998276.xml
-  - Volltext nicht vorhanden*: https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59087/59087.xml
-
-(* Volltext ist im falschen Format und wird deshalb nicht erkannt.)
+  - Volltext nicht vorhanden: https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59087/59087.xml
 
 ## OCR-On-Demand
-Um die Volltexterzeugung zu testen, benötigt man ein Dokument ohne vorhandenen Volltext. Wird so ein Dokument im DFG-Viewer dargestellt, werden zwei zusätzliche Buttons angezeigt, mit denen man OCR für die aktuelle Seite oder das ganze Buch erstellen kann. Nach einem Reload der Seite sollte der Volltext vorhanden sein. Sollte er nicht angezeigt werden, kann man nachsehen,  ob er im Verzeichnis `/var/www/dfgviewer/public/fileadmin/fulltextFolder/logXXXXX/`angelegt wurde.
+Um die Volltexterzeugung zu testen, benötigt man ein Dokument ohne vorhandenen Volltext. Wird so ein Dokument im DFG-Viewer dargestellt, werden zwei zusätzliche Buttons angezeigt, mit denen man OCR für die aktuelle Seite oder das ganze Buch erstellen kann. Nach einem Reload der Seite sollte der Volltext vorhanden sein. Sollte er nicht angezeigt werden, kann man nachsehen,  ob er im Verzeichnis `/var/www/dfgviewer/public/fileadmin/fulltextFolder/*URN-PATH*/*OCR-Engine*/*filename.xml*/`angelegt wurde.
 
 # Vorschau
 ![DFGviewer-OCR-On-Demand](https://user-images.githubusercontent.com/43964592/172356947-c20dd120-9477-4df5-b0fa-9d53a1badf6e.gif)
@@ -142,5 +160,5 @@ https://user-images.githubusercontent.com/43964592/172356975-95cf1db3-95f1-40e6-
 # Anwendungsbeispiele
 
 METS-Dateien für den Test der OCR-Funktionalität findet man u. a. bei den
-[Bibliotheken, die Kitodo.Presentation verwenden](https://docs.typo3.org/p/kitodo/presentation/3.3/en-us/Introduction/Index.html).
+[Bibliotheken, die Kitodo.Presentation verwenden](https://docs.typo3.org/p/kitodo/presentation/3.3/en-us/Introduction/Index.html) oder in [dieser Sammlung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/METS-Examples).
 
