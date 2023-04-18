@@ -90,7 +90,7 @@ apt install lsof
 ```
 Für presentation > 4:   
 ```
-cp -av /var/www/typo3/public/typo3conf/ext/dlf/Build/Test/solr/contrib/ocrsearch/lib/solr-ocrhighlighting-0.7.1.jar /opt/solr/contrib/ocrsearch/lib/
+cp -av /var/www/typo3/public/typo3conf/ext/dlf/Build/Test/solr/contrib/ocrsearch/lib/solr-ocrhighlighting-*.jar /opt/solr/contrib/ocrsearch/lib/
 ```
 
 > Für presentation < 4:   
