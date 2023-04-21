@@ -18,20 +18,23 @@ Package flow/jsonpath is abandoned, you should avoid using it. Use softcreatr/js
 
 Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/) mit OCR-On-Demand Funktionalität gezeigt. 
 
-    cd /var/www/dfgviewer
-    composer config platform.php 7.4
-    #oder: sed -i s/7.2/7.4/ composer.json
+```
+cd /var/www/dfgviewer
+composer config platform.php 7.4
 
-    apt install jq
-    jq '.repositories += [{"type": "git", "url": "https://github.com/csidirop/dfg-viewer.git" }, {"type": "git", "url": "https://github.com/csidirop/kitodo-presentation.git"}, {"type": "git", "url": "https://github.com/csidirop/slub_digitalcollections.git" }] | .require += {"csidirop/dfgviewer": "dev-6.x-ocr"} | . += {"minimum-stability": "dev"}' composer.json > composer-edit.json
-    mv composer.json composer.json.bak
-    mv composer-edit.json composer.json
+apt install jq
+jq '.repositories += [{"type": "git", "url": "https://github.com/csidirop/dfg-viewer.git" }, {"type": "git", "url": "https://github.com/csidirop/kitodo-presentation.git"}, {"type": "git", "url": "https://github.com/csidirop/slub_digitalcollections.git" }] | .require += {"csidirop/dfgviewer": "dev-6.x-ocr"} | . += {"minimum-stability": "dev"}' composer.json > composer-edit.json
+mv composer.json composer.json.bak
+mv composer-edit.json composer.json
 
-    composer update
-    vendor/bin/typo3 extensionmanager:extension:install dlf
-    vendor/bin/typo3 extensionmanager:extension:install dfgviewer
+composer update
+vendor/bin/typo3 extensionmanager:extension:install dlf
+vendor/bin/typo3 extensionmanager:extension:install dfgviewer
 
-    chown -R www-data:www-data .
+chown -R www-data:www-data .
+```
+
+**experimentell**: Für PHP 8.2 muss `composer config platform.php 7.4` durch `composer config platform.php 8.2` ersetzt werden.
 
 Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers. Nach einem Reload sollte nun unter _Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein. 
 
