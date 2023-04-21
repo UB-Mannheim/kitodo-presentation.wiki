@@ -8,6 +8,12 @@
 
 # Installation Kitodo.Presentation mit DFG Viewer und OCR-On-Demand Testcode als Beispielanwendung
 
+TODO:
+```
+1 package suggestions were added by new dependencies, use `composer suggest` to see details.
+Package flow/jsonpath is abandoned, you should avoid using it. Use softcreatr/jsonpath instead.
+```
+
 ## Installation
 
 Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://extensions.typo3.org/extension/dfgviewer/) mit OCR-On-Demand Funktionalität gezeigt. 
