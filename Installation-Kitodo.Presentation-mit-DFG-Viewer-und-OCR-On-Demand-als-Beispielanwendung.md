@@ -32,7 +32,6 @@ Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://exte
     vendor/bin/typo3 extensionmanager:extension:install dfgviewer
 
     chown -R www-data:www-data .
-    chmod +x public/typo3conf/ext/dlf/Classes/Plugin/Tools/FullTextGenerationScripts/*.sh
 
 Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers. Nach einem Reload sollte nun unter _Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein. 
 
