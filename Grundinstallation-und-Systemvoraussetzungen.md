@@ -8,9 +8,11 @@
 
 # Grundinstallation und Systemvoraussetzungen
 
-Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** und **PHP 7**, eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian bullseye, Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.
+Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** und **PHP 7** (ab TYPO3 11 auch **PHP 8**), eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian bullseye, Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.
 
-Debian bookworm kommt mit PHP 8 und ist daher zu neu.
+Debian bookworm kommt mit PHP 8.2 und erfordert daher TYPO3 11.
+Diese Konstellation ist noch sehr experimentell.
+Entsprechende Kommandos sind mit **experimentell** gekennzeichnet.
 
 Superuser Rechte vorausgesetzt (`sudo` oder `sudo su`).
 
@@ -61,10 +63,6 @@ Nun wird TYPO3 Version 10.4.x installiert. Die Installation muss (!) mit Compose
 
 Nun müssen noch einige PHP-Einstellungen vorgenommen werden: (einige Befehle sind möglicherweise nicht auf allen Distributionen vorhanden, so dass die mods manuell kopiert/verschoben werden müssen)
 
-    # Aktiviere php7.4 (php8.1 von Debian bookworm funktioniert nicht!).
-    # Normalerweise nicht notwendig, da es automatisch aktiviert wird.
-    a2enmod php7.4
-
     # Füge eine apache2 Konfiguration hinzu:
     cat <<eod >/etc/apache2/sites-available/dfgviewer.conf
     <Directory /var/www/>
@@ -78,6 +76,8 @@ Nun müssen noch einige PHP-Einstellungen vorgenommen werden: (einige Befehle si
     # Aktualisiere die Konfiguration für apache2:
     service apache2 reload
 
+**experimentell**: Für TYPO3 11 und PHP 8.2 muss in obigen Kommandos `typo3/cms-base-distribution:^10` durch `typo3/cms-base-distribution:^11` ersetzt werden.
+
 ## TYPO3 setup
 
 Die folgenden Einstellungen sind für TYPO3 vorzunehmen (bzw. die auf der Seite angezeigten Werte [wiki](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/SystemRequirements/Index.html)):
@@ -89,6 +89,7 @@ max_execution_time=240
 max_input_vars=1500
 eod
 ```
+**experimentell**: Für TYPO3 11 und PHP 8.2 muss in obigen Kommandos `/etc/php/7.4/mods-available/typo3.ini` durch `/etc/php/8.2/mods-available/typo3.ini` ersetzt werden.
 
 Dann werden die neuen Einstellungen aktiviert und apache2 neu gestartet:
 
