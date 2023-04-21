@@ -44,35 +44,13 @@ Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfi
 Einige Einstellungen müssen über die Kommandozeile gesetzt werden:
 ```
 cd /var/www/dfgviewer
+# TODO: muss systemLocale wirklich gesetzt werden?
 vendor/bin/typo3cms configuration:set SYS/systemLocale en_US.UTF-8
 vendor/bin/typo3cms configuration:set SYS/fileCreateMask 0660
 vendor/bin/typo3cms configuration:set SYS/folderCreateMask 2770
+vendor/bin/typo3cms configuration:set FE/pageNotFoundOnCHashError 0
+vendor/bin/typo3cms configuration:set FE/cacheHash/requireCacheHashPresenceParameters '["tx_dlf[id]", "set[mets]"]' --json
 ```
-
-### DFG Viewer config
-Es müssen zwei TYPO3 Konfigurationseinstellungen gesetzt werden. Diese können entweder über das Backend erfolgen oder direkt in typo3conf/LocalConfiguration.php:  
-
-Weg 1: Backend  
-Unter _Admin Tools -> Settings -> Configure Installation-Wide Options_ werden alle Konfigurationen aufgelistet. Ganz oben lassen sich diese filtern.
-
-1. _pageNotFoundOnCHashError_: Den Haken entfernen
-2. _requireCacheHashPresenceParameters_: "`tx_dlf[id], set[mets]`" eintragen
-3. Änderungen durch den Button "Write cofiguration" schreiben  
-
-Weg 2: direkt
-Im Installationsverzeichnis muss man (z. B. `/var/www/dfgviewer/public/typo3conf`) in die `LocalConfigurartion.php` folgende Werte in die Struktur einfügen:
-
-    'FE' => [
-      'cacheHash' => [
-        'requireCacheHashPresenceParameters' => [
-            'tx_dlf[id]',
-            'set[mets]',
-        ],
-      ],
-      'pageNotFoundOnCHashError' => false,
-    ],
-
-Wobei darauf geachtet werden muss, dass bereits vorhandene Schlüssel abgeändert werden.
 
 ### ID Fix
 Falls der DFG-Viewer in einer neuen TYPO3 Instanz installiert wird sollten die IDs bereits korrekt gesetzt sein. Ansonsten könnten diese aber falsch gesetzt sein. Ist das der Fall müssen die ID Konstanten des DFG-Viewers angepasst werden: 
