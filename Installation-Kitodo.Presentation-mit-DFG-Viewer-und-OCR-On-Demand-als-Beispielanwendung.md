@@ -96,21 +96,17 @@ Beispielsweise:
   - fulltextocr.ocrPlaceholder = _true / Haken setzen_
   - fulltextocr.ocrLock = _true / Haken setzen_
 
-Falls die Arbeitsverzeichnisse noch nicht vorhanden sind, müssen diese in `/var/www/dfgviewer/public/fileadmin` angelegt werden und mit den entsprechenden Lese- und Schreibrechten für den `www-data`-User versehen werden:
-
-    cd /var/www/dfgviewer/public/fileadmin  
-    mkdir fulltextFolder _temp_/fulltextTempFolder _temp_/imagesTempFolder
-    chown -R www-data .
-
-### Ordnersturktur für die Volltexte anlegen
+### Ordnerstruktur für die Volltexte anlegen
 
 ```
-cd /var/www/dfgviewer/
-mkdir -v -p public/fileadmin/fulltextFolder
-mkdir -v -p public/fileadmin/_temp_/ocrTempFolder/fulltext
-mkdir -v -p public/fileadmin/_temp_/ocrTempFolder/images
-mkdir -v -p public/fileadmin/_temp_/ocrTempFolder/lock
-chown -R www-data public/fileadmin/
+cd /var/www/dfgviewer/public/fileadmin
+mkdir -pv fulltextFolder
+mkdir -pv _temp_/fulltextTempFolder
+mkdir -pv _temp_/imagesTempFolder
+mkdir -pv _temp_/ocrTempFolder/fulltext
+mkdir -pv _temp_/ocrTempFolder/images
+mkdir -pv _temp_/ocrTempFolder/lock
+chown -R .
 ```
 
 ## Kurzinstallation Tesseract v5
