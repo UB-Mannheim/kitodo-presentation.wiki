@@ -8,11 +8,11 @@
 
 # Installation Kitodo.Presentation mit DFG Viewer und OCR-On-Demand Testcode als Beispielanwendung
 
-TODO:
-```
-1 package suggestions were added by new dependencies, use `composer suggest` to see details.
-Package flow/jsonpath is abandoned, you should avoid using it. Use softcreatr/jsonpath instead.
-```
+> TODO:
+> ```
+> 1 package suggestions were added by new dependencies, use `composer suggest` to see details.
+> Package flow/jsonpath is abandoned, you should avoid using it. Use softcreatr/jsonpath instead.
+> ```
 
 ## Installation
 
@@ -34,7 +34,8 @@ vendor/bin/typo3 extensionmanager:extension:install dfgviewer
 chown -R www-data:www-data .
 ```
 
-**experimentell**: Für PHP 8.2 muss `composer config platform.php 7.4` durch `composer config platform.php 8.2` ersetzt werden.
+> **experimentell**: Für PHP 8.2 muss `composer config platform.php 7.4` durch `composer config platform.php 8.2` ersetzt werden.   
+> PHP 8.2 wird erst ab TYPO3 v11 unterstützt. 
 
 Während der Installation werden drei Seiten erstellt: Die Stammseite, der Konfigurations-Ordner und die Hauptseite des Viewers. Nach einem Reload sollte nun unter _Web -> Page_ der Seitenbaum "_DFG Viewer_" mit der Seite "_Viewer_" vorhanden sein. 
 
