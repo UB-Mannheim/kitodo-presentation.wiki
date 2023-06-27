@@ -41,6 +41,8 @@ B. Installation mit Docker:
 
 Weitere Beispiele von mehr als 15 Institutionen finden Sie [hier](https://github.com/UB-Mannheim/kitodo-presentation/wiki/METS-Examples).
 
+Zum einheitlichen Eintragen von ALTO Links in die METS Dateien, kann man im Repository für [Ground truth and full text for selected prints of German libraries](https://github.com/UB-Mannheim/dach-gt/tree/main/data) Beispiele finden.
+
 
 ## Weiterführende Links
 ### Presentation
