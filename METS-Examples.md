@@ -233,6 +233,17 @@ Durch diese URL lässt sich nun auch der METS-Link gewinnen: Dazu kopiert man de
 **Anmerkung:** Viele Digitalisate haben bereits Volltexte.
 
 
+## [UB München](https://www.ub.uni-muenchen.de/)
+https://discover.ub.uni-muenchen.de/digitalisate/BV044454203/BV044454203.xml
+https://discover.ub.uni-muenchen.de/digitalisate/BV044454203/BV044454203.xml
+
+**Sammlungen:** https://discover.ub.uni-muenchen.de/collection
+
+**Alternativ:** https://discover.ub.uni-muenchen.de/digitalisate/
+
+**Anmerkung:** Viele Digitalisate haben bereits Volltexte. Vorallem bei den Handschriften fehlen diese.
+
+
 ## [UB Potsdam](https://www.ub.uni-potsdam.de/)
 * https://digital.ub.uni-potsdam.de/oai/?verb=GetRecord&metadataPrefix=mets&mode=view&identifier=197091 (OAI / läd nicht)
 * https://digital.ub.uni-potsdam.de/oai/?verb=GetRecord&metadataPrefix=mets&mode=view&identifier=197071 (OAI / läd nicht)
