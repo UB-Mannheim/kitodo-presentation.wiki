@@ -1,7 +1,7 @@
 # METS Beispiele
 
 Nachfolgend finden sich einige Beispiele in alphabetischer Reihenfolge für METS-Dateien **ohne Volltexte** (falls nicht anders erwähnt), die mit Kitodo.Presentation verwendet werden können.
-(Stand 2023.01)
+(Stand 2023.10)
 
 ## [Bibliotheksverbund Bayern](https://www.bib-bvb.de/)
 * http://digipool.bib-bvb.de/bvb/DFGViewer/dfgmets.pl?partitiona=DE-824&pid=13400522 (UB Eichstätt-Ingonstadt)
@@ -243,8 +243,8 @@ Durch diese URL lässt sich nun auch der METS-Link gewinnen: Dazu kopiert man de
 
 
 ## [UB München](https://www.ub.uni-muenchen.de/)
-https://discover.ub.uni-muenchen.de/digitalisate/BV044454203/BV044454203.xml
-https://discover.ub.uni-muenchen.de/digitalisate/BV044454203/BV044454203.xml
+* https://discover.ub.uni-muenchen.de/digitalisate/BV044454203/BV044454203.xml (Handschrift)
+* https://discover.ub.uni-muenchen.de/digitalisate/BV044454203/BV044454203.xml (Handschrift)
 
 **Sammlungen:** https://discover.ub.uni-muenchen.de/collection
 
