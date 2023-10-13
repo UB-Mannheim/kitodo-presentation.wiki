@@ -224,6 +224,15 @@ Durch diese URL lässt sich nun auch der METS-Link gewinnen: Dazu kopiert man de
 **Anmerkung:** Viele Digitalisate haben bereits Volltexte.
 
 
+## [UB Leipzig](https://www.ub.uni-leipzig.de/)
+* https://iiif.ub.uni-leipzig.de/0000000354/presentation.xml
+* https://iiif.ub.uni-leipzig.de/0000028808/presentation.xml
+
+**Sammlungen:** https://www.ub.uni-leipzig.de/forschungsbibliothek/digitale-sammlungen/
+
+**Anmerkung:** METS nicht offensichtlich verfügbar. Hat man ein Werk ausgewählt, kann man über Zugang -> Volltext den Viewer öffnen. Dort befidnet sich auch ein Link zum DFG-Viewer. Durch diesen lässt sich auch der METS-Link erzeugen: Dazu kopiert man den hinten Teil der URL der *nach* `https://dfg-viewer.de/show/?set[mets]=` kommt. Diesen muss man "zurück dekodieren", dies kann man bspw. mit dieser Seite machen: https://www.urldecoder.io/
+
+
 ## [UB Mannheim](https://www.bib.uni-mannheim.de/)
 * https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59087/59087.xml
 * https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59088/59088.xml
