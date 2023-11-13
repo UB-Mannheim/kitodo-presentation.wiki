@@ -221,6 +221,8 @@ Durch diese URL lässt sich nun auch der METS-Link gewinnen: Dazu kopiert man de
 
 **Sammlungen:** https://www.ub.uni-heidelberg.de/helios/digi/digilit.html
 
+**Schnittstellen (OAI u. a.):** https://www.ub.uni-heidelberg.de/helios/kataloge/datenschnittstellen.html
+
 **Anmerkung:** Viele Digitalisate haben bereits Volltexte.
 
 
@@ -230,7 +232,7 @@ Durch diese URL lässt sich nun auch der METS-Link gewinnen: Dazu kopiert man de
 
 **Sammlungen:** https://www.ub.uni-leipzig.de/forschungsbibliothek/digitale-sammlungen/
 
-**Anmerkung:** METS nicht offensichtlich verfügbar. Hat man ein Werk ausgewählt, kann man über Zugang -> Volltext den Viewer öffnen. Dort befidnet sich auch ein Link zum DFG-Viewer. Durch diesen lässt sich auch der METS-Link erzeugen: Dazu kopiert man den hinten Teil der URL der *nach* `https://dfg-viewer.de/show/?set[mets]=` kommt. Diesen muss man "zurück dekodieren", dies kann man bspw. mit dieser Seite machen: https://www.urldecoder.io/
+**Anmerkung:** METS URL ist ziemlich versteckt. Hat man ein Werk ausgewählt, kann man über Zugang -> Volltext den Viewer öffnen. Dort befindet sich auch ein Link zum DFG-Viewer. Durch diesen lässt sich der METS-Link erzeugen: Dazu kopiert man den hinten Teil der URL der *nach* `https://dfg-viewer.de/show/?set[mets]=` kommt. Diesen muss man "zurück dekodieren", dies kann man bspw. mit dieser Seite machen: https://www.urldecoder.io/
 
 
 ## [UB Mannheim](https://www.bib.uni-mannheim.de/)
@@ -238,6 +240,8 @@ Durch diese URL lässt sich nun auch der METS-Link gewinnen: Dazu kopiert man de
 * https://digi.bib.uni-mannheim.de/fileadmin/vl/ubmaosi/59088/59088.xml
 
 **Sammlungen:** https://digi.bib.uni-mannheim.de/
+
+**OAI:** https://digi.bib.uni-mannheim.de/oai/?verb=Identify
 
 **Anmerkung:** Viele Digitalisate haben bereits Volltexte.
 
@@ -270,6 +274,7 @@ Durch diese URL lässt sich nun auch der METS-Link gewinnen: Dazu kopiert man de
 
 **Sammlungen:** http://idb.ub.uni-tuebingen.de/digitue/
 
+**API:** https://opendigi.ub.uni-tuebingen.de/opendigi/api/list?set=vd18
 
 ## [ULB Halle](https://bibliothek.uni-halle.de/)
 * https://digitale.bibliothek.uni-halle.de/oai/?verb=GetRecord&metadataPrefix=mets&identifier=94835
