@@ -14,9 +14,14 @@ Im Folgenden wird die Installation der TYPO3-Extension [Kitodo.Presentation (dlf
 
     cd /var/www/dfgviewer
     composer config platform.php 7.4
-    #oder: sed -i s/7.2/7.4/ composer.json
+
+Für PHP 8.2 muss statt dessen `composer config platform.php 8.2` aufgerufen werden.
+
     composer require kitodo/presentation
     vendor/bin/typo3 extensionmanager:extension:install dlf
+
+Für PHP 8.2 muss momentan statt dessen `composer require --ignore-platform-req=php kitodo/presentation:^5.0.0-rc1` aufgerufen werden.
+Die Installation von `dlf` funktioniert damit nicht!
 
 Damit wird die neuste Version von Kitodo.Presentation installiert. 
 > Will man eine andere Version installieren muss man den Composeraufruf entsprechend anpassen. Hier am Beispiel für Presentation 3.3.x:
