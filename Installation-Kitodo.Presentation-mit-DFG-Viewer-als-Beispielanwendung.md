@@ -14,7 +14,6 @@ Im Folgenden wird die Installation der TYPO3-Extension [DFG-Viewer](https://exte
 
     cd /var/www/dfgviewer
     composer config platform.php 7.4
-    #oder: sed -i s/7.2/7.4/ composer.json
     composer require slub/dfgviewer
     vendor/bin/typo3 extensionmanager:extension:install dlf
     vendor/bin/typo3 extensionmanager:extension:install dfgviewer
@@ -36,7 +35,7 @@ Unter _Admin Tools -> Settings -> Configure Installation-Wide Options_ werden al
 3. Änderungen durch den Button "Write configuration" schreiben
 
 Weg 2: direkt
-Im Installationsverzeichnis (zb. '/var/www/dfgviewer/public/typo3conf') in die LocalConfigurartion.php folgende Werte in die Struktur einfügen:
+Im Installationsverzeichnis (zb. '/var/www/dfgviewer/public/typo3conf') in die LocalConfiguration.php folgende Werte in die Struktur einfügen:
 
     'FE' => [
       'cacheHash' => [
