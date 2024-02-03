@@ -8,10 +8,10 @@
 
 # Grundinstallation und Systemvoraussetzungen
 
-Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** und **PHP 7** (ab TYPO3 11 auch **PHP 8**), eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian bullseye, Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.
+Voraussetzung ist ein Server / PC mit **Linux**, **Apache 2.4**, **MariaDB** und **PHP 7** (ab TYPO3 11 auch **PHP 8**), eine Konfiguration, die auch als [LAMP](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) bezeichnet wird. Empfohlen werden aktuelle Linux-Distributionen von Debian bullseye (für TYPO3 10) oder bookworm (für TYPO3 11), Ubuntu oder vergleichbare. [WSL](https://de.wikipedia.org/wiki/Windows-Subsystem_f%C3%BCr_Linux) unter Windows ist ebenfalls möglich.
 
 Debian bookworm kommt mit PHP 8.2 und erfordert daher TYPO3 11.
-Diese Konstellation ist noch sehr experimentell.
+Diese Konstellation wird seit [Kitodo.Presentation 5.0.0-rc1](https://github.com/kitodo/kitodo-presentation/releases/tag/v5.0.0-rc1) unterstützt, ist aber noch experimentell.
 Entsprechende Kommandos sind mit **experimentell** gekennzeichnet.
 
 Superuser Rechte vorausgesetzt (`sudo` oder `sudo su`).
@@ -55,7 +55,6 @@ Nun wird TYPO3 Version 10.4.x installiert. Die Installation muss (!) mit Compose
     cd /var/www
     apt install composer
     composer create-project typo3/cms-base-distribution:^10 dfgviewer
-    touch dfgviewer/public/FIRST_INSTALL
     chown -R www-data: dfgviewer
     cd /var/www/html
     ln -s ../dfgviewer/public/* .
@@ -96,13 +95,14 @@ Dann werden die neuen Einstellungen aktiviert und apache2 neu gestartet:
 ```
 phpenmod typo3
 service apache2 restart
+touch dfgviewer/public/FIRST_INSTALL
 ```
 
 Nun ruft man http://localhost/ (oder http://localhost/typo3/install.php) im Webbrowser auf.
 Das [TYPO3 Install Tool](https://docs.typo3.org/m/typo3/guide-installation/9.5/en-us/QuickInstall/TheInstallTool/Index.html) sollte angezeigt werden.
 Lesen und beheben Sie alle Probleme, die in der Umgebungsübersicht angezeigt werden.
 
-#### Problem _PHP xdebug.max_nesting_level is low_:
+#### Problem _PHP xdebug.max_nesting_level is low_ (_optional_):
 Um das Problem zu beheben, bearbeiten Sie die xdebug-Konfiguration im apache2 conf-Verzeichnis:
 
     nano /etc/php/7.4/apache2/conf.d/20-xdebug.ini
@@ -118,7 +118,7 @@ Datei speichern  (`Ctrl+S`) und apache2 service neu starten:
 Laden Sie die Seite neu und befolgen Sie die folgenden Anweisungen. Übrigens: Der DB-Benutzer war zuvor auf _typo3@localhost_ mit PW _password_ !
 Wenn Sie das Installationsprogramm eine Seite zu Testzwecken erstellen lassen, müssen Sie dessen Seitenkonfiguration zurücksetzen:
 _Backend -> Site Management -> Sites -> [Created Site] -> Delete Site Configuration_
-Sonst wird die Seite nicht richtig geladen!
+Sonst wird die Seite nicht richtig geladen! (**TODO: Notwendigkeit prüfen**)
 
 ## TYPO3 image processing setup (_optional_)
 
