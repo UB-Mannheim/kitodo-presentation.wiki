@@ -11,7 +11,8 @@ Es gibt Downloads für Linux, macOS und Windows.
 ### Installation Debian Image
 
 Als Testumgebung eignet sich beispielsweise die aktuelle stabile Version von Debian (bookworm).
-Das entsprechende Image docker.io/debian:bookworm-slim kann in Podman Desktop heruntergeladen werden.
+Das entsprechende Image _docker.io/debian:bookworm-slim_ kann in Podman Desktop heruntergeladen werden.
+Alternativ gibt es auch die Testversion von Debian (trixie) mit dem Image _docker.io/debian:trixie-slim_.
 
 ### Installation TYPO3
 
