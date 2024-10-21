@@ -12,3 +12,99 @@ Es gibt Downloads für Linux, macOS und Windows.
 
 Als Testumgebung eignet sich beispielsweise die aktuelle stabile Version von Debian (bookworm).
 Das entsprechende Image docker.io/debian:bookworm-slim kann in Podman Desktop heruntergeladen werden.
+
+### Installation TYPO3
+
+#### Installationsskript
+
+```
+#!/usr/bin/env bash
+
+apt-get update
+apt-get install -y apache2 mariadb-server libapache2-mod-php php-curl php-gd php-intl php-mysql php-xml php-zip composer
+apt-get install -y ghostscript graphicsmagick graphicsmagick-imagemagick-compat
+# apt install locales
+
+PHP_VERSION=$(php -r '$v = explode(".", PHP_VERSION); echo $v[0] . "." . $v[1];')
+TYPO3_VERSION=12
+
+TYPO3_INSTALL_DB_DBNAME=typo3_$TYPO3_VERSION
+TYPO3_INSTALL_SITE_BASE_URL=/$TYPO3_VERSION/
+TYPO3_INSTALL_SITE_BASE_URL=/
+export TYPO3_INSTALL_SITE_BASE_URL
+
+# Füge eine apache2 Konfiguration hinzu:
+cat <<eod >/etc/apache2/sites-available/dfgviewer.conf
+ServerName $(hostname)
+<Directory /var/www/>
+    AllowOverride All
+</Directory>
+eod
+
+# Aktiviere die config:
+a2enmod expires headers rewrite
+a2ensite dfgviewer
+
+cat <<eod >/etc/php/$PHP_VERSION/mods-available/typo3.ini
+;Settings for Typo3:
+max_execution_time=240
+max_input_vars=1500
+eod
+phpenmod typo3
+
+service apache2 restart
+service mariadb restart
+
+mariadb --execute="DROP DATABASE IF EXISTS $TYPO3_INSTALL_DB_DBNAME; CREATE DATABASE $TYPO3_INSTALL_DB_DBNAME; GRANT ALL ON $TYPO3_INSTALL_DB_DBNAME.* TO typo3@localhost IDENTIFIED BY 'password';"
+
+export COMPOSER_ALLOW_SUPERUSER=1
+cd /var/www
+composer create-project typo3/cms-base-distribution:^$TYPO3_VERSION dfgviewer
+composer create-project typo3/cms-base-distribution example-project-directory "^13"
+
+cd /var/www/dfgviewer
+rm -vf public/typo3conf/LocalConfiguration.php
+
+<< eod
+- TYPO3_INSTALL_DB_DRIVER=mysqli
+- TYPO3_INSTALL_DB_USER
+- TYPO3_INSTALL_DB_PASSWORD
+- TYPO3_INSTALL_DB_HOST
+- TYPO3_INSTALL_DB_PORT
+- TYPO3_INSTALL_DB_UNIX_SOCKET
+- TYPO3_INSTALL_DB_USE_EXISTING
+- TYPO3_INSTALL_DB_DBNAME
+- TYPO3_INSTALL_ADMIN_USER
+- TYPO3_INSTALL_ADMIN_PASSWORD
+- TYPO3_INSTALL_SITE_NAME
+- TYPO3_INSTALL_SITE_SETUP_TYPE
+- TYPO3_INSTALL_SITE_BASE_URL
+- TYPO3_INSTALL_WEB_SERVER_CONFIG
+eod
+
+if [ $TYPO3_VERSION = 11 ]; then
+  # TYPO3 11.
+  rm -f public/typo3conf/LocalConfiguration.php
+  vendor/bin/typo3cms install:setup --database-driver=mysqli --database-user-name=typo3 --database-user-password=password --database-host-name=127.0.0.1 --database-port=3306 --database-socket= --use-existing-database --database-name=typo3_$TYPO3_VERSION --admin-user-name=admin --admin-password=Weil+123 --site-name="Kitodo Test" --site-setup-type=site --site-base-url=/ --web-server-config=apache
+else
+  # TYPO3 12 und 13.
+  rm -f config/system/settings.php
+  vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=typo3_$TYPO3_VERSION --username=typo3 --password=password --admin-username=admin --admin-user-password=Weil+123 --admin-email= --project-name="Kitodo Test" --create-site=http://localhost:8080/ --server-type=apache
+fi
+
+cd /var/www
+touch dfgviewer/public/FIRST_INSTALL
+chown -R www-data: dfgviewer
+cd /var/www/html
+rm -f index.html
+ln -s ../dfgviewer/public/* ../dfgviewer/public/.htaccess .
+
+cd /var/www/dfgviewer
+composer config platform.php $PHP_VERSION
+composer require slub/dfgviewer
+# composer require subhh/libconnect
+composer require kitodo/presentation
+
+# vendor/bin/typo3 extensionmanager:extension:install dlf
+# vendor/bin/typo3 extensionmanager:extension:install dfgviewer
+```
