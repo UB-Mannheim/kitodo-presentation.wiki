@@ -82,6 +82,10 @@ cd /var/www/typo3_$TYPO3_VERSION
 - TYPO3_INSTALL_WEB_SERVER_CONFIG
 eod
 
+# Falls TYPO3 über den Webbrowser installiert werden soll, wird das benötigt.
+# touch public/FIRST_INSTALL
+
+# Einfacher ist die Installation von TYPO3 per Kommandozeile.
 if [ $TYPO3_VERSION = 11 ]; then
   # TYPO3 11.
   rm -f public/typo3conf/LocalConfiguration.php
@@ -92,11 +96,10 @@ else
   vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=typo3_$TYPO3_VERSION --username=typo3 --password=password --admin-username=admin --admin-user-password=Passwort+123 --admin-email= --project-name="Kitodo Test" --create-site=http://localhost:8080/ --server-type=apache
 fi
 
-# touch typo3_$TYPO3_VERSION/public/FIRST_INSTALL
-
-# Installation von GitHub.
+# Installation Kitodo.Presentation von GitHub.
 composer config repositories.kitodo git https://github.com/kitodo/kitodo-presentation.git
 composer require kitodo/presentation:dev-master
+vendor/bin/typo3 extension:setup
 
 composer config platform.php $PHP_VERSION
 composer require slub/dfgviewer
