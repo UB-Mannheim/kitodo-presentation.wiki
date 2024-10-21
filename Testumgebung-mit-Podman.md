@@ -94,6 +94,10 @@ fi
 
 # touch typo3_$TYPO3_VERSION/public/FIRST_INSTALL
 
+# Installation von GitHub.
+composer config repositories.kitodo git https://github.com/kitodo/kitodo-presentation.git
+composer require kitodo/presentation:dev-master
+
 composer config platform.php $PHP_VERSION
 composer require slub/dfgviewer
 # composer require subhh/libconnect
