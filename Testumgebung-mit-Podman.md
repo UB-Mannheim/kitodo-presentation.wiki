@@ -60,11 +60,10 @@ mariadb --execute="DROP DATABASE IF EXISTS $TYPO3_INSTALL_DB_DBNAME; CREATE DATA
 
 export COMPOSER_ALLOW_SUPERUSER=1
 cd /var/www
-composer create-project typo3/cms-base-distribution:^$TYPO3_VERSION dfgviewer
-composer create-project typo3/cms-base-distribution example-project-directory "^13"
+composer create-project typo3/cms-base-distribution:^$TYPO3_VERSION typo3_$TYPO3_VERSION
+# composer create-project typo3/cms-base-distribution example-project-directory "^13"
 
-cd /var/www/dfgviewer
-rm -vf public/typo3conf/LocalConfiguration.php
+cd /var/www/typo3_$TYPO3_VERSION
 
 << eod
 - TYPO3_INSTALL_DB_DRIVER=mysqli
@@ -93,14 +92,8 @@ else
   vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=typo3_$TYPO3_VERSION --username=typo3 --password=password --admin-username=admin --admin-user-password=Weil+123 --admin-email= --project-name="Kitodo Test" --create-site=http://localhost:8080/ --server-type=apache
 fi
 
-cd /var/www
-touch dfgviewer/public/FIRST_INSTALL
-chown -R www-data: dfgviewer
-cd /var/www/html
-rm -f index.html
-ln -s ../dfgviewer/public/* ../dfgviewer/public/.htaccess .
+# touch typo3_$TYPO3_VERSION/public/FIRST_INSTALL
 
-cd /var/www/dfgviewer
 composer config platform.php $PHP_VERSION
 composer require slub/dfgviewer
 # composer require subhh/libconnect
@@ -108,4 +101,14 @@ composer require kitodo/presentation
 
 # vendor/bin/typo3 extensionmanager:extension:install dlf
 # vendor/bin/typo3 extensionmanager:extension:install dfgviewer
+
+chown -R www-data: .
+
+test -d /var/www.html && mv /var/www/html /var/www.html~
+cd /var/www
+rm -vf html
+ln -s typo3_$TYPO3_VERSION html
+
+# rm -f index.html
+# ln -s ../dfgviewer/public/* ../dfgviewer/public/.htaccess .
 ```
