@@ -16,23 +16,37 @@ Alternativ gibt es auch die Testversion von Debian (trixie) mit dem Image _docke
 
 ### Installation TYPO3
 
+Die Installation von TYPO3 folgt der offiziellen [Installationsanleitung](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/Installation/Index.html).
+
 #### Installationsskript
 
-```
-#!/usr/bin/env bash
+Zunächst werden die [Voraussetzungen für die Installation](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/Installation/SystemRequirements/Index.html) sichergestellt:
 
+```
 apt-get update
 apt-get install -y apache2 mariadb-server libapache2-mod-php php-curl php-gd php-intl php-mysql php-xml php-zip composer
-apt-get install -y ghostscript graphicsmagick graphicsmagick-imagemagick-compat
+# apt-get install -y ghostscript graphicsmagick graphicsmagick-imagemagick-compat
 # apt install locales
 
 PHP_VERSION=$(php -r '$v = explode(".", PHP_VERSION); echo $v[0] . "." . $v[1];')
-TYPO3_VERSION=12
 
-TYPO3_INSTALL_DB_DBNAME=typo3_$TYPO3_VERSION
-TYPO3_INSTALL_SITE_BASE_URL=/$TYPO3_VERSION/
-TYPO3_INSTALL_SITE_BASE_URL=/
-export TYPO3_INSTALL_SITE_BASE_URL
+cat <<eod >/etc/php/$PHP_VERSION/mods-available/typo3.ini
+; Settings for Typo3:
+
+; memory_limit >= 256MB
+memory_limit=256M
+
+; max_execution_time >= 240 seconds
+max_execution_time=240
+
+; max_input_vars >= 1500
+max_input_vars=1500
+
+; PHP JIT compiler must be activated. Needed for proper Fluid parsing
+pcre.jit=1
+eod
+
+phpenmod typo3
 
 # Füge eine apache2 Konfiguration hinzu:
 cat <<eod >/etc/apache2/sites-available/typo3.conf
@@ -43,43 +57,46 @@ ServerName $(hostname)
 eod
 
 # Aktiviere die config:
-a2enmod expires headers rewrite
+a2enmod alias authz_core deflate expires filter headers rewrite setenvif
 a2ensite typo3
+```
 
-cat <<eod >/etc/php/$PHP_VERSION/mods-available/typo3.ini
-;Settings for Typo3:
-max_execution_time=240
-max_input_vars=1500
-eod
-phpenmod typo3
+Dann folgt die [Installation von TYPO3](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/Installation/Install.html):
 
-service apache2 restart
+```
+# Hier die gewünschte Version von TYPO3 (11, 12 oder 13) einstellen.
+TYPO3_VERSION=11
+
+TYPO3_INSTALL_DB_DBNAME=typo3_$TYPO3_VERSION
+TYPO3_INSTALL_SITE_BASE_URL=/$TYPO3_VERSION/
+TYPO3_INSTALL_SITE_BASE_URL=/
+export TYPO3_INSTALL_SITE_BASE_URL
+
+# Datenbank anlegen.
 service mariadb restart
-
 mariadb --execute="DROP DATABASE IF EXISTS $TYPO3_INSTALL_DB_DBNAME; CREATE DATABASE $TYPO3_INSTALL_DB_DBNAME; GRANT ALL ON $TYPO3_INSTALL_DB_DBNAME.* TO typo3@localhost IDENTIFIED BY 'password';"
 
 export COMPOSER_ALLOW_SUPERUSER=1
 cd /var/www
 composer create-project typo3/cms-base-distribution:^$TYPO3_VERSION typo3_$TYPO3_VERSION
-# composer create-project typo3/cms-base-distribution example-project-directory "^13"
 
 cd /var/www/typo3_$TYPO3_VERSION
 
 << eod
-- TYPO3_INSTALL_DB_DRIVER=mysqli
-- TYPO3_INSTALL_DB_USER
-- TYPO3_INSTALL_DB_PASSWORD
-- TYPO3_INSTALL_DB_HOST
-- TYPO3_INSTALL_DB_PORT
-- TYPO3_INSTALL_DB_UNIX_SOCKET
-- TYPO3_INSTALL_DB_USE_EXISTING
-- TYPO3_INSTALL_DB_DBNAME
-- TYPO3_INSTALL_ADMIN_USER
-- TYPO3_INSTALL_ADMIN_PASSWORD
-- TYPO3_INSTALL_SITE_NAME
-- TYPO3_INSTALL_SITE_SETUP_TYPE
-- TYPO3_INSTALL_SITE_BASE_URL
-- TYPO3_INSTALL_WEB_SERVER_CONFIG
+export TYPO3_INSTALL_DB_DRIVER=mysqli
+export TYPO3_INSTALL_DB_USER
+export TYPO3_INSTALL_DB_PASSWORD
+export TYPO3_INSTALL_DB_HOST
+export TYPO3_INSTALL_DB_PORT
+export TYPO3_INSTALL_DB_UNIX_SOCKET
+export TYPO3_INSTALL_DB_USE_EXISTING
+export TYPO3_INSTALL_DB_DBNAME
+export TYPO3_INSTALL_ADMIN_USER
+export TYPO3_INSTALL_ADMIN_PASSWORD
+export TYPO3_INSTALL_SITE_NAME
+export TYPO3_INSTALL_SITE_SETUP_TYPE
+export TYPO3_INSTALL_SITE_BASE_URL
+export TYPO3_INSTALL_WEB_SERVER_CONFIG
 eod
 
 # Falls TYPO3 über den Webbrowser installiert werden soll, wird das benötigt.
@@ -96,19 +113,6 @@ else
   vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=typo3_$TYPO3_VERSION --username=typo3 --password=password --admin-username=admin --admin-user-password=Passwort+123 --admin-email= --project-name="Kitodo Test" --create-site=http://localhost:8080/ --server-type=apache
 fi
 
-# Installation Kitodo.Presentation von GitHub.
-composer config repositories.kitodo git https://github.com/kitodo/kitodo-presentation.git
-composer require kitodo/presentation:dev-master
-vendor/bin/typo3 extension:setup
-
-composer config platform.php $PHP_VERSION
-composer require slub/dfgviewer
-# composer require subhh/libconnect
-composer require kitodo/presentation
-
-# vendor/bin/typo3 extensionmanager:extension:install dlf
-# vendor/bin/typo3 extensionmanager:extension:install dfgviewer
-
 chown -R www-data: .
 
 test -d /var/www/html && mv /var/www/html /var/www.html~
@@ -116,6 +120,26 @@ cd /var/www
 rm -vf html
 ln -s typo3_$TYPO3_VERSION/public html
 
+# Webserver starten.
+service apache2 restart
+
 # rm -f index.html
 # ln -s ../dfgviewer/public/* ../dfgviewer/public/.htaccess .
+```
+
+### Installation Kitodo.Presentation
+
+```
+# Installation Kitodo.Presentation von GitHub.
+composer config repositories.kitodo git https://github.com/kitodo/kitodo-presentation.git
+composer require kitodo/presentation:dev-master
+vendor/bin/typo3 extension:setup
+
+# composer config platform.php $PHP_VERSION
+composer require slub/dfgviewer
+# composer require subhh/libconnect
+composer require kitodo/presentation
+
+# vendor/bin/typo3 extensionmanager:extension:install dlf
+# vendor/bin/typo3 extensionmanager:extension:install dfgviewer
 ```
