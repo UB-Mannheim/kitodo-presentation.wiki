@@ -35,7 +35,7 @@ TYPO3_INSTALL_SITE_BASE_URL=/
 export TYPO3_INSTALL_SITE_BASE_URL
 
 # Füge eine apache2 Konfiguration hinzu:
-cat <<eod >/etc/apache2/sites-available/dfgviewer.conf
+cat <<eod >/etc/apache2/sites-available/typo3.conf
 ServerName $(hostname)
 <Directory /var/www/>
     AllowOverride All
@@ -44,7 +44,7 @@ eod
 
 # Aktiviere die config:
 a2enmod expires headers rewrite
-a2ensite dfgviewer
+a2ensite typo3
 
 cat <<eod >/etc/php/$PHP_VERSION/mods-available/typo3.ini
 ;Settings for Typo3:
