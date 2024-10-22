@@ -138,10 +138,19 @@ composer require kitodo/presentation:dev-master
 vendor/bin/typo3 extension:setup
 
 # composer config platform.php $PHP_VERSION
-composer require slub/dfgviewer
+
 # composer require subhh/libconnect
 composer require kitodo/presentation
 
 # vendor/bin/typo3 extensionmanager:extension:install dlf
 # vendor/bin/typo3 extensionmanager:extension:install dfgviewer
+```
+
+### Installation DFG Viewer
+
+```
+# Das folgende Repositorium enthält Patches für TYPO3 12.
+composer config repositories.dfgviewer git https://github.com/stweil/dfg-viewer.git
+composer require slub/dfgviewer:dev-master
+vendor/bin/typo3cms configuration:set 'FE/pageNotFoundOnCHashError' 0
 ```
