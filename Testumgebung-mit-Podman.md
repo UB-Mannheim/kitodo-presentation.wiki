@@ -20,6 +20,8 @@ Mit dem zuvor installierten Image startet man einen Container.
 Dabei ist es wichtig, den Container-Port 80 auf einen Host-Port zu mappen.
 Die Anleitung gilt für den Host-Port 8080.
 
+Optional kann man auch einen passenden Namen für den Container und den im Container gestarteten Host wählen.
+
 ### Installation TYPO3
 
 Die Installation von TYPO3 folgt der offiziellen [Installationsanleitung](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/Installation/Index.html).
