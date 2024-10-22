@@ -26,6 +26,8 @@ Optional kann man auch einen passenden Namen für den Container und den im Conta
 
 Die Installation von TYPO3 folgt der offiziellen [Installationsanleitung](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/Installation/Index.html).
 
+Alle Befehle werden dabei in der Konsole des zuvor gestarteten Podman-Containers eingegeben.
+
 #### Installationsskript
 
 Zunächst werden die [Voraussetzungen für die Installation](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/Installation/SystemRequirements/Index.html) sichergestellt:
