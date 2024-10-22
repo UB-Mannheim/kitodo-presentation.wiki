@@ -106,10 +106,12 @@ eod
 if [ $TYPO3_VERSION = 11 ]; then
   # TYPO3 11.
   rm -f public/typo3conf/LocalConfiguration.php
+  # Für DFG-Viewer: --site-setup-type=no
   vendor/bin/typo3cms install:setup --database-driver=mysqli --database-user-name=typo3 --database-user-password=password --database-host-name=127.0.0.1 --database-port=3306 --database-socket= --use-existing-database --database-name=typo3_$TYPO3_VERSION --admin-user-name=admin --admin-password=Passwort+123 --site-name="Kitodo Test" --site-setup-type=site --site-base-url=/ --web-server-config=apache
 else
   # TYPO3 12 und 13.
   rm -f config/system/settings.php
+  # Für DFG-Viewer: --create-site=
   vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=typo3_$TYPO3_VERSION --username=typo3 --password=password --admin-username=admin --admin-user-password=Passwort+123 --admin-email= --project-name="Kitodo Test" --create-site=http://localhost:8080/ --server-type=apache
 fi
 
