@@ -14,6 +14,12 @@ Als Testumgebung eignet sich beispielsweise die aktuelle stabile Version von Deb
 Das entsprechende Image _docker.io/debian:bookworm-slim_ kann in Podman Desktop heruntergeladen werden.
 Alternativ gibt es auch die Testversion von Debian (trixie) mit dem Image _docker.io/debian:trixie-slim_.
 
+### Start eines Podman-Containers
+
+Mit dem zuvor installierten Image startet man einen Container.
+Dabei ist es wichtig, den Container-Port 80 auf einen Host-Port zu mappen.
+Die Anleitung gilt für den Host-Port 8080.
+
 ### Installation TYPO3
 
 Die Installation von TYPO3 folgt der offiziellen [Installationsanleitung](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/Installation/Index.html).
@@ -128,6 +134,9 @@ service apache2 restart
 # rm -f index.html
 # ln -s ../dfgviewer/public/* ../dfgviewer/public/.htaccess .
 ```
+
+Die Administrationsoberfläche von TYPO3 ist jetzt über http://localhost:8080/typo3/ zugänglich.
+Für die Anmeldung verwendet man dabei die Benutzerkennung _admin_ und das Passwort _Passwort+123_.
 
 ### Installation Kitodo.Presentation
 
