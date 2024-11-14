@@ -75,7 +75,7 @@ Dann folgt die [Installation von TYPO3](https://docs.typo3.org/m/typo3/tutorial-
 
 ```
 # Hier die gewünschte Version von TYPO3 (11, 12 oder 13) einstellen.
-TYPO3_VERSION=11
+TYPO3_VERSION=12
 
 TYPO3_INSTALL_DB_DBNAME=typo3_$TYPO3_VERSION
 TYPO3_INSTALL_SITE_BASE_URL=/$TYPO3_VERSION/
