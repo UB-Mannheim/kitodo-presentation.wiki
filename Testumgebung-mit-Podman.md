@@ -6,7 +6,8 @@ Die Docker-Alternative Podman eignet sich sehr gut für schnelle Tests und Demos
 
 Mit [Podman Desktop](https://podman-desktop.io/) ist es besonders einfach, eine Testumgebung aufzusetzen.
 Daher wird empfohlen, diese Software als erstes zu installieren.
-Es gibt Downloads für Linux, macOS und Windows.
+Es gibt [Downloads](https://podman-desktop.io/downloads) für Linux, macOS
+und [Windows](https://podman-desktop.io/downloads/windows).
 
 ### Installation Debian Image
 
