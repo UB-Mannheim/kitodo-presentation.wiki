@@ -168,3 +168,15 @@ composer config repositories.dfgviewer git https://github.com/stweil/dfg-viewer.
 composer require slub/dfgviewer:dev-master
 vendor/bin/typo3cms configuration:set 'FE/pageNotFoundOnCHashError' 0
 ```
+
+### Installation of latest test code
+```
+composer config repositories.kitodo git https://github.com/stweil/kitodo-presentation.git
+composer require kitodo/presentation:dev-master
+composer config repositories.slub_digitalcollections git https://github.com/stweil/slub_digitalcollections.git
+composer require slub/slub-digitalcollections:dev-master
+composer config repositories.dfgviewer git https://github.com/stweil/dfg-viewer.git
+composer require slub/dfgviewer:dev-master
+vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=typo3_$TYPO3_VERSION --username=typo3 --password=password --admin-username=admin --admin-user-password=Passwort+123 --admin-email= --project-name="Kitodo Test" --server-type=apache
+chown -R www-data: .   
+```
