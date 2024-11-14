@@ -37,6 +37,8 @@ apt-get update
 apt-get install -y apache2 mariadb-server libapache2-mod-php php-curl php-gd php-intl php-mysql php-xml php-zip composer
 # apt-get install -y ghostscript graphicsmagick graphicsmagick-imagemagick-compat
 # apt install locales
+# Install optional tools.
+apt-get install-y vim-tiny
 
 PHP_VERSION=$(php -r '$v = explode(".", PHP_VERSION); echo $v[0] . "." . $v[1];')
 
