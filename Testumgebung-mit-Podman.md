@@ -146,6 +146,7 @@ Für die Anmeldung verwendet man dabei die Benutzerkennung _admin_ und das Passw
 
 ```
 # Installation Kitodo.Presentation von GitHub.
+cd /var/www/typo3_$TYPO3_VERSION
 composer config repositories.kitodo git https://github.com/kitodo/kitodo-presentation.git
 composer require kitodo/presentation:dev-master
 vendor/bin/typo3 extension:setup
