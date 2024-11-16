@@ -174,6 +174,52 @@ vendor/bin/typo3cms configuration:set 'FE/pageNotFoundOnCHashError' 0
 
 ### Installation of latest test code
 ```
+apt-get update
+apt-get install -y apache2 mariadb-server libapache2-mod-php php-curl php-gd php-intl php-mysql php-xml php-zip composer
+apt-get install-y vim-tiny
+PHP_VERSION=$(php -r '$v = explode(".", PHP_VERSION); echo $v[0] . "." . $v[1];')
+cat <<eod >/etc/php/$PHP_VERSION/mods-available/typo3.ini
+; Settings for Typo3:
+
+; memory_limit >= 256MB
+memory_limit=256M
+
+; max_execution_time >= 240 seconds
+max_execution_time=240
+
+; max_input_vars >= 1500
+max_input_vars=1500
+
+; PHP JIT compiler must be activated. Needed for proper Fluid parsing
+pcre.jit=1
+eod
+phpenmod typo3
+cat <<eod >/etc/apache2/sites-available/typo3.conf
+ServerName $(hostname)
+<Directory /var/www/>
+    AllowOverride All
+</Directory>
+eod
+a2enmod alias authz_core deflate expires filter headers rewrite setenvif
+a2ensite typo3
+TYPO3_VERSION=12
+TYPO3_INSTALL_DB_DBNAME=typo3_$TYPO3_VERSION
+TYPO3_INSTALL_SITE_BASE_URL=/$TYPO3_VERSION/
+TYPO3_INSTALL_SITE_BASE_URL=/
+export TYPO3_INSTALL_SITE_BASE_URL
+service mariadb restart
+mariadb --execute="DROP DATABASE IF EXISTS $TYPO3_INSTALL_DB_DBNAME; CREATE DATABASE $TYPO3_INSTALL_DB_DBNAME; GRANT ALL ON $TYPO3_INSTALL_DB_DBNAME.* TO typo3@localhost IDENTIFIED BY 'password';"
+export COMPOSER_ALLOW_SUPERUSER=1
+cd /var/www
+composer create-project typo3/cms-base-distribution:^$TYPO3_VERSION typo3_$TYPO3_VERSION
+cd /var/www/typo3_$TYPO3_VERSION
+vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=typo3_$TYPO3_VERSION --username=typo3 --password=password --admin-username=admin --admin-user-password=Passwort+123 --admin-email= --project-name="Kitodo Test" --create-site= --server-type=apache
+test -d /var/www/html && mv /var/www/html /var/www.html~
+cd /var/www
+rm -vf html
+ln -s typo3_$TYPO3_VERSION/public html
+service apache2 restart
+cd /var/www/typo3_$TYPO3_VERSION
 composer config repositories.kitodo git https://github.com/stweil/kitodo-presentation.git
 composer require kitodo/presentation:dev-master
 composer config repositories.slub_digitalcollections git https://github.com/stweil/slub_digitalcollections.git
