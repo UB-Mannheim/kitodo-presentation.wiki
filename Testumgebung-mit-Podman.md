@@ -35,11 +35,12 @@ Zunächst werden die [Voraussetzungen für die Installation](https://docs.typo3.
 
 ```
 apt-get update
-apt-get install -y apache2 mariadb-server libapache2-mod-php php-curl php-gd php-intl php-mysql php-xml php-zip composer
+apt-get install -y apache2 mariadb-server libapache2-mod-php locales php-curl php-gd php-intl php-mysql php-xml php-zip composer
 # apt-get install -y ghostscript graphicsmagick graphicsmagick-imagemagick-compat
-# apt install locales
 # Install optional tools.
 apt-get install -y vim-tiny
+sed -i 's/^# *de_DE.UTF-8/de_DE.UTF-8/' /etc/locale.gen
+locale-gen
 
 PHP_VERSION=$(php -r '$v = explode(".", PHP_VERSION); echo $v[0] . "." . $v[1];')
 
@@ -175,8 +176,10 @@ vendor/bin/typo3cms configuration:set 'FE/pageNotFoundOnCHashError' 0
 ### Installation of latest test code
 ```
 apt-get update
-apt-get install -y apache2 mariadb-server libapache2-mod-php php-curl php-gd php-intl php-mysql php-xml php-zip composer
+apt-get install -y apache2 mariadb-server libapache2-mod-php locales php-curl php-gd php-intl php-mysql php-xml php-zip composer
 apt-get install -y vim-tiny
+sed -i 's/^# *de_DE.UTF-8/de_DE.UTF-8/' /etc/locale.gen
+locale-gen
 PHP_VERSION=$(php -r '$v = explode(".", PHP_VERSION); echo $v[0] . "." . $v[1];')
 cat <<eod >/etc/php/$PHP_VERSION/mods-available/typo3.ini
 ; Settings for Typo3:
