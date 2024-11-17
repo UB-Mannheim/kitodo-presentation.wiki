@@ -173,7 +173,7 @@ composer require slub/dfgviewer:dev-master
 vendor/bin/typo3cms configuration:set 'FE/pageNotFoundOnCHashError' 0
 ```
 
-### Installation of latest test code
+### Installation of latest test code with TYPO3 12
 ```
 apt-get update
 apt-get install -y apache2 mariadb-server libapache2-mod-php locales php-curl php-gd php-intl php-mysql php-xml php-zip composer
@@ -246,7 +246,7 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['displayErrors'] = 1;
 // Settings for DFG Viewer.
 $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['enforceValidation'] = false;
 $GLOBALS['TYPO3_CONF_VARS']['FE']['disableNoCacheParameter'] = false;
-$GLOBALS['TYPO3_CONF_VARS']['FE']['enforceValidation'] = false;
+$GLOBALS['TYPO3_CONF_VARS']['FE']['pageNotFoundOnCHashError'] = false;
 eod
 
 chown -R www-data: .
