@@ -175,7 +175,9 @@ vendor/bin/typo3cms configuration:set 'FE/pageNotFoundOnCHashError' 0
 
 ### Installation DFG Viewer with TYPO3 12
 
-There are still pending pull requests for 
+There are still pending pull requests for slub/dfgviewer and slub/slub_digitalcollections.
+Therefore personal repositories which provide the necessary code are currently used.
+
 ```
 apt-get update
 apt-get install -y apache2 mariadb-server libapache2-mod-php locales php-curl php-gd php-intl php-mysql php-xml php-zip composer
