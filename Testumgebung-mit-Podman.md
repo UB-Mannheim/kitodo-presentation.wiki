@@ -173,7 +173,9 @@ composer require slub/dfgviewer:dev-master
 vendor/bin/typo3cms configuration:set 'FE/pageNotFoundOnCHashError' 0
 ```
 
-### Installation of latest test code with TYPO3 12
+### Installation DFG Viewer with TYPO3 12
+
+There are still pending pull requests for 
 ```
 apt-get update
 apt-get install -y apache2 mariadb-server libapache2-mod-php locales php-curl php-gd php-intl php-mysql php-xml php-zip composer
@@ -223,7 +225,7 @@ rm -vf html
 ln -s typo3_$TYPO3_VERSION/public html
 service apache2 restart
 cd /var/www/typo3_$TYPO3_VERSION
-composer config repositories.kitodo git https://github.com/stweil/kitodo-presentation.git
+composer config repositories.kitodo git https://github.com/kitodo/kitodo-presentation.git
 composer require kitodo/presentation:dev-master
 composer config repositories.slub_digitalcollections git https://github.com/stweil/slub_digitalcollections.git
 composer require slub/slub-digitalcollections:dev-master
