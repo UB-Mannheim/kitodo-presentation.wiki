@@ -242,20 +242,19 @@ composer require slub/dfgviewer:dev-master
 vendor/bin/typo3 extension:setup
 
 # Add some TYPO3 settings.
-cat << eod >config/system/settings.php
-root@trixie:/var/www/typo3_12# cat config/system/additional.php 
+cat << eod >config/system/additional.php
 <?php
 
 // Debug settings.
-$GLOBALS['TYPO3_CONF_VARS']['BE']['debug'] = true;
-$GLOBALS['TYPO3_CONF_VARS']['FE']['debug'] = true;
-// $GLOBALS['TYPO3_CONF_VARS']['LOG']['TYPO3']['CMS']['deprecations']['writerConfiguration']['TYPO3\CMS\Core\Log\Writer\FileWriter']['disabled'] = false;
-$GLOBALS['TYPO3_CONF_VARS']['SYS']['devIPmask'] = '*';
-$GLOBALS['TYPO3_CONF_VARS']['SYS']['displayErrors'] = 1;
+\$GLOBALS['TYPO3_CONF_VARS']['BE']['debug'] = true;
+\$GLOBALS['TYPO3_CONF_VARS']['FE']['debug'] = true;
+// \$GLOBALS['TYPO3_CONF_VARS']['LOG']['TYPO3']['CMS']['deprecations']['writerConfiguration']['TYPO3\CMS\Core\Log\Writer\FileWriter']['disabled'] = false;
+\$GLOBALS['TYPO3_CONF_VARS']['SYS']['devIPmask'] = '*';
+\$GLOBALS['TYPO3_CONF_VARS']['SYS']['displayErrors'] = 1;
 // Settings for DFG Viewer.
-$GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['enforceValidation'] = false;
-$GLOBALS['TYPO3_CONF_VARS']['FE']['disableNoCacheParameter'] = false;
-$GLOBALS['TYPO3_CONF_VARS']['FE']['pageNotFoundOnCHashError'] = false;
+\$GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['enforceValidation'] = false;
+\$GLOBALS['TYPO3_CONF_VARS']['FE']['disableNoCacheParameter'] = false;
+\$GLOBALS['TYPO3_CONF_VARS']['FE']['pageNotFoundOnCHashError'] = false;
 eod
 
 chown -R www-data: .
