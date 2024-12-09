@@ -25,7 +25,7 @@ Optional kann man auch einen passenden Namen für den Container und den im Conta
 
 Alternativ kann man einen Container aus der Kommandozeile so starten:
 ```
-podman run -it --replace --name kitodo --expose 8080 --volume $PWD/kitodo:/mnt docker.io/library/debian:bookworm-slim
+podman run -it --replace --name kitodo --publish 127.0.0.1:8080:808 --volume $PWD/kitodo:/mnt docker.io/library/debian:bookworm-slim
 ```
 
 ### Installation TYPO3
