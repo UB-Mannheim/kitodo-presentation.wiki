@@ -1,10 +1,10 @@
 # Installationsanleitungen
 
 1. [Grundinstallation und Systemvoraussetzungen](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Grundinstallation-und-Systemvoraussetzungen)
-2. Installation der Erweiterungen: (_eine Option wählen_)  
-2a. [Installation Kitodo.Presentation](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation)  
-2b. [Installation Kitodo.Presentation mit DFG Viewer als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-als-Beispielanwendung)  
-2c. [Installation Kitodo.Presentation mit DFG Viewer und OCR-On-Demand als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-und-OCR-On-Demand-als-Beispielanwendung)  
+2. Installation der Erweiterungen: (_eine Option wählen_)
+2a. [Installation Kitodo.Presentation](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation)
+2b. [Installation Kitodo.Presentation mit DFG Viewer als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-als-Beispielanwendung)
+2c. [Installation Kitodo.Presentation mit DFG Viewer und OCR-On-Demand als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-und-OCR-On-Demand-als-Beispielanwendung)
 
 # Installation Kitodo.Presentation
 
@@ -23,9 +23,9 @@ Für PHP 8.2 muss statt dessen `composer config platform.php 8.2` aufgerufen wer
 Für PHP 8.2 muss momentan statt dessen `composer require --ignore-platform-req=php kitodo/presentation:^5.0.0-rc1` aufgerufen werden.
 Die Installation von `dlf` funktioniert damit nicht!
 
-Damit wird die neuste Version von Kitodo.Presentation installiert. 
+Damit wird die neuste Version von Kitodo.Presentation installiert.
 > Will man eine andere Version installieren muss man den Composeraufruf entsprechend anpassen. Hier am Beispiel für Presentation 3.3.x:
-> 
+>
 >     composer require kitodo/presentation:^3.3
 
 ### Konfiguration
@@ -60,15 +60,15 @@ solr-8.11.2/bin/install_solr_service.sh solr-8.11.2.tgz
 > Adding new group `solr' (GID 122) ...
 > Adding new user `solr' (UID 113) with group `solr' ...
 > Creating home directory `/var/solr' ...
-> 
+>
 > Extracting solr-8.11.2.tgz to /opt
-> 
+>
 > Installing symlink /opt/solr -> /opt/solr-8.11.2 ...
-> 
+>
 > Installing /etc/init.d/solr script ...
-> 
+>
 > Installing /etc/default/solr.in.sh ...
-> 
+>
 > Service solr installed.
 > Customize Solr startup configuration in /etc/default/solr.in.sh
 > ● solr.service - LSB: Controls Apache Solr as a Service
@@ -77,7 +77,7 @@ solr-8.11.2/bin/install_solr_service.sh solr-8.11.2.tgz
 >        Docs: man:systemd-sysv-generator(8)
 >     Process: 146069 ExecStart=/etc/init.d/solr start (code=exited, status=0/SUCCESS)
 >         CPU: 8ms
-> 
+>
 > Oct 08 21:13:21 ocr-02 systemd[1]: Starting LSB: Controls Apache Solr as a Service...
 > Oct 08 21:13:21 ocr-02 su[146071]: (to solr) root on none
 > Oct 08 21:13:21 ocr-02 su[146071]: pam_unix(su-l:session): session opened for user solr(uid=113) by (uid=0)
@@ -93,13 +93,13 @@ cp -av /var/www/typo3/public/typo3conf/ext/dlf/Configuration/ApacheSolr/configse
 mkdir -p /opt/solr/contrib/ocrsearch/lib
 apt install lsof
 ```
-Für presentation > 4:   
+Für presentation > 4:
 ```
 cp -av /var/www/typo3/public/typo3conf/ext/dlf/Build/Test/solr/contrib/ocrsearch/lib/solr-ocrhighlighting-*.jar /opt/solr/contrib/ocrsearch/lib/
 ```
 
-> Für presentation < 4:   
-> Plugin unter: https://github.com/dbmdz/solr-ocrhighlighting/releases   
+> Für presentation < 4:
+> Plugin unter: https://github.com/dbmdz/solr-ocrhighlighting/releases
 > ```
 > wget https://github.com/dbmdz/solr-ocrhighlighting/releases/download/wip/solr-ocrhighlighting-0.8.4-SNAPSHOT.jar  -P /opt/solr/contrib/ocrsearch/lib/
 > ```
@@ -111,24 +111,24 @@ Siehe:
 
 #### Anweisungen:
 
-Im solr Verzeichnis:  
-`bin/solr stop -all`  
-`bin/solr start -force`  
-`bin/solr create -c <core> -force`  
-`bin/solr create -c <core> -d </path/to/config/>`  
+Im solr Verzeichnis:
+`bin/solr stop -all`
+`bin/solr start -force`
+`bin/solr create -c <core> -force`
+`bin/solr create -c <core> -d </path/to/config/>`
   *  `-c: name`
   *  `-d: confdir`
   *  `-n: configName`
   *  `-shards`
   *  `-replicationFactor`
   *  `-p: port`
-  *  `-V`  
+  *  `-V`
 
 `bin/post -c <core> <path/to/xml>`
 
-Im TYPO3 Verzeichnis:  
-`./vendor/bin/typo3 kitodo:index -d <http://URL/to/XML> -p <ConfigFolderUID> -s <core>`  
-zB.:  `./vendor/bin/typo3 kitodo:index -d http://localhost/fileadmin/fulltextfolder/URN/nbn/de/bsz/180/digosi/30/tesseract-basic/log59088.xml -p 3 -s dlf`  
+Im TYPO3 Verzeichnis:
+`./vendor/bin/typo3 kitodo:index -d <http://URL/to/XML> -p <ConfigFolderUID> -s <core>`
+zB.:  `./vendor/bin/typo3 kitodo:index -d http://localhost/fileadmin/fulltextfolder/URN/nbn/de/bsz/180/digosi/30/tesseract-basic/log59088.xml -p 3 -s dlf`
 zB.:  `./vendor/bin/typo3 kitodo:index -d https://digi.bib.uni-mannheim.de/fileadmin/digi/445662204/445662204.xml -p 3 -s dlf`
 
 Wobei die wichtigesten Parameter folgende sind:
@@ -145,17 +145,17 @@ Mehr: https://docs.typo3.org/p/kitodo/presentation/3.3/en-us/User/Index.html
         * `solr.solrHost`: IP Adresse der Solr installation
         * und weitere
     * Extension Configuration neu öffnen
-        * Bei erfolgreicher Verbindung zu Solr wird die Meldung `Connection established!` angezeigt:  
-        -> 
+        * Bei erfolgreicher Verbindung zu Solr wird die Meldung `Connection established!` angezeigt:
+        ->
 ![grafik](https://user-images.githubusercontent.com/43964592/214248598-a41a0dc3-3bd7-48ad-b63d-fee59c26a820.png)
         * (keine Aussage über die Cores/Collections)
 2. Admin Tools -> New Tenant -> Kitodo Condiguration:
-    * Alles was gelb hinterlegt ist aktivieren  
-    -> 
+    * Alles was gelb hinterlegt ist aktivieren
+    ->
 ![grafik](https://user-images.githubusercontent.com/43964592/214248666-5aea992b-00e9-471e-9830-b31f3f25a0fd.png)
 3. Web -> List -> Kitodo Condiguration -> Sorl Cores: Core auswählen, im Feld _Solr Core_ die Bezeichnung des Cores <core> von oben übernehmen und speichern
-    * Blaue Box mit Infos über den Core und die ggfs. indizierten Dokumente wird angezeigt  
-    -> 
+    * Blaue Box mit Infos über den Core und die ggfs. indizierten Dokumente wird angezeigt
+    ->
 ![grafik](https://user-images.githubusercontent.com/43964592/214248745-8264abba-c2c8-4aac-8d11-108c5d969228.png)
 
 ...
