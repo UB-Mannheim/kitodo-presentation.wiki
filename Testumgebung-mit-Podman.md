@@ -124,7 +124,7 @@ eod
 # touch public/FIRST_INSTALL
 
 # Einfacher ist die Installation von TYPO3 per Kommandozeile.
-if [ $TYPO3_VERSION = 11 ]; then
+if [ $TYPO3_VERSION -lt 12 ]; then
   # TYPO3 11.
   rm -f public/typo3conf/LocalConfiguration.php
   # Für DFG-Viewer: --site-setup-type=no
@@ -186,6 +186,14 @@ There are still pending pull requests for slub/dfgviewer and slub/slub_digitalco
 Therefore personal repositories which provide the necessary code are currently used.
 
 ```
+#!/usr/bin/env bash
+
+# Stop script execution if an error occurs.
+set -e
+
+# Trace all executed commands.
+set -x
+
 apt-get update
 apt-get install -y apache2 mariadb-server libapache2-mod-php locales php-curl php-gd php-intl php-mysql php-xml php-zip composer
 apt-get install -y vim-tiny
@@ -216,7 +224,10 @@ ServerName $(hostname)
 eod
 a2enmod alias authz_core deflate expires filter headers rewrite setenvif
 a2ensite typo3
-TYPO3_VERSION=12
+
+# Set the major release of TYPO3 unless it was already set.
+[ -z "${TYPO3_VERSION}" ] && TYPO3_VERSION=12
+
 TYPO3_INSTALL_DB_DBNAME=typo3_$TYPO3_VERSION
 TYPO3_INSTALL_SITE_BASE_URL=/$TYPO3_VERSION/
 TYPO3_INSTALL_SITE_BASE_URL=/
@@ -244,7 +255,10 @@ composer require slub/dfgviewer:dev-master
 vendor/bin/typo3 extension:setup
 
 # Add some TYPO3 settings.
-cat << eod >config/system/additional.php
+if [ $TYPO3_VERSION -lt 12 ]; then
+  echo Settings for TYPO3 $TYPO3_VERSION are missing.
+else
+  cat << eod >config/system/additional.php
 <?php
 
 // Debug settings.
@@ -258,6 +272,7 @@ cat << eod >config/system/additional.php
 \$GLOBALS['TYPO3_CONF_VARS']['FE']['disableNoCacheParameter'] = false;
 \$GLOBALS['TYPO3_CONF_VARS']['FE']['pageNotFoundOnCHashError'] = false;
 eod
+fi
 
 chown -R www-data: .
 
