@@ -165,7 +165,7 @@ vendor/bin/typo3 extension:setup
 # composer config platform.php $PHP_VERSION
 
 # composer require subhh/libconnect
-composer require kitodo/presentation
+# composer require kitodo/presentation
 
 # vendor/bin/typo3 extensionmanager:extension:install dlf
 # vendor/bin/typo3 extensionmanager:extension:install dfgviewer
