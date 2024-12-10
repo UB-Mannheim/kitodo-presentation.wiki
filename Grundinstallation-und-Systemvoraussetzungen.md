@@ -1,10 +1,10 @@
 # Installationsanleitungen
 
 1. [Grundinstallation und Systemvoraussetzungen](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Grundinstallation-und-Systemvoraussetzungen)
-2. Installation der Erweiterungen: (_eine Option wählen_)  
-2a. [Installation Kitodo.Presentation](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation)  
-2b. [Installation Kitodo.Presentation mit DFG Viewer als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-als-Beispielanwendung)  
-2c. [Installation Kitodo.Presentation mit DFG Viewer und OCR On Demand als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-und-OCR-On-Demand-als-Beispielanwendung)  
+2. Installation der Erweiterungen: (_eine Option wählen_)
+2a. [Installation Kitodo.Presentation](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation)
+2b. [Installation Kitodo.Presentation mit DFG Viewer als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-als-Beispielanwendung)
+2c. [Installation Kitodo.Presentation mit DFG Viewer und OCR On Demand als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-und-OCR-On-Demand-als-Beispielanwendung)
 
 # Grundinstallation und Systemvoraussetzungen
 
@@ -19,8 +19,8 @@ Superuser Rechte vorausgesetzt (`sudo` oder `sudo su`).
 ## Installation Apache 2.4 & MariaDB
     apt update
     apt install apache2 mariadb-server
-Apache Service: `service apache2 status|start|stop|restart|reload`   
-DB Service: `service mariadb status|start|stop|restart`   
+Apache Service: `service apache2 status|start|stop|restart|reload`
+DB Service: `service mariadb status|start|stop|restart`
 
 ## Installation PHP
 Zusätzlich sind die folgenden Pakete zu installieren:

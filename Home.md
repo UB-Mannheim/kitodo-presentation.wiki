@@ -1,4 +1,4 @@
-# Kitodo.Presentation 
+# Kitodo.Presentation
 
 Kitodo.Presentation is a feature-rich framework for building a METS- or IIIF-based digital library. It is part of the Kitodo Digital Library Suite.
 
@@ -10,19 +10,19 @@ For a complete overview of all features, visit the [Kitodo homepage](https://www
 
 A. Lokale Installation:
 1. [Grundinstallation und Systemvoraussetzungen](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Grundinstallation-und-Systemvoraussetzungen)
-2. Installation der Erweiterungen: (_eine Option wählen_)  
-2a. [Installation Kitodo.Presentation](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation)  
-2b. [Installation Kitodo.Presentation mit DFG Viewer als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-als-Beispielanwendung)  
-2c. [Installation Kitodo.Presentation mit DFG Viewer und OCR-On-Demand als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-und-OCR-On-Demand-als-Beispielanwendung)  
+2. Installation der Erweiterungen: (_eine Option wählen_)
+2a. [Installation Kitodo.Presentation](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation)
+2b. [Installation Kitodo.Presentation mit DFG Viewer als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-als-Beispielanwendung)
+2c. [Installation Kitodo.Presentation mit DFG Viewer und OCR-On-Demand als Beispielanwendung](https://github.com/UB-Mannheim/kitodo-presentation/wiki/Installation-Kitodo.Presentation-mit-DFG-Viewer-und-OCR-On-Demand-als-Beispielanwendung)
 
 B. Installation mit Docker:
 1. [Installation Docker](https://docs.docker.com/engine/install/)
-2. Installation wählen: (_eine [Option](https://github.com/UB-Mannheim/kitodo-presentation-docker#select-branch) wählen_)  
-2a. [Kitodo.Presentation (newest)](https://github.com/UB-Mannheim/kitodo-presentation-docker#checkout-branch)  
-2b. [Kitodo.Presentation (v4.x)](https://github.com/UB-Mannheim/kitodo-presentation-docker/tree/presentation-v4.x#checkout-branch)  
-2c. [Kitodo.Presentation (v3.x)](https://github.com/UB-Mannheim/kitodo-presentation-docker/tree/presentation-v3.x#checkout-branch)  
-2d. [Kitodo.Presentation (v3.x with DFG Viewer v5.3)](https://github.com/UB-Mannheim/kitodo-presentation-docker/tree/dfg-viewer-5.3#checkout-branch)  
-2e. [Kitodo.Presentation (v3.x with DFG Viewer v5.3 with OCR-On-Demand)](https://github.com/UB-Mannheim/kitodo-presentation-docker/tree/dfg-viewer-5.3-ocr#checkout-branch)  
+2. Installation wählen: (_eine [Option](https://github.com/UB-Mannheim/kitodo-presentation-docker#select-branch) wählen_)
+2a. [Kitodo.Presentation (newest)](https://github.com/UB-Mannheim/kitodo-presentation-docker#checkout-branch)
+2b. [Kitodo.Presentation (v4.x)](https://github.com/UB-Mannheim/kitodo-presentation-docker/tree/presentation-v4.x#checkout-branch)
+2c. [Kitodo.Presentation (v3.x)](https://github.com/UB-Mannheim/kitodo-presentation-docker/tree/presentation-v3.x#checkout-branch)
+2d. [Kitodo.Presentation (v3.x with DFG Viewer v5.3)](https://github.com/UB-Mannheim/kitodo-presentation-docker/tree/dfg-viewer-5.3#checkout-branch)
+2e. [Kitodo.Presentation (v3.x with DFG Viewer v5.3 with OCR-On-Demand)](https://github.com/UB-Mannheim/kitodo-presentation-docker/tree/dfg-viewer-5.3-ocr#checkout-branch)
 
 
 ## Vorschau

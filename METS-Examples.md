@@ -143,7 +143,7 @@ Beispiel: https://digital.kreisarchiv-calw.de/kawcp/oai/?verb=GetRecord&metadata
 
 **Anmerkung:** Allgemeine Sammlung aus diversen Quellen. Aus (vermutlich) allen Digitalisaten lassen sich METS-Dateien erzeugen.
 Dazu beötigt man den "Identifikator des digitalen Objekts", welcher sich in der Übersichtsseite bei den "Vollständigen Informationen" des jew. Digitalisates befindet, oder in der Seitenansicht in der linken Seitenleiste unter "Vollständige Information".
-Hat man diesen, fügt man ihn am Ende folgender URL ein: `https://daten.digitale-sammlungen.de/~zend-bsb/metsexport/?zendid=` ein. 
+Hat man diesen, fügt man ihn am Ende folgender URL ein: `https://daten.digitale-sammlungen.de/~zend-bsb/metsexport/?zendid=` ein.
 Daraufhin wird der DFG-Viewer mit geladenem Digitalisat geöfnet.
 Durch diese URL lässt sich nun auch der METS-Link erzeugen: Dazu kopiert man den hinten Teil der URL der *nach* `https://dfg-viewer.de/show/?set[mets]=` kommt. Diesen muss man "zurück dekodieren", dies kann man bspw. mit dieser Seite machen: https://www.urldecoder.io/
 
