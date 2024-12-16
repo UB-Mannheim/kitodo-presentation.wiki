@@ -239,12 +239,9 @@ cd /var/www
 composer create-project typo3/cms-base-distribution:^$TYPO3_VERSION typo3_$TYPO3_VERSION
 cd /var/www/typo3_$TYPO3_VERSION
 vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=typo3_$TYPO3_VERSION --username=typo3 --password=password --admin-username=admin --admin-user-password=Passwort+123 --admin-email= --project-name="Kitodo Test" --create-site= --server-type=apache
-test -d /var/www/html && mv /var/www/html /var/www.html~
-cd /var/www
-rm -vf html
-ln -s typo3_$TYPO3_VERSION/public html
+test -d /var/www/html && mv /var/www/html /var/www/html~
+ln -s typo3_$TYPO3_VERSION/public ../html
 service apache2 restart
-cd /var/www/typo3_$TYPO3_VERSION
 composer config repositories.kitodo git https://github.com/kitodo/kitodo-presentation.git
 composer require kitodo/presentation:dev-master
 composer config repositories.slub_digitalcollections git https://github.com/stweil/slub_digitalcollections.git
