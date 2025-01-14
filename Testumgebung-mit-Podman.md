@@ -238,26 +238,29 @@ export COMPOSER_ALLOW_SUPERUSER=1
 cd /var/www
 composer create-project typo3/cms-base-distribution:^$TYPO3_VERSION typo3_$TYPO3_VERSION
 cd /var/www/typo3_$TYPO3_VERSION
+if [ $TYPO3_VERSION -lt 12 ]; then
+  vendor/bin/typo3cms install:setup --database-driver=mysqli --database-user-name=typo3 --database-user-password=password --database-host-name=127.0.0.1 --database-port=3306 --database-socket= --use-existing-database --database-name=$TYPO3_INSTALL_DB_DBNAME --admin-user-name=admin --admin-password=Passwort+123 --site-name="Kitodo Test" --site-setup-type=no --site-base-url=/ --web-server-config=apache
+else
+  vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=typo3_$TYPO3_VERSION --username=typo3 --password=password --admin-username=admin --admin-user-password=Passwort+123 --admin-email= --project-name="Kitodo Test" --create-site= --server-type=apache
+fi
 test -d /var/www/html && mv /var/www/html /var/www/html~
-ln -s typo3_$TYPO3_VERSION/public ../html
+cd /var/www
+rm -vf html
+ln -s typo3_$TYPO3_VERSION/public html
 service apache2 restart
+cd /var/www/typo3_$TYPO3_VERSION
 composer config repositories.kitodo git https://github.com/kitodo/kitodo-presentation.git
-composer require kitodo/presentation:dev-master
+composer require kitodo/presentation:dev-main
 composer config repositories.slub_digitalcollections git https://github.com/stweil/slub_digitalcollections.git
 composer require slub/slub-digitalcollections:dev-master
 composer config repositories.dfgviewer git https://github.com/stweil/dfg-viewer.git
 composer require slub/dfgviewer:dev-master
-if [ $TYPO3_VERSION -lt 12 ]; then
-  vendor/bin/typo3cms install:setup --database-driver=mysqli --database-user-name=typo3 --database-user-password=password --database-host-name=127.0.0.1 --database-port=3306 --database-socket= --use-existing-database --database-name=$TYPO3_INSTALL_DB_DBNAME --admin-user-name=admin --admin-password=Passwort+123 --site-name="Kitodo Test" --site-setup-type=no --site-base-url=/ --web-server-config=apache
-else
-  # vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=$TYPO3_INSTALL_DB_DBNAME --username=typo3 --password=password --admin-username=admin --admin-user-password=Passwort+123 --admin-email= --project-name="Kitodo Test" --server-type=apache
-  vendor/bin/typo3 extension:setup
-  vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=$TYPO3_INSTALL_DB_DBNAME --username=typo3 --password=password --admin-username=admin --admin-user-password=Passwort+123 --admin-email= --project-name="Kitodo Test" --create-site= --server-type=apache
-fi
+# vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=typo3_$TYPO3_VERSION --username=typo3 --password=password --admin-username=admin --admin-user-password=Passwort+123 --admin-email= --project-name="Kitodo Test" --server-type=apache
+vendor/bin/typo3 extension:setup
 
 # Add some TYPO3 settings.
 if [ $TYPO3_VERSION -lt 12 ]; then
-  echo Settings for TYPO3 $TYPO3_VERSION are missing.
+  vendor/bin/typo3cms configuration:set 'FE/pageNotFoundOnCHashError' 0
 else
   cat << eod >config/system/additional.php
 <?php
