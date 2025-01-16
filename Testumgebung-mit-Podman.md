@@ -24,7 +24,7 @@ Die Anleitung gilt für den Host-Port 8080.
 Optional kann man auch einen passenden Namen für den Container und den im Container gestarteten Host wählen.
 
 Alternativ kann man einen Container aus der Kommandozeile so starten:
-```
+``` sh
 mkdir -p $HOME/kitodo
 podman run -it --replace --name kitodo --publish 127.0.0.1:8080:80 --volume $HOME/kitodo:/mnt docker.io/library/debian:bookworm-slim
 ```
@@ -40,7 +40,7 @@ Alle Befehle werden dabei in der Konsole des zuvor gestarteten Podman-Containers
 
 Zunächst werden die [Voraussetzungen für die Installation](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/Installation/SystemRequirements/Index.html) sichergestellt:
 
-```
+``` sh
 apt-get update
 apt-get install -y apache2 mariadb-server libapache2-mod-php locales php-curl php-gd php-intl php-mysql php-xml php-zip composer
 # apt-get install -y ghostscript graphicsmagick graphicsmagick-imagemagick-compat
@@ -86,7 +86,7 @@ a2ensite typo3
 
 Dann folgt die [Installation von TYPO3](https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/Installation/Install.html):
 
-```
+``` sh
 # Hier die gewünschte Version von TYPO3 (11, 12 oder 13) einstellen.
 [ -z "${TYPO3_VERSION}" ] && TYPO3_VERSION=12
 
@@ -158,7 +158,7 @@ Für die Anmeldung verwendet man dabei die Benutzerkennung _admin_ und das Passw
 
 ### Installation Kitodo.Presentation
 
-```
+``` sh
 # Installation Kitodo.Presentation von GitHub.
 cd /var/www/typo3_$TYPO3_VERSION
 composer config repositories.kitodo git https://github.com/kitodo/kitodo-presentation.git
@@ -176,7 +176,7 @@ vendor/bin/typo3 extension:setup
 
 ### Installation DFG Viewer
 
-```
+``` sh
 # Das folgende Repositorium enthält Patches für TYPO3 12.
 composer config repositories.dfgviewer git https://github.com/stweil/dfg-viewer.git
 composer require slub/dfgviewer:dev-master
@@ -188,7 +188,7 @@ vendor/bin/typo3cms configuration:set 'FE/pageNotFoundOnCHashError' 0
 There are still pending pull requests for slub/dfgviewer and slub/slub_digitalcollections.
 Therefore personal repositories which provide the necessary code are currently used.
 
-```
+``` sh
 #!/usr/bin/env bash
 
 # Stop script execution if an error occurs.
