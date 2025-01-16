@@ -44,8 +44,10 @@ Zunächst werden die [Voraussetzungen für die Installation](https://docs.typo3.
 apt-get update
 apt-get install -y apache2 mariadb-server libapache2-mod-php locales php-curl php-gd php-intl php-mysql php-xml php-zip composer
 # apt-get install -y ghostscript graphicsmagick graphicsmagick-imagemagick-compat
-# Install optional tools.
+
+# Install optional tools which are helpful for developers.
 apt-get install -y vim-tiny
+
 sed -i 's/^# *de_DE.UTF-8/de_DE.UTF-8/' /etc/locale.gen
 locale-gen
 
@@ -86,7 +88,7 @@ Dann folgt die [Installation von TYPO3](https://docs.typo3.org/m/typo3/tutorial-
 
 ```
 # Hier die gewünschte Version von TYPO3 (11, 12 oder 13) einstellen.
-TYPO3_VERSION=12
+[ -z "${TYPO3_VERSION}" ] && TYPO3_VERSION=12
 
 TYPO3_INSTALL_DB_DBNAME=typo3_$TYPO3_VERSION
 TYPO3_INSTALL_SITE_BASE_URL=/$TYPO3_VERSION/
@@ -97,6 +99,7 @@ export TYPO3_INSTALL_SITE_BASE_URL
 service mariadb restart
 mariadb --execute="DROP DATABASE IF EXISTS $TYPO3_INSTALL_DB_DBNAME; CREATE DATABASE $TYPO3_INSTALL_DB_DBNAME; GRANT ALL ON $TYPO3_INSTALL_DB_DBNAME.* TO typo3@localhost IDENTIFIED BY 'password';"
 
+# Suppress warnings for running composer as root.
 export COMPOSER_ALLOW_SUPERUSER=1
 cd /var/www
 composer create-project typo3/cms-base-distribution:^$TYPO3_VERSION typo3_$TYPO3_VERSION
@@ -234,6 +237,7 @@ TYPO3_INSTALL_SITE_BASE_URL=/
 export TYPO3_INSTALL_SITE_BASE_URL
 service mariadb restart
 mariadb --execute="DROP DATABASE IF EXISTS $TYPO3_INSTALL_DB_DBNAME; CREATE DATABASE $TYPO3_INSTALL_DB_DBNAME; GRANT ALL ON $TYPO3_INSTALL_DB_DBNAME.* TO typo3@localhost IDENTIFIED BY 'password';"
+# Suppress warnings for running composer as root.
 export COMPOSER_ALLOW_SUPERUSER=1
 cd /var/www
 composer create-project typo3/cms-base-distribution:^$TYPO3_VERSION typo3_$TYPO3_VERSION
