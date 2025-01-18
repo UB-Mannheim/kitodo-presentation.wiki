@@ -287,3 +287,26 @@ chown -R www-data: .
 # Clear TYPO3 caches after modifying settings
 vendor/bin/typo3 cache:flush
 ```
+
+### Add Apache Solr
+
+```
+# Install OpenJDK runtime.
+apt install default-jre-headless
+
+# Get and install Apache Solr (check online for latest release).
+curl -LO 'https://www.apache.org/dyn/closer.lua/solr/solr/9.7.0/solr-9.7.0-slim.tgz?action=download'
+tar xzf solr-*.tgz solr-9.7.0-slim/bin/install_solr_service.sh --strip-components=2
+bash ./install_solr_service.sh solr-*.tgz
+# Get and install module for highlighting.
+curl -LO https://github.com/dbmdz/solr-ocrhighlighting/releases/download/0.9.1/solr-ocrhighlighting-0.9.1.jar
+mkdir -pv /opt/solr/modules/ocrsearch/lib
+mv solr-ocrhighlighting-0.9.1.jar /opt/solr/modules/ocrsearch/lib/
+chown -R solr: /opt/solr*
+cp -a /var/www/typo3_$TYPO3_VERSION/vendor/kitodo/presentation/Configuration/ApacheSolr/configsets /var/solr/data/
+
+service solr restart
+```
+
+Solr writes log files.
+Especially `/var/solr/logs/solr.log` can be very helpful to analyse problems.
