@@ -55,14 +55,55 @@ mariadb --execute="DROP DATABASE IF EXISTS $TYPO3_INSTALL_DB_DBNAME; CREATE DATA
 
 # Installierte TYPO3 v12.
 cd $HOME/Sites
-composer create-project typo3/cms-base-distribution:^12 typo3
+composer create-project typo3/cms-base-distribution:^12 typo3_12
+ln -s typo3_12/public typo3
 
 # Konfiguriere TYPO3 mit einer Beispielseite.
-cd $HOME/Sites/typo3
+cd $HOME/Sites/typo3_12
 vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=$TYPO3_INSTALL_DB_DBNAME --username=typo3 --password=DB_PASSWORD --admin-username=admin --admin-user-password='ADMIN_PASSWORD' --admin-email= --project-name="Kitodo Test" --create-site=http://local.typo3:8080/ --server-type=apache
+
+# Damit die Metadaten und Strukturdaten in Kitodo.Presentation korrekt zweisprachig angelegt werden,
+# braucht man eine spezielle Site-Konfiguration:
+cat <<eod >$HOME/Sites/typo3_127/config/sites/main/config.yaml
+base: 'http://local.typo3:8080/'
+languages:
+  -
+    title: German
+    enabled: true
+    base: /
+    typo3Language: de
+    locale: de_DE
+    navigationTitle: Deutsch
+    flag: de
+    languageId: 0
+    hreflang: de-DE
+    websiteTitle: ''
+  -
+    title: English
+    enabled: true
+    locale: en_US
+    hreflang: en-US
+    base: /en/
+    typo3Language: default
+    websiteTitle: ''
+    navigationTitle: English
+    fallbackType: strict
+    fallbacks: '0'
+    flag: en-us-gb
+    languageId: 1
+rootPageId: 1
+websiteTitle: ''
+eod
 
 # Installiere die Erweiterung Kitodo.Presentation.
 composer config repositories.kitodo git https://github.com/stweil/kitodo-presentation.git
 composer require kitodo/presentation:dev-main
 vendor/bin/typo3 extension:setup
+
+```
+
+### Installation von Solr
+
+```
+brew install solr
 ```
