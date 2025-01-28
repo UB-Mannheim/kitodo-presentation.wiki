@@ -2,13 +2,15 @@
 
 Kitodo.Presentation kann nach dieser Anleitung unter macOS installiert und entwickelt werden.
 
+### Installation und Konfiguration Webserver
+
 ```
 # Installiere Webserver Apache2.
 brew install httpd
 cat <<eod > $HOMEBREW_PREFIX/etc/httpd/extra/typo3.conf
 # Virtual Host für TYPO3
 
-Include /opt/homebrew/etc/httpd/extra/httpd-vhosts.conf
+Include $HOMEBREW_PREFIX/etc/httpd/extra/httpd-vhosts.conf
 
 # a2enmod alias authz_core deflate expires filter headers rewrite setenvif
 LoadModule deflate_module lib/httpd/modules/mod_deflate.so
@@ -41,3 +43,7 @@ eod
 echo Include $HOMEBREW_PREFIX/etc/httpd/extra/typo3.conf >> $HOMEBREW_PREFIX/etc/httpd/httpd.conf
 brew services start httpd
 ```
+
+In der Datei `/etc/hosts` wird die Zeile `127.0.0.1 local.typo3` ergänzt. Dafür benötigt man Administratorrechte.
+
+### Installation von TYPO3 und Kitodo.Presentation
