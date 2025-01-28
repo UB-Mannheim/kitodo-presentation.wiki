@@ -49,7 +49,19 @@ Anschließend wird noch in der Datei `/etc/hosts` die Zeile `127.0.0.1 local.typ
 ### Installation von TYPO3 und Kitodo.Presentation
 
 ```
+# Lege eine Datenbank für TYPO3 an.
+TYPO3_INSTALL_DB_DBNAME=typo3_12
+mariadb --execute="DROP DATABASE IF EXISTS $TYPO3_INSTALL_DB_DBNAME; CREATE DATABASE $TYPO3_INSTALL_DB_DBNAME; GRANT ALL ON $TYPO3_INSTALL_DB_DBNAME.* TO typo3@localhost IDENTIFIED BY 'DB_PASSWORD';"
+
+# Installierte TYPO3 v12.
+cd $HOME/Sites
+composer create-project typo3/cms-base-distribution:^12 typo3
+
+# Konfiguriere TYPO3 mit einer Beispielseite.
 cd $HOME/Sites/typo3
+vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=$TYPO3_INSTALL_DB_DBNAME --username=typo3 --password=DB_PASSWORD --admin-username=admin --admin-user-password='ADMIN_PASSWORD' --admin-email= --project-name="Kitodo Test" --create-site=http://local.typo3:8080/ --server-type=apache
+
+# Installiere die Erweiterung Kitodo.Presentation.
 composer config repositories.kitodo git https://github.com/stweil/kitodo-presentation.git
 composer require kitodo/presentation:dev-main
 vendor/bin/typo3 extension:setup
