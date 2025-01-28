@@ -44,6 +44,6 @@ echo Include $HOMEBREW_PREFIX/etc/httpd/extra/typo3.conf >> $HOMEBREW_PREFIX/etc
 brew services start httpd
 ```
 
-In der Datei `/etc/hosts` wird die Zeile `127.0.0.1 local.typo3` ergänzt. Dafür benötigt man Administratorrechte.
+Anschließend wird noch in der Datei `/etc/hosts` die Zeile `127.0.0.1 local.typo3` ergänzt. Dafür benötigt man Administratorrechte. Jetzt sollte der Webserver laufen und unter der URL http://local.typo3:8080/ eine leere Seite anzeigen.
 
 ### Installation von TYPO3 und Kitodo.Presentation
