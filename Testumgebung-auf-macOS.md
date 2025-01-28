@@ -106,4 +106,7 @@ vendor/bin/typo3 extension:setup
 
 ```
 brew install solr
+mkdir -p $HOMEBREW_PREFIX/opt/solr/modules/opensearch/lib
+curl -L -o $HOMEBREW_PREFIX/opt/solr/modules/opensearch/lib/solr-ocrhighlighting.jar https://github.com/dbmdz/solr-ocrhighlighting/releases/download/0.9.1/solr-ocrhighlighting-0.9.1.jar
+cp -av $HOME/Sites/typo3_12/vendor/kitodo/presentation/Configuration/ApacheSolr/configsets /opt/homebrew/opt/solr/server/solr
 ```
