@@ -116,3 +116,5 @@ cp -av $HOME/Sites/typo3_12/vendor/kitodo/presentation/Configuration/ApacheSolr/
 # Aktiviere Library-Suche (sonst wird Highlighting nicht gefunden).
 echo 'SOLR_OPTS="$SOLR_OPTS -Dsolr.config.lib.enabled=true"' >> $HOMEBREW_PREFIX/opt/solr/share/solr/solr.in.sh
 ```
+
+Falls für TYPO3 die Debug-Voreinstellungen aktiviert sind, muss unbedingt auch noch die Konfigurationseinstellung `[SYS][exceptionalErrors] = 12290` auf `[SYS][exceptionalErrors] = 4098` geändert werden, da andernfalls kein Solr-Kern angelegt werden kann (siehe [GitHub Issue](https://github.com/kitodo/kitodo-presentation/issues/1443)).
