@@ -105,8 +105,14 @@ vendor/bin/typo3 extension:setup
 ### Installation von Solr
 
 ```
+# Installiere Solr 9.
 brew install solr
-mkdir -p $HOMEBREW_PREFIX/opt/solr/modules/opensearch/lib
-curl -L -o $HOMEBREW_PREFIX/opt/solr/modules/opensearch/lib/solr-ocrhighlighting.jar https://github.com/dbmdz/solr-ocrhighlighting/releases/download/0.9.1/solr-ocrhighlighting-0.9.1.jar
+# Installiere Highlighting.
+mkdir -p $HOMEBREW_PREFIX/opt/solr/modules/ocrsearch/lib
+curl -LO https://github.com/dbmdz/solr-ocrhighlighting/releases/download/0.9.1/solr-ocrhighlighting-0.9.1.jar
+mv solr-ocrhighlighting-0.9.1.jar $HOMEBREW_PREFIX/opt/solr/modules/ocrsearch/lib
+# Installiere Konfiguration.
 cp -av $HOME/Sites/typo3_12/vendor/kitodo/presentation/Configuration/ApacheSolr/configsets /opt/homebrew/var/lib/solr
+# Aktiviere Library-Suche (sonst wird Highlighting nicht gefunden).
+echo 'SOLR_OPTS="$SOLR_OPTS -Dsolr.config.lib.enabled=true"' >> $HOMEBREW_PREFIX/opt/solr/share/solr/solr.in.sh
 ```
