@@ -118,3 +118,11 @@ echo 'SOLR_OPTS="$SOLR_OPTS -Dsolr.config.lib.enabled=true"' >> $HOMEBREW_PREFIX
 ```
 
 Falls für TYPO3 die Debug-Voreinstellungen aktiviert sind, muss unbedingt auch noch die Konfigurationseinstellung `[SYS][exceptionalErrors] = 12290` auf `[SYS][exceptionalErrors] = 4098` geändert werden, da andernfalls kein Solr-Kern angelegt werden kann (siehe [GitHub Issue](https://github.com/kitodo/kitodo-presentation/issues/1443)).
+
+### Debugger
+
+Für die Fehlersuche oder Softwareentwicklung empfiehlt es sich, einen Debugger zu verwenden, der es erlaubt, den PHP-Code von TYPO3 und Kitodo.Presentation kontrolliert auszuführen.
+
+Dafür eignet sich beispielsweise _Visual Studio Code_ von Microsoft. Es benötigt ein paar Erweiterungen (getestet mit PHP Debug, PHP DocBlocker, PHP Intelephense, TYPO3 TypoScript, die aber vermutlich nicht alle notwendig sind).
+
+Die Verbindung zwischen der Webapplikation und dem Debugger erfolgt mit Hilfe von XDebug, das mit `pecl install xdebug` installiert wird. Zusätzlich sind eine Reihe von Einstellungen für PHP und den Debugger vorzunehmen (TODO: Details beschreiben).
