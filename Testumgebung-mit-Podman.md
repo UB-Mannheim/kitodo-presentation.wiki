@@ -318,7 +318,7 @@ apt-get install -y default-jre-headless
 if ! test -f /etc/init.d/solr; then
 
 # Get and install Apache Solr (check online for latest release).
-cd /tmp
+cd /mnt
 SOLR_PACKET=solr-9.8.0-slim
 if ! test -f install_solr_service.sh; then
   curl -LO 'https://dlcdn.apache.org/solr/solr/9.8.0/$SOLR_PACKET.tgz'
