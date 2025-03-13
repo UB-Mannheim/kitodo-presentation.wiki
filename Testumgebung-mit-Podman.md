@@ -205,6 +205,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y apache2 mariadb-server libapache2-mod-php locales php-curl php-gd php-intl php-mysql php-xml php-zip composer
 apt-get install -y curl vim-tiny
+
 sed -i 's/^# *de_DE.UTF-8/de_DE.UTF-8/' /etc/locale.gen
 sed -i 's/^# *en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
 locale-gen
@@ -274,6 +275,7 @@ composer config repositories.dfgviewer git https://github.com/stweil/dfg-viewer.
 composer require kitodo/presentation:dev-main
 composer require slub/slub-digitalcollections:dev-master
 composer require slub/dfgviewer:dev-master
+vendor/bin/typo3 extension:setup
 
 git config --global --unset-all safe.directory $PWD/vendor/kitodo/presentation || true
 git config --global --unset-all safe.directory $PWD/vendor/slub/dfgviewer || true
@@ -281,7 +283,6 @@ git config --global --unset-all safe.directory $PWD/vendor/slub/slub-digitalcoll
 git config --global --add safe.directory $PWD/vendor/kitodo/presentation
 git config --global --add safe.directory $PWD/vendor/slub/dfgviewer
 git config --global --add safe.directory $PWD/vendor/slub/slub-digitalcollections
-vendor/bin/typo3 extension:setup
 
 # Add some TYPO3 settings.
 if [ $TYPO3_VERSION -lt 12 ]; then
