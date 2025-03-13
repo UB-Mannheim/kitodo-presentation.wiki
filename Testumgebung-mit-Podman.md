@@ -67,6 +67,9 @@ max_input_vars=1500
 
 ; PHP JIT compiler must be activated. Needed for proper Fluid parsing
 pcre.jit=1
+
+; local timezone
+date.timezone = "Europe/Berlin"
 eod
 
 phpenmod typo3
@@ -217,6 +220,9 @@ max_input_vars=1500
 
 ; PHP JIT compiler must be activated. Needed for proper Fluid parsing
 pcre.jit=1
+
+; local timezone
+date.timezone = "Europe/Berlin"
 eod
 phpenmod typo3
 cat <<eod >/etc/apache2/sites-available/typo3.conf
@@ -253,7 +259,7 @@ rm -vf html
 ln -s typo3_$TYPO3_VERSION/public html
 service apache2 restart
 cd /var/www/typo3_$TYPO3_VERSION
-composer config repositories.kitodo git https://github.com/kitodo/kitodo-presentation.git
+composer config repositories.kitodo git https://github.com/stweil/kitodo-presentation.git
 composer require kitodo/presentation:dev-main
 composer config repositories.slub_digitalcollections git https://github.com/stweil/slub_digitalcollections.git
 composer require slub/slub-digitalcollections:dev-master
