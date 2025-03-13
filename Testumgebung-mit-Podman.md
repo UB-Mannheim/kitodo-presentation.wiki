@@ -200,11 +200,17 @@ set -e
 # Trace all executed commands.
 set -x
 
+export DEBIAN_FRONTEND=noninteractive
+
 apt-get update
 apt-get install -y apache2 mariadb-server libapache2-mod-php locales php-curl php-gd php-intl php-mysql php-xml php-zip composer
-apt-get install -y vim-tiny
+apt-get install -y curl vim-tiny
 sed -i 's/^# *de_DE.UTF-8/de_DE.UTF-8/' /etc/locale.gen
+sed -i 's/^# *en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
 locale-gen
+
+ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/localtime
+
 PHP_VERSION=$(php -r '$v = explode(".", PHP_VERSION); echo $v[0] . "." . $v[1];')
 cat <<eod >/etc/php/$PHP_VERSION/mods-available/typo3.ini
 ; Settings for Typo3:
@@ -248,6 +254,7 @@ export COMPOSER_ALLOW_SUPERUSER=1
 cd /var/www
 composer create-project typo3/cms-base-distribution:^$TYPO3_VERSION typo3_$TYPO3_VERSION
 cd /var/www/typo3_$TYPO3_VERSION
+composer config platform.php $PHP_VERSION
 if [ $TYPO3_VERSION -lt 12 ]; then
   vendor/bin/typo3cms install:setup --database-driver=mysqli --database-user-name=typo3 --database-user-password=password --database-host-name=127.0.0.1 --database-port=3306 --database-socket= --use-existing-database --database-name=$TYPO3_INSTALL_DB_DBNAME --admin-user-name=admin --admin-password=Passwort+123 --site-name="Kitodo Test" --site-setup-type=no --site-base-url=/ --web-server-config=apache
 else
@@ -259,13 +266,21 @@ rm -vf html
 ln -s typo3_$TYPO3_VERSION/public html
 service apache2 restart
 cd /var/www/typo3_$TYPO3_VERSION
+
 composer config repositories.kitodo git https://github.com/stweil/kitodo-presentation.git
-composer require kitodo/presentation:dev-main
 composer config repositories.slub_digitalcollections git https://github.com/stweil/slub_digitalcollections.git
-composer require slub/slub-digitalcollections:dev-master
 composer config repositories.dfgviewer git https://github.com/stweil/dfg-viewer.git
+
+composer require kitodo/presentation:dev-main
+composer require slub/slub-digitalcollections:dev-master
 composer require slub/dfgviewer:dev-master
-# vendor/bin/typo3 setup --driver=mysqli --host=127.0.0.1 --port=3306 --dbname=typo3_$TYPO3_VERSION --username=typo3 --password=password --admin-username=admin --admin-user-password=Passwort+123 --admin-email= --project-name="Kitodo Test" --server-type=apache
+
+git config --global --unset-all safe.directory $PWD/vendor/kitodo/presentation || true
+git config --global --unset-all safe.directory $PWD/vendor/slub/dfgviewer || true
+git config --global --unset-all safe.directory $PWD/vendor/slub/slub-digitalcollections || true
+git config --global --add safe.directory $PWD/vendor/kitodo/presentation
+git config --global --add safe.directory $PWD/vendor/slub/dfgviewer
+git config --global --add safe.directory $PWD/vendor/slub/slub-digitalcollections
 vendor/bin/typo3 extension:setup
 
 # Add some TYPO3 settings.
@@ -290,7 +305,7 @@ fi
 
 chown -R www-data: .
 
-# Clear TYPO3 caches after modifying settings
+# Clear TYPO3 caches after modifying settings.
 vendor/bin/typo3 cache:flush
 ```
 
@@ -298,18 +313,34 @@ vendor/bin/typo3 cache:flush
 
 ```
 # Install OpenJDK runtime.
-apt install default-jre-headless
+apt-get install -y default-jre-headless
+
+if ! test -f /etc/init.d/solr; then
 
 # Get and install Apache Solr (check online for latest release).
-curl -LO 'https://www.apache.org/dyn/closer.lua/solr/solr/9.7.0/solr-9.7.0-slim.tgz?action=download'
-tar xzf solr-*.tgz solr-9.7.0-slim/bin/install_solr_service.sh --strip-components=2
-bash ./install_solr_service.sh solr-*.tgz
+cd /tmp
+SOLR_PACKET=solr-9.8.0-slim
+if ! test -f install_solr_service.sh; then
+  curl -LO 'https://dlcdn.apache.org/solr/solr/9.8.0/$SOLR_PACKET.tgz'
+  tar xzf solr-*.tgz $SOLR_PACKET/bin/install_solr_service.sh --strip-components=2
+fi
+bash ./install_solr_service.sh $SOLR_PACKET.tgz
+
 # Get and install module for highlighting.
 curl -LO https://github.com/dbmdz/solr-ocrhighlighting/releases/download/0.9.1/solr-ocrhighlighting-0.9.1.jar
 mkdir -pv /opt/solr/modules/ocrsearch/lib
 mv solr-ocrhighlighting-0.9.1.jar /opt/solr/modules/ocrsearch/lib/
 chown -R solr: /opt/solr*
-cp -a /var/www/typo3_$TYPO3_VERSION/vendor/kitodo/presentation/Configuration/ApacheSolr/configsets /var/solr/data/
+
+# Aktiviere Library-Suche (sonst wird Highlighting nicht gefunden).
+echo 'SOLR_OPTS="$SOLR_OPTS -Dsolr.config.lib.enabled=true"' >> /etc/default/solr.in.sh
+fi
+
+if [ $TYPO3_VERSION -lt 12 ]; then
+  cp -a /var/www/typo3_$TYPO3_VERSION/public/typo3conf/ext/dlf/Configuration/ApacheSolr/configsets /var/solr/data/
+else
+  cp -a /var/www/typo3_$TYPO3_VERSION/vendor/kitodo/presentation/Configuration/ApacheSolr/configsets /var/solr/data/
+fi
 
 service solr restart
 ```
