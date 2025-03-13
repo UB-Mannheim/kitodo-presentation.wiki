@@ -186,7 +186,7 @@ composer require slub/dfgviewer:dev-master
 vendor/bin/typo3cms configuration:set 'FE/pageNotFoundOnCHashError' 0
 ```
 
-### Installation DFG Viewer with TYPO3 12
+### Installation DFG Viewer mit TYPO3 12
 
 There are still pending pull requests for slub/dfgviewer and slub/slub_digitalcollections.
 Therefore personal repositories which provide the necessary code are currently used.
@@ -294,7 +294,7 @@ chown -R www-data: .
 vendor/bin/typo3 cache:flush
 ```
 
-### Add Apache Solr
+### Installation Apache Solr
 
 ```
 # Install OpenJDK runtime.
@@ -314,5 +314,5 @@ cp -a /var/www/typo3_$TYPO3_VERSION/vendor/kitodo/presentation/Configuration/Apa
 service solr restart
 ```
 
-Solr writes log files.
-Especially `/var/solr/logs/solr.log` can be very helpful to analyse problems.
+Solr schreibt Logdateien.
+Insbesondere `/var/solr/logs/solr.log` kann für die Analyse von Problemen sehr hilfreich sein.
