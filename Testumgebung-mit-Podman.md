@@ -319,7 +319,7 @@ vendor/bin/typo3 cache:flush
 
 ### Installation Apache Solr
 
-```
+``` sh
 # Install OpenJDK runtime.
 apt-get install -y default-jre-headless
 
