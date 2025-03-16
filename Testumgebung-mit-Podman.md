@@ -297,6 +297,12 @@ else
 // \$GLOBALS['TYPO3_CONF_VARS']['LOG']['TYPO3']['CMS']['deprecations']['writerConfiguration']['TYPO3\CMS\Core\Log\Writer\FileWriter']['disabled'] = false;
 \$GLOBALS['TYPO3_CONF_VARS']['SYS']['devIPmask'] = '*';
 \$GLOBALS['TYPO3_CONF_VARS']['SYS']['displayErrors'] = 1;
+
+// Settings for TYPO3.
+\$GLOBALS['TYPO3_CONF_VARS']['SYS']['systemLocale'] = 'de_DE.UTF-8';
+\$GLOBALS['TYPO3_CONF_VARS']['SYS']['fileCreateMask'] = '0660';
+\$GLOBALS['TYPO3_CONF_VARS']['SYS']['folderCreateMask'] = '2770';
+
 // Settings for DFG Viewer.
 \$GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['enforceValidation'] = false;
 \$GLOBALS['TYPO3_CONF_VARS']['FE']['disableNoCacheParameter'] = false;
@@ -304,6 +310,7 @@ else
 eod
 fi
 
+chmod 2770 . public
 chown -R www-data: .
 
 # Clear TYPO3 caches after modifying settings.
