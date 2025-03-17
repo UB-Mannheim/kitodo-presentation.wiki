@@ -355,3 +355,12 @@ service solr restart
 
 Solr schreibt Logdateien.
 Insbesondere `/var/solr/logs/solr.log` kann für die Analyse von Problemen sehr hilfreich sein.
+
+### Lokale Tests ###
+
+Die Testskripte (CI-Tests) von Kitodo.Presentation laufen normalerweise als GitHub Action oder werden lokal mit Hilfe von `Build/Test/runTests.sh` in einer Container-Umgebung (Docker) gestartet. Einfacher für Entwicklung und Fehlersuche ist die lokale Ausführung ohne Container. Beispielaufruf:
+```
+composer update
+composer install
+vendor/bin/phpunit -c Build/Test/UnitTests.xml --debug --verbose
+```
